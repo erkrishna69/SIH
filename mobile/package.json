@@ -1,0 +1,37 @@
+{
+  "name": "nirikshan-mobile",
+  "version": "1.0.0",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "npx expo start",
+    "android": "npx expo run:android",
+    "ios": "npx expo run:ios",
+    "web": "npx expo start --web"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~4.0.1",
+    "@expo/vector-icons": "~14.0.4",
+    "@react-native-google-signin/google-signin": "^16.1.5",
+    "expo": "~52.0.0",
+    "expo-application": "~6.0.2",
+    "expo-asset": "~11.0.5",
+    "expo-auth-session": "~6.0.3",
+    "expo-camera": "~16.0.18",
+    "expo-crypto": "~14.0.2",
+    "expo-font": "~13.0.4",
+    "expo-location": "~18.0.10",
+    "expo-modules-core": "^2.2.3",
+    "expo-status-bar": "~2.0.0",
+    "expo-web-browser": "~14.0.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-native": "^0.76.9",
+    "react-native-web": "~0.19.13"
+  },
+  "devDependencies": {
+    "@types/react": "~18.3.12",
+    "@types/react-native": "~0.73.0",
+    "typescript": "^5.3.3"
+  },
+  "private": true
+}

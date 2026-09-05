@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NIRIKSHAN - Smart Real-Time Monitoring & Inspection System | Master Project Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  @page {
+    size: A4;
+    margin: 20mm 15mm 22mm 15mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.6;
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Fixed Watermark across all pages */
+  .watermark {
+    position: fixed;
+    top: 35%;
+    left: 10%;
+    right: 10%;
+    font-size: 180px;
+    font-weight: 900;
+    letter-spacing: 20px;
+    color: rgba(99, 102, 241, 0.045);
+    text-align: center;
+    transform: rotate(-30deg);
+    z-index: -1000;
+    pointer-events: none;
+    user-select: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Running Header & Footer for Print */
+  .page-header {
+    position: fixed;
+    top: -14mm;
+    left: 0;
+    right: 0;
+    height: 9mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #e2e8f0;
+    font-size: 8pt;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .page-footer {
+    position: fixed;
+    bottom: -15mm;
+    left: 0;
+    right: 0;
+    height: 10mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1.5px solid #e2e8f0;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+
+  .footer-brand {
+    font-weight: 800;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-tag {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 7.5pt;
+  }
+
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 85vh;
+    padding: 30px 10px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+  }
+
+  .badge-primary { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+  .badge-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+  .badge-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .badge-danger  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  .badge-dark    { background: #0f172a; color: #f8fafc; }
+
+  h1.cover-title {
+    font-size: 32pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 10px 0 5px 0;
+  }
+
+  .cover-subtitle {
+    font-size: 15pt;
+    color: #4f46e5;
+    font-weight: 600;
+    margin-bottom: 25px;
+  }
+
+  .cover-desc {
+    font-size: 11pt;
+    color: #475569;
+    max-width: 650px;
+    margin-bottom: 35px;
+    line-height: 1.7;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 650px;
+    margin-top: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .meta-item {
+    font-size: 9.5pt;
+  }
+
+  .meta-label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+
+  .meta-val {
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4 {
+    color: #0f172a;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+
+  h1 {
+    font-size: 18pt;
+    border-bottom: 2.5px solid #4f46e5;
+    padding-bottom: 8px;
+    margin-top: 30px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2 {
+    font-size: 13.5pt;
+    color: #1e293b;
+    margin-top: 22px;
+    margin-bottom: 12px;
+    border-left: 4px solid #4f46e5;
+    padding-left: 10px;
+  }
+
+  h3 {
+    font-size: 11pt;
+    color: #334155;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+
+  /* Key Takeaway & Teammate Callout Cards */
+  .card-takeaway {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 5px solid #16a34a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+
+  .card-takeaway-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #15803d;
+    font-size: 9.5pt;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-hinglish {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 5px solid #d97706;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0 20px 0;
+    page-break-inside: avoid;
+  }
+
+  .card-hinglish-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: #b45309;
+    font-size: 9.5pt;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid #2563eb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+
+  .card-danger {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #dc2626;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #1e293b;
+    font-size: 8.5pt;
+    letter-spacing: 0.3px;
+  }
+
+  td {
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Code & Pre */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 8pt;
+    border: 1px solid #e2e8f0;
+  }
+
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.8pt;
+    overflow-x: auto;
+    line-height: 1.45;
+    page-break-inside: avoid;
+    border: 1px solid #334155;
+    margin: 12px 0;
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 12px 0;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .screen-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    page-break-inside: avoid;
+  }
+
+  .screen-num {
+    display: inline-block;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+  }
+
+  .screen-title {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .screen-desc {
+    font-size: 8.3pt;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .section-break {
+    page-break-before: always;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .pill-critical { background: #fee2e2; color: #991b1b; }
+  .pill-high     { background: #ffedd5; color: #9a3412; }
+  .pill-medium   { background: #fef9c3; color: #854d0e; }
+  .pill-low      { background: #dcfce7; color: #166534; }
+  .pill-must     { background: #dbeafe; color: #1e40af; }
+
+  ul, ol {
+    margin: 6px 0 10px 18px;
+    padding: 0;
+    font-size: 9.3pt;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Watermark on all pages -->
+  <div class="watermark">KXO</div>
+
+  <!-- Header on all pages -->
+  <div class="page-header">
+    <span>NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING</span>
+    <span>CONFIDENTIAL TEAM DOCUMENT</span>
+  </div>
+
+  <!-- Footer on all pages -->
+  <div class="page-footer">
+    <span>NIRIKSHAN Hackathon Master Blueprint</span>
+    <div class="footer-brand">
+      <span class="footer-tag">INTERNAL HACKATHON EDITION</span>
+      <span>Powered by KXO Production</span>
+    </div>
+  </div>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <div class="cover">
+    <div>
+      <span class="badge badge-primary">PROJECT MASTER BLUEPRINT</span>
+      <span class="badge badge-success">READY TO BUILD</span>
+      <span class="badge badge-dark">HACKATHON MVP EDITION</span>
+    </div>
+    
+    <h1 class="cover-title">NIRIKSHAN (निरीक्षण)</h1>
+    <div class="cover-subtitle">Smart Real-Time Monitoring & Field Inspection System</div>
+    
+    <p class="cover-desc">
+      A battle-tested, high-impact hackathon engineering document designed to eliminate paper-based manual inspections through geofenced verification, instant photographic evidence capture, dynamic checklists, and real-time supervisor escalation via WebSockets.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Primary Stack</div>
+        <div class="meta-val">Expo (RN) • Fastify (Node.js) • React • MongoDB</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Real-Time Core</div>
+        <div class="meta-val">WebSockets (Socket.io / ws) • Cloudinary CDN</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Verification Engine</div>
+        <div class="meta-val">Facility QR Scanner + GPS Geofencing (150m radius)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Target Roles</div>
+        <div class="meta-val">Admin • Field Inspector • Regional Supervisor</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Execution Strategy</div>
+        <div class="meta-val">MVP-First (Rock Solid Demo & Zero Bloat)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Author & Branding</div>
+        <div class="meta-val" style="color:#4f46e5;">Powered by KXO Production</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 1: EXECUTIVE SUMMARY ==================== -->
+  <div class="section-break"></div>
+  <h1>1. Executive Summary & Core Mission</h1>
+  <p>
+    <strong>NIRIKSHAN</strong> transforms traditional, slow, paper-driven field inspections into an infallible, digital, evidence-first workflow. In government, municipal, healthcare, and infrastructure sectors, manual inspections suffer from "ghost inspections" (where officers sign papers without visiting), lost photo evidence, and multi-day delays in reporting critical safety hazards.
+  </p>
+  <p>
+    Our system enforces physical presence via <strong>Facility QR Scanning + GPS Geofence validation</strong>, allows inspectors to dynamically audit checklists and upload geotagged photos, and instantly streams critical hazards to an active <strong>Supervisor Web Command Center</strong> via WebSockets without page reload.
+  </p>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    The core mission is an airtight, evidence-backed inspection loop: <strong>Assign ➔ Verify Location (QR+GPS) ➔ Digital Checklist ➔ Photo Evidence ➔ Instant WebSocket Alert ➔ Track to Resolution</strong>. No unnecessary bloat; 100% demo-ready reliability.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Bhai seedhi baat ye hai:</strong> Hamein ek aisi app aur dashboard banana hai jisse koi fake inspection na kar sake. Inspector location par jaayega, QR scan karega, GPS check hoga, checklist bharega, photo khinchega aur jaise hi koi <em>Critical Problem</em> report karega—turant bina refresh kiye Admin ke screen par red siren bajega aur live alert aayega! Faltu feature me time waste nahi karna, demo me ye loop perfectly chalna chahiye.
+  </div>
+
+  <!-- ==================== SECTION 2: PROBLEM STATEMENT ==================== -->
+  <h1>2. Problem Statement & Ground Realities</h1>
+  <div class="grid-2">
+    <div class="card-danger">
+      <h3 style="color:#991b1b; margin-top:0;">The Legacy Inspection Crisis</h3>
+      <ul>
+        <li><strong>Paper & Clipboard Inefficiency:</strong> Reports take 3 to 7 days to reach administrative headquarters.</li>
+        <li><strong>Ghost / Proxy Inspections:</strong> Inspectors mark "All Good" from home or tea stalls with zero physical accountability.</li>
+        <li><strong>Disconnected Evidence:</strong> Photos remain scattered on personal WhatsApp chats, unlinked to specific audit items.</li>
+        <li><strong>Zero Real-Time Triage:</strong> Severe fire, safety, or sanitation hazards sit in paper files until disaster strikes.</li>
+      </ul>
+    </div>
+    <div class="card-takeaway">
+      <h3 style="color:#15803d; margin-top:0;">The Nirikshan Solution</h3>
+      <ul>
+        <li><strong>Dual Physical Proof:</strong> Requires scanning an on-premise encrypted QR code + matching GPS lat/long within 150 meters.</li>
+        <li><strong>Dynamic Mobile Audit:</strong> Responsive checklist with Pass/Fail/Attention states & instant camera captures.</li>
+        <li><strong>Sub-second WebSocket Sirens:</strong> Critical issues pop up on supervisor screens in under 500 milliseconds.</li>
+        <li><strong>Auditable Issue Lifecycle:</strong> Status flow from <code>REPORTED</code> to <code>CLOSED</code> with proof of fix.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    We solve accountability and latency: Eliminating proxy audits through cryptographic physical verification and slashing hazard response time from days to seconds.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Judge ke samne problem kya bolna hai:</strong> "Sir, aaj tak inspector ghar baithe paper sign kar dete the ya WhatsApp par photo bhejte the jo ghum ho jaati thi. Nirikshan me jab tak inspector building ke 150 meter ke andar aakar QR code scan nahi karega, inspection shuru hi nahi hogi!"
+  </div>
+
+  <!-- ==================== SECTION 3: SOLUTION OVERVIEW ==================== -->
+  <h1>3. Solution Overview & Technical Ecosystem</h1>
+  <p>NIRIKSHAN is an integrated 3-tier reactive system engineered for speed, offline resilience, and ease of demonstration:</p>
+  <ul>
+    <li><strong>Inspector Mobile App (React Native / Expo):</strong> Fast, lightweight, touch-optimized field tool with camera, geofencing, QR scanner, and offline SQLite synchronization.</li>
+    <li><strong>Admin / Supervisor Web Command Center (React + Vite + Tailwind CSS):</strong> Live interactive dashboard with real-time WebSocket feeds, inspection schedules, visual analytics, and issue triage boards.</li>
+    <li><strong>High-Throughput Fastify API Gateway (Node.js + Fastify + MongoDB):</strong> Low-overhead asynchronous REST API & WebSocket server handling auth, schemas, geo-calculations, and Cloudinary media pipeline.</li>
+  </ul>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    The system forms a synchronized triad: Field Inspector (Mobile) ➔ Secure Gateway (Fastify + MongoDB) ➔ Central Authority (React Web Dashboard).
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>System kaise interact karega:</strong> Mobile app inspector ke haath me hogi, Web dashboard judge/admin ke samne laptop screen par khula hoga, aur beech me Fastify backend real-time WebSockets ke through dono ko connect rakhega.
+  </div>
+
+  <!-- ==================== SECTION 4: USER ROLES & PERMISSIONS ==================== -->
+  <div class="section-break"></div>
+  <h1>4. User Roles & Access Control Matrix (RBAC)</h1>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 15%;">Role</th>
+        <th style="width: 30%;">Access Scope</th>
+        <th style="width: 40%;">Key Capabilities</th>
+        <th style="width: 15%;">Primary Client</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ADMIN</strong></td>
+        <td>Global / System-wide</td>
+        <td>Create/manage facilities, create checklist templates, manage user credentials, assign inspections, view system-wide analytics, resolve/close any issue.</td>
+        <td><span class="pill pill-must">Web Dashboard</span></td>
+      </tr>
+      <tr>
+        <td><strong>SUPERVISOR</strong></td>
+        <td>Regional / Facility-level</td>
+        <td>Monitor live inspections under their zone, review submitted issues, reassign issues to field technicians, verify resolved issues, view team metrics.</td>
+        <td><span class="pill pill-must">Web Dashboard</span></td>
+      </tr>
+      <tr>
+        <td><strong>INSPECTOR</strong></td>
+        <td>Assigned Inspections Only</td>
+        <td>View scheduled tasks, verify on-site presence via QR/GPS, complete checklists, capture photos, flag severity (Low/Med/High/Critical), submit reports.</td>
+        <td><span class="pill pill-must">Mobile App</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Strict RBAC enforced at Fastify middleware layer using JWT claims (<code>req.user.role</code>). Route guards reject unauthorized operations with HTTP 403 Forbidden.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Backend & Frontend Dev dhyan de:</strong> Backend me har protected route par JWT verify karna hai aur check karna hai ki agar role <code>ADMIN</code> ya <code>SUPERVISOR</code> nahi hai toh Web dashboard ke APIs access na ho sakein. Inspector ko sirf wahi inspections dikhegi jo uski <code>assignedTo</code> ID se match karegi.
+  </div>
+
+  <!-- ==================== SECTION 5: USER FLOW & ISSUE LIFECYCLE ==================== -->
+  <h1>5. End-to-End User Flow & Issue Lifecycle</h1>
+  
+  <h3>Inspection Execution Journey</h3>
+  <pre>
+  [ADMIN / WEB]                 [INSPECTOR / MOBILE]                   [FASTIFY & DB]                  [SUPERVISOR / WEB]
+        │                                │                                    │                                 │
+   1. Assign Inspection ─────────────────┼───────────────────────────> Save to MongoDB                          │
+        │                                │                                    │                                 │
+        │                        2. Open App & View Task                      │                                 │
+        │                                │                                    │                                 │
+        │                        3. Travel to Facility                        │                                 │
+        │                                │                                    │                                 │
+        │                        4. Scan QR + Check GPS ─────────────> Validate Geofence                        │
+        │                                │                                    │                                 │
+        │                        5. Fill Checklist & Take Photos              │                                 │
+        │                                │                                    │                                 │
+        │                        6. Flag "CRITICAL" Issue ───────────> Store Issue + Media ────────────> Live Siren Alert!
+        │                                │                                    │                                 │
+        │                        7. Final Submission ────────────────> Update Inspection Status ────────> Real-time Dashboard Update
+  </pre>
+
+  <h3>Auditable Issue Lifecycle</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Trigger / Action</th>
+        <th>Responsible Party</th>
+        <th>Required Proof</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-critical">REPORTED</span></td>
+        <td>Inspector flags issue during field inspection</td>
+        <td>Inspector (Mobile)</td>
+        <td>Photo evidence, GPS coords, severity tag</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-high">PENDING</span></td>
+        <td>Issue queued in supervisor triage stream</td>
+        <td>System / Fastify</td>
+        <td>Automated categorization</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-medium">ASSIGNED</span></td>
+        <td>Supervisor delegates remediation to facility maintenance staff</td>
+        <td>Supervisor (Web)</td>
+        <td>Assigned contractor / department name & deadline</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-must">IN_PROGRESS</span></td>
+        <td>Remediation work begins on site</td>
+        <td>Maintenance / Supervisor</td>
+        <td>Work order timestamp</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">RESOLVED</span></td>
+        <td>Maintenance claims repair is finished</td>
+        <td>Maintenance Team</td>
+        <td>Post-repair photo upload</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">VERIFIED</span></td>
+        <td>Supervisor or re-inspector verifies physical fix</td>
+        <td>Supervisor / Inspector</td>
+        <td>Verification checklist pass</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-dark">CLOSED</span></td>
+        <td>Final administrative signoff</td>
+        <td>Admin</td>
+        <td>Audit log archival</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Every issue transitions deterministically through a finite state machine (FSM). No issue can jump directly from <code>REPORTED</code> to <code>CLOSED</code> without passing verification evidence.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Lifecycle ka funda:</strong> Problem report hone ke baad direct 'Closed' nahi ho sakti. Uska pura track record rahega—kisne report kiya, supervisor ne kise assign kiya, fix hone ki photo aayi ya nahi, aur final verify kisne kiya. Demo me hum ek issue ko <code>REPORTED ➔ ASSIGNED ➔ RESOLVED</code> live karke dikhayenge!
+  </div>
+
+  <!-- ==================== SECTION 6: MOBILE APPLICATION (15 SCREENS) ==================== -->
+  <div class="section-break"></div>
+  <h1>6. Mobile Application Architecture (React Native / Expo)</h1>
+  <p>
+    Built with <strong>React Native + Expo SDK + TypeScript</strong>. Designed for high contrast, low battery consumption, rapid single-hand tapping, and fail-safe local persistence.
+  </p>
+
+  <div class="grid-3">
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 01</span>
+      <div class="screen-title">Splash Screen</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> App initialization, auth token check, and offline queue hydration.<br>
+        <strong>Components:</strong> Animated NIRIKSHAN logo, version badge, loading spinner.<br>
+        <strong>Logic:</strong> If JWT valid in SecureStore ➔ Dashboard; else ➔ Login.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 02</span>
+      <div class="screen-title">Login Screen</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Inspector authentication.<br>
+        <strong>Components:</strong> Staff ID / Email input, password field, 'Remember Me', biometric toggle.<br>
+        <strong>API:</strong> <code>POST /auth/login</code>.<br>
+        <strong>Offline:</strong> Allows cached login if previously authenticated offline.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 03</span>
+      <div class="screen-title">Inspector Dashboard</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Shift overview & quick actions.<br>
+        <strong>Components:</strong> Active shift banner, quick stats (Assigned: 3, Done: 1), 'Start Next Inspection' FAB.<br>
+        <strong>API:</strong> <code>GET /inspections/my-summary</code>.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 04</span>
+      <div class="screen-title">Assigned Inspections</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Filterable task list.<br>
+        <strong>Components:</strong> Tabs (Today, Upcoming, Completed), facility cards with address & priority tag.<br>
+        <strong>API:</strong> <code>GET /inspections/assigned</code>.<br>
+        <strong>Offline:</strong> Read from local SQLite database.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 05</span>
+      <div class="screen-title">Inspection Details</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Pre-visit briefing.<br>
+        <strong>Components:</strong> Facility name, contact person, past hazard history, checklist category overview.<br>
+        <strong>Action:</strong> 'Navigate to Facility' (opens Google Maps) or 'Proceed to Verify'.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 06</span>
+      <div class="screen-title">Facility Verification</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Anti-fraud physical presence check.<br>
+        <strong>Components:</strong> Live camera viewfinder with QR scan target, GPS distance indicator (e.g., "42m away - Within Bounds").<br>
+        <strong>Action:</strong> Validates QR + GPS ➔ Unlocks Checklist.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 07</span>
+      <div class="screen-title">Start Inspection</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Shift kickoff confirmation.<br>
+        <strong>Components:</strong> Inspector avatar, verification timestamp, inspection rules checklist, 'Begin Audit' button.<br>
+        <strong>API:</strong> <code>POST /inspections/:id/start</code> (emits WebSocket event).
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 08</span>
+      <div class="screen-title">Dynamic Checklist</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Core audit execution screen.<br>
+        <strong>Components:</strong> Category selector tabs, question cards with segmented controls [Pass | Fail | Needs Attention | N/A], photo attach icons, progress bar.<br>
+        <strong>Offline:</strong> Autosaved to local SQLite on every tap.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 09</span>
+      <div class="screen-title">Add Observation</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Detailed notes for individual checklist item.<br>
+        <strong>Components:</strong> Textarea for remarks, voice-to-text button, optional reference tag, save button.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 10</span>
+      <div class="screen-title">Report Issue Screen</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Instant hazard reporting.<br>
+        <strong>Components:</strong> Issue title, category dropdown, 4-tier Severity Selector (Low/Med/High/Critical), photo preview strip.<br>
+        <strong>Logic:</strong> If 'Critical' selected, banner warns: "Instant supervisor alert will be triggered".
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 11</span>
+      <div class="screen-title">Camera / Photo Evidence</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Secure, geotagged evidence capture.<br>
+        <strong>Components:</strong> Custom camera interface, shutter button, gridlines, captured photo preview with embedded GPS coordinates & timestamp watermark overlay.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 12</span>
+      <div class="screen-title">Inspection Summary</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Final review before lock.<br>
+        <strong>Components:</strong> Scorecard (Passed: 18, Failed: 2, Issues Raised: 2), unanswered questions alert, digital signature pad for on-site facility manager.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 13</span>
+      <div class="screen-title">Submit Inspection</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Final upload confirmation.<br>
+        <strong>Components:</strong> Sync status indicator, 'Upload Now' button, confirmation dialog.<br>
+        <strong>API:</strong> <code>POST /inspections/:id/submit</code>.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 14</span>
+      <div class="screen-title">Offline Sync Status</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Pending queue transparency.<br>
+        <strong>Components:</strong> List of cached inspections/photos, sync progress bar, 'Force Sync' button, network connectivity status pill.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SCREEN 15</span>
+      <div class="screen-title">Profile & Settings</div>
+      <div class="screen-desc">
+        <strong>Purpose:</strong> Inspector profile & preferences.<br>
+        <strong>Components:</strong> Inspector badge, shift history, offline cache clearing, app version, 'Emergency SOS', logout.
+      </div>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    The mobile app is structured as a fail-safe field pipeline: 15 distinct screens ensuring zero dead-ends, smooth navigation via React Navigation (Stack + Bottom Tabs), and persistent local state.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Mobile App Developer ke liye instructions:</strong><br>
+    • React Native (Expo) use karna hai. Expo Camera, Expo Location aur BarcodeScanner modules use honge.<br>
+    • Sabse zyada focus <strong>Screen 6 (QR + GPS verification)</strong>, <strong>Screen 8 (Checklist)</strong> aur <strong>Screen 10 (Report Critical Issue)</strong> par hona chahiye. Yahi 3 screens live demo me judge ko dikhani hain!
+  </div>
+
+  <!-- ==================== SECTION 7: QR & GPS VERIFICATION ==================== -->
+  <div class="section-break"></div>
+  <h1>7. Facility & Location Verification (Anti-Cheat Geofence)</h1>
+  <p>
+    To guarantee inspector physical presence, NIRIKSHAN utilizes a <strong>Two-Factor Physical Proof</strong> mechanism combining cryptographically generated QR codes and mobile GPS coordinates evaluated via the Haversine distance formula.
+  </p>
+
+  <pre>
+// Haversine Calculation (Executed locally on Mobile & verified on Fastify Backend)
+function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371e3; // Earth radius in meters
+  const φ1 = (lat1 * Math.PI) / 180;
+  const φ2 = (lat2 * Math.PI) / 180;
+  const Δφ = ((lat2 - lat1) * Math.PI) / 180;
+  const Δλ = ((lon2 - lon1) * Math.PI) / 180;
+
+  const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
+            Math.cos(φ1) * Math.cos(φ2) *
+            Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return R * c; // Distance in meters
+}
+  </pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Verification Factor</th>
+        <th>Tolerance / Rule</th>
+        <th>Success State</th>
+        <th>Failure / Exception Handling</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Facility QR Code</strong></td>
+        <td>Contains signed JSON string: <code>{ facilityId, code, hash }</code></td>
+        <td>Validates facility ID and matches assigned task</td>
+        <td>Invalid QR alert: "QR Code does not match assigned facility."</td>
+      </tr>
+      <tr>
+        <td><strong>GPS Geofence</strong></td>
+        <td>Within <strong>150 meters</strong> of facility coordinates</td>
+        <td>Unlocks checklist automatically</td>
+        <td>Red warning: "You are [X] meters away. Please enter the facility."</td>
+      </tr>
+      <tr>
+        <td><strong>Indoor / Basements (GPS Drift)</strong></td>
+        <td>If GPS accuracy > 50m (poor satellite fix)</td>
+        <td>Allows fallback with supervisor OTP / reason log</td>
+        <td>Prevents false lockout while logging an audit warning in backend</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Dual validation prevents both spoofing (QR codes cannot be scanned remotely without GPS spoofing) and GPS inaccuracy (geofence ensures the inspector is actually on campus).
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Demo me kaise dikhana hai:</strong> Ek printout nikal lena facility QR code ka. Mobile app se scan karte hi screen par aayega "Facility Verified! Distance: 15m. Allowed: 150m. Inspection Unlocked!". Agar judge bole ki GPS spoof ho sakta hai, bolna "Sir, QR code physical building ke andar laga hota hai aur geofence dono match hona zaroori hai."
+  </div>
+
+  <!-- ==================== SECTION 8: DYNAMIC CHECKLIST SYSTEM ==================== -->
+  <h1>8. Dynamic Inspection Checklist Engine</h1>
+  <p>
+    Hardcoding checklist questions inside the mobile app is an amateur mistake. NIRIKSHAN uses a <strong>Dynamic Template Schema</strong> stored in MongoDB. The mobile app fetches the template dynamically via <code>GET /templates/:id</code> and renders interactive input cards based on the JSON specification.
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <h3>Checklist Categories</h3>
+      <ul>
+        <li><strong>Infrastructure:</strong> Structural stability, electrical wiring, water pipelines, roofing.</li>
+        <li><strong>Cleanliness & Sanitation:</strong> Washroom hygiene, waste disposal, pest control.</li>
+        <li><strong>Fire & Life Safety:</strong> Extinguisher expiration, fire exits unblocked, alarm operational.</li>
+        <li><strong>Staff & Attendance:</strong> Required medical/security staff present, register maintained.</li>
+        <li><strong>Equipment & Tools:</strong> Machinery operational, calibration records valid.</li>
+        <li><strong>Statutory Compliance:</strong> Licenses displayed, emergency numbers pasted.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Response Types & Triggers</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>UI Style</th>
+            <th>Trigger Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>PASS</code></td>
+            <td><span class="pill pill-low">Green</span></td>
+            <td>Satisfactory compliance; advances to next item.</td>
+          </tr>
+          <tr>
+            <td><code>NEEDS_ATTENTION</code></td>
+            <td><span class="pill pill-medium">Yellow</span></td>
+            <td>Prompts inspector to add brief observation note.</td>
+          </tr>
+          <tr>
+            <td><code>FAIL</code></td>
+            <td><span class="pill pill-high">Orange</span></td>
+            <td>Mandates photographic evidence capture.</td>
+          </tr>
+          <tr>
+            <td><code>N/A</code></td>
+            <td><span class="pill pill-dark">Grey</span></td>
+            <td>Item skipped with mandatory one-line reason.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Templates are completely dynamic. Admins can update questions, reorder categories, or change standards on the web dashboard without updating or reinstalling the mobile application.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Checklist ka rule:</strong> Mobile developer ko koi question hardcode nahi karna hai. Backend se array of questions aayega <code>questions: [{ id, text, category, mandatoryPhotoOnFail }]</code> aur mobile app usko map karke render karegi. Agar item <code>FAIL</code> ho, toh photo button compulsory enable ho jaana chahiye.
+  </div>
+
+  <!-- ==================== SECTION 9: ISSUE REPORTING & SEVERITY ==================== -->
+  <div class="section-break"></div>
+  <h1>9. Issue Reporting System & Severity Matrix</h1>
+  <p>
+    When an inspector identifies a violation, an <strong>Issue Entity</strong> is spawned. Every issue is categorized into one of four severity tiers with predefined SLA (Service Level Agreements) and escalation logic:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th>Definition & Examples</th>
+        <th>System Reaction / Notification</th>
+        <th>Resolution SLA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-critical">CRITICAL</span></td>
+        <td>Immediate threat to human life or property (e.g., exposed high-voltage cables, blocked primary fire exit, gas leak).</td>
+        <td><strong>Instant WebSocket Siren</strong> + Persistent red banner on supervisor dashboard + SMS/Push notification.</td>
+        <td><strong>Under 4 Hours</strong></td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-high">HIGH</span></td>
+        <td>Major operational failure or legal violation (e.g., CCTV completely down, expired food in cafeteria, broken elevator).</td>
+        <td>High-priority highlight on supervisor dashboard + assigned to department head.</td>
+        <td><strong>Within 24 Hours</strong></td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-medium">MEDIUM</span></td>
+        <td>Moderate non-compliance (e.g., non-functional water dispenser, peeling paint, cracked window pane).</td>
+        <td>Added to regular maintenance worklist.</td>
+        <td><strong>Within 72 Hours</strong></td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">LOW</span></td>
+        <td>Minor cosmetic defect (e.g., missing signpost, flickering light tube, dusty storage room).</td>
+        <td>Logged for routine monthly maintenance review.</td>
+        <td><strong>7 Days</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    <strong>CRITICAL</strong> severity is special: It bypasses standard polling intervals and triggers an instant, unmissable broadcast event across all connected supervisor dashboards.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Hackathon Ka Sabse Bada Demo Point:</strong> Jab inspector mobile me <em>CRITICAL</em> select karke submit karega, Web Dashboard par bina reload kiye turant screen par ek pop-up flash hoga aur alert sound play hoga. Ye dekh kar judges sabse zyada impress hote hain!
+  </div>
+
+  <!-- ==================== SECTION 10: REAL-TIME WEBSOCKETS ==================== -->
+  <h1>10. Real-Time Monitoring & WebSocket Architecture</h1>
+  <p>
+    Real-time communication is powered by <strong>Fastify WebSockets</strong>. The server establishes persistent bi-directional channels grouped into logical rooms based on user role and facility jurisdiction:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Event Name</th>
+        <th>Sender</th>
+        <th>Receiver(s)</th>
+        <th>Payload Highlights</th>
+        <th>Dashboard Reaction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>inspection:started</code></td>
+        <td>Mobile App</td>
+        <td>Admin / Supervisors</td>
+        <td><code>{ inspectionId, inspectorId, facilityId, timestamp }</code></td>
+        <td>Facility pin on live map turns from Gray to Pulsing Blue.</td>
+      </tr>
+      <tr>
+        <td><code>inspection:progress</code></td>
+        <td>Mobile App</td>
+        <td>Supervisors</td>
+        <td><code>{ inspectionId, completedItems, totalItems, percent }</code></td>
+        <td>Progress bar updates smoothly (e.g., "14/25 items audited").</td>
+      </tr>
+      <tr>
+        <td><code>issue:critical</code></td>
+        <td>Mobile App</td>
+        <td>All Admins & Supervisors</td>
+        <td><code>{ issueId, title, facilityName, photoUrl, severity, coords }</code></td>
+        <td>Red siren popup modal, sound chime, counter badge increments.</td>
+      </tr>
+      <tr>
+        <td><code>inspection:completed</code></td>
+        <td>Mobile App</td>
+        <td>Admin / Supervisors</td>
+        <td><code>{ inspectionId, score, totalIssues, summary }</code></td>
+        <td>Map pin turns Green; inspection moves to 'Review Required'.</td>
+      </tr>
+      <tr>
+        <td><code>issue:status_updated</code></td>
+        <td>Web Dashboard</td>
+        <td>Mobile & Web Clients</td>
+        <td><code>{ issueId, newStatus, assignedTo, remarks }</code></td>
+        <td>Kanban column card moves automatically.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    No polling loops (<code>setInterval</code>) are allowed. Everything relies on clean, low-latency WebSocket push notifications using Fastify WebSocket rooms.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Web Developer & Backend Dev dhyan do:</strong> Backend me <code>fastify-websocket</code> ya <code>socket.io</code> laga lo. Web dashboard me React component ke <code>useEffect</code> me socket listen karna hai. Jab bhi <code>issue:critical</code> aaye, audio chime bajao aur state update karke toast alert show karo.
+  </div>
+
+  <!-- ==================== SECTION 11: ADMIN WEB DASHBOARD ==================== -->
+  <div class="section-break"></div>
+  <h1>11. Admin Web Command Center (React + Vite + Tailwind)</h1>
+  <p>
+    The web command center is built with <strong>React 18 + Vite + TypeScript + Tailwind CSS</strong> with Lucide icons and Chart.js/Recharts for visual clarity.
+  </p>
+
+  <div class="grid-2">
+    <div class="screen-card">
+      <span class="screen-num">SECTION 01</span>
+      <div class="screen-title">Executive KPI Overview</div>
+      <div class="screen-desc">
+        Top statistics cards: Total Inspections, Active Right Now, Critical Hazards Pending, Total Facilities Audited. Color-coded sparklines and 24-hour delta indicators.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 02</span>
+      <div class="screen-title">Live Inspection Map & Stream</div>
+      <div class="screen-desc">
+        Leaflet/Mapbox interactive view showing facilities with status markers (Idle, Inspecting, Hazard Alert). Right panel contains real-time terminal-style live audit feed.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 03</span>
+      <div class="screen-title">Inspection Scheduler & Management</div>
+      <div class="screen-desc">
+        Calendar and table view of all inspections. Filter by date, facility, inspector, and status. One-click button: <em>'Assign New Inspection'</em> modal.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 04</span>
+      <div class="screen-title">Facilities Master Directory</div>
+      <div class="screen-desc">
+        CRUD table of all registered premises. View coordinates, address, facility type, and download generated printable QR Code sticker PDFs.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 05</span>
+      <div class="screen-title">Issue Tracking Kanban Board</div>
+      <div class="screen-desc">
+        Drag-and-drop or status-click columns: <code>REPORTED</code> ➔ <code>ASSIGNED</code> ➔ <code>IN_PROGRESS</code> ➔ <code>RESOLVED</code> ➔ <code>VERIFIED</code>. Includes photo thumbnails and severity pills.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 06</span>
+      <div class="screen-title">Critical Alerts Command Center</div>
+      <div class="screen-desc">
+        High-urgency triage queue dedicated strictly to CRITICAL and HIGH severity issues. Audio alert toggle, instant dispatch modal, escalation timer showing remaining SLA.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 07</span>
+      <div class="screen-title">Inspector Tracking & Rosters</div>
+      <div class="screen-desc">
+        Field officer directory. Status indicators (On-Duty, In-Transit, On-Site, Offline), daily completion metrics, phone/contact shortcuts.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 08</span>
+      <div class="screen-title">Analytics & Compliance Heatmaps</div>
+      <div class="screen-desc">
+        Compliance scores per department, top recurring violations bar chart (e.g., "Fire safety accounts for 42% of all failures"), monthly trend lines.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 09</span>
+      <div class="screen-title">Audit Reports & Export</div>
+      <div class="screen-desc">
+        Generate comprehensive, official PDF inspection summary certificates complete with photo attachments, inspector digital signatures, and geo-timestamps.
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <span class="screen-num">SECTION 10</span>
+      <div class="screen-title">User & Role Management</div>
+      <div class="screen-desc">
+        Admin settings to provision new inspectors, assign supervisors to regional zones, reset credentials, and configure system alert thresholds.
+      </div>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    The web dashboard prioritizes high information density and live action: An authority should be able to look at the screen for 5 seconds and instantly know if there is a crisis.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Web Developer ke liye:</strong> Vite + React + Tailwind use karo. Header me ek live indicator daalna: <code>● LIVE WEBSOCKET CONNECTED</code> (green light). Sidebar me 5 main pages zaroor chalne chahiye: Overview, Live Inspections, Facilities, Issues Kanban, aur Critical Alerts.
+  </div>
+
+  <!-- ==================== SECTION 12: OFFLINE MODE ==================== -->
+  <div class="section-break"></div>
+  <h1>12. Offline-First Architecture & Sync Strategy (Hackathon MVP)</h1>
+  <p>
+    Field inspectors routinely audit basements, rural schools, and high-security zones with zero cellular reception. The application must never crash or block the inspector when offline.
+  </p>
+
+  <h3>Offline Storage Pipeline (Expo SQLite / AsyncStorage)</h3>
+  <pre>
+  [Inspector Taps 'Pass' / Takes Photo]
+                 │
+                 ▼
+  [Local SQLite Store: Active Inspection Draft] ───> Instant UI response (Zero Lag)
+                 │
+                 ▼
+     [Network Connectivity Listener]
+                 │
+      ┌──────────┴──────────┐
+      ▼                     ▼
+  [ONLINE]              [OFFLINE]
+      │                     │
+      │                     └───> Append Action to `sync_queue` table with status='PENDING'
+      ▼
+  Send to Fastify API
+      │
+      ├──> On Success: Clear from `sync_queue`
+      └──> On Failure: Increment retryCount; keep in queue
+  </pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sync Entity</th>
+        <th>Offline Storage Strategy</th>
+        <th>Sync Order Priority</th>
+        <th>Conflict Resolution Policy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Checklist Answers</strong></td>
+        <td>Stored as key-value JSON in local SQLite draft table.</td>
+        <td>Priority 1 (Lightweight JSON payloads).</td>
+        <td>Client-timestamped append-only. Later timestamps overwrite earlier drafts.</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Photos</strong></td>
+        <td>Saved to local device filesystem via <code>FileSystem.documentDirectory</code>.</td>
+        <td>Priority 2 (Queued sequentially to prevent network choke).</td>
+        <td>Upload to Cloudinary first; obtain URL; then sync issue record.</td>
+      </tr>
+      <tr>
+        <td><strong>Issues & Hazards</strong></td>
+        <td>Saved in local <code>pending_issues</code> table.</td>
+        <td>Priority 1 (Critical issues sync immediately upon reconnection).</td>
+        <td>Always created as new documents in backend with client GUID.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    An MVP sync queue requires only 3 database columns: <code>id</code>, <code>endpoint</code>, <code>payloadJson</code>, and <code>status</code>. When <code>NetInfo.isConnected === true</code>, iterate through the queue sequentially.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Overengineering se bacho:</strong> Hackathon me complex CRDTs ya complex sync libraries mat lagao. Simple logic rakho: Mobile me local array me save karo, jaise hi internet wapas aaye, ek loop chala kar backend ko POST request bhej do aur queue clean kar do. Demo me Airplane mode on karke photo khinch ke dikhao, fir off karke sync hote hue dikhao!
+  </div>
+
+  <!-- ==================== SECTION 13: BACKEND ARCHITECTURE ==================== -->
+  <h1>13. Backend Architecture (Node.js + Fastify + TypeScript)</h1>
+  <p>
+    We choose <strong>Fastify</strong> over Express because it is up to 2x faster, has built-in JSON Schema validation via Ajv, and offers first-class TypeScript and WebSocket support.
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <h3>Modular Directory Structure</h3>
+      <pre>
+backend/
+├── src/
+│   ├── config/          # DB, Cloudinary, JWT, Env
+│   ├── modules/
+│   │   ├── auth/        # Login, Register, JWT, Roles
+│   │   ├── facilities/  # QR generation, CRUD, Geofence
+│   │   ├── templates/   # Dynamic Checklist schemas
+│   │   ├── inspections/ # Start, checklist, submit
+│   │   ├── issues/      # Triage, severity, status FSM
+│   │   └── media/       # Cloudinary upload handlers
+│   ├── sockets/         # WebSocket rooms & broadcast
+│   ├── middlewares/     # AuthGuard, RoleGuard, Logger
+│   ├── utils/           # Geo distance, formatters
+│   ├── app.ts           # Fastify instance & plugins
+│   └── server.ts        # Server entrypoint (Port 5000)
+├── package.json
+└── tsconfig.json
+      </pre>
+    </div>
+    <div>
+      <h3>Architectural Layering</h3>
+      <ul>
+        <li><strong>Controller / Route Layer:</strong> HTTP parameter parsing, Fastify route schemas, status code mapping.</li>
+        <li><strong>Service Layer:</strong> Pure business logic, geofence radius evaluation, issue status transition validation.</li>
+        <li><strong>Data Access Layer:</strong> Mongoose models, indexing, compound queries, atomic updates.</li>
+        <li><strong>Real-Time Dispatcher:</strong> Intercepts mutations and broadcasts events across active WebSocket clients.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    The backend architecture separates transport (Fastify routes) from business logic (services), ensuring that real-time notifications and DB persistence never block the request-response thread.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Backend Developer ke liye:</strong> Fastify server port 5000 par chalega. Har module ka alag folder hoga (auth, facilities, inspections, issues). Code fail nahi hona chahiye, isliye try-catch aur standard JSON response format rakho: <code>{ success: true, data: ... }</code> ya <code>{ success: false, message: ... }</code>.
+  </div>
+
+  <!-- ==================== SECTION 14: DATABASE SCHEMAS ==================== -->
+  <div class="section-break"></div>
+  <h1>14. Database Design & Mongoose Schemas (MongoDB)</h1>
+  <p>MongoDB provides the document flexibility required for dynamic checklist questionnaires and variable inspection items.</p>
+
+  <h3>1. User Schema & 2. Facility Schema</h3>
+  <pre>
+// User Collection (Inspectors, Supervisors, Admins)
+const UserSchema = new Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true, index: true },
+  passwordHash: { type: String, required: true },
+  role: { type: String, enum: ['ADMIN', 'SUPERVISOR', 'INSPECTOR'], required: true, index: true },
+  phone: { type: String, required: true },
+  assignedZone: { type: String, default: 'General' },
+  isActive: { type: Boolean, default: true }
+}, { timestamps: true });
+
+// Facility Collection
+const FacilitySchema = new Schema({
+  name: { type: String, required: true },
+  facilityCode: { type: String, required: true, unique: true, index: true },
+  category: { type: String, enum: ['HOSPITAL', 'SCHOOL', 'FOOD_OUTLET', 'CONSTRUCTION', 'MUNICIPAL'], required: true },
+  address: { type: String, required: true },
+  location: {
+    type: { type: String, enum: ['Point'], default: 'Point' },
+    coordinates: { type: [Number], required: true } // [longitude, latitude]
+  },
+  geofenceRadiusMeters: { type: Number, default: 150 },
+  qrSecret: { type: String, required: true },
+  contactPerson: { name: String, phone: String }
+}, { timestamps: true });
+FacilitySchema.index({ location: '2dsphere' });
+  </pre>
+
+  <h3>3. Inspection & 4. Issue Schema</h3>
+  <pre>
+// Inspection Collection
+const InspectionSchema = new Schema({
+  facility: { type: Schema.Types.ObjectId, ref: 'Facility', required: true, index: true },
+  inspector: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+  template: { type: Schema.Types.ObjectId, ref: 'InspectionTemplate', required: true },
+  scheduledDate: { type: Date, required: true, index: true },
+  status: { type: String, enum: ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'MISSED'], default: 'SCHEDULED', index: true },
+  verificationProof: {
+    verifiedAt: Date,
+    qrCodeScanned: String,
+    gpsLatitude: Number,
+    gpsLongitude: Number,
+    distanceMeters: Number,
+    verifiedSuccessfully: Boolean
+  },
+  checklistAnswers: [{
+    questionId: String,
+    category: String,
+    questionText: String,
+    response: { type: String, enum: ['PASS', 'FAIL', 'NEEDS_ATTENTION', 'NOT_APPLICABLE'] },
+    notes: String,
+    photoEvidenceUrls: [String]
+  }],
+  signatureUrl: String,
+  overallScore: Number, // Percentage 0-100%
+  completedAt: Date
+}, { timestamps: true });
+
+// Issue Collection
+const IssueSchema = new Schema({
+  inspection: { type: Schema.Types.ObjectId, ref: 'Inspection', required: true, index: true },
+  facility: { type: Schema.Types.ObjectId, ref: 'Facility', required: true, index: true },
+  reportedBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  category: { type: String, required: true },
+  severity: { type: String, enum: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'], required: true, index: true },
+  status: { type: String, enum: ['REPORTED', 'PENDING', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'VERIFIED', 'CLOSED'], default: 'REPORTED', index: true },
+  photoEvidence: [{ url: String, timestamp: Date, coords: [Number] }],
+  resolutionProof: {
+    resolvedAt: Date,
+    resolvedByNotes: String,
+    repairPhotoUrl: String
+  },
+  assignedTechnician: { name: String, phone: String, assignedAt: Date }
+}, { timestamps: true });
+  </pre>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Schemas are indexed for query performance on <code>status</code>, <code>facility</code>, and <code>severity</code>. MongoDB's <code>2dsphere</code> index enables geospatial verification queries.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Database Schema Clear Hai:</strong> 4 main tables banegi: Users, Facilities, Inspections aur Issues. Inspection ke andar checklist ke answers ka array save hoga aur Issues alag collection me rahenge taaki Supervisor dashboard par unhe filter aur update karna aasan ho.
+  </div>
+
+  <!-- ==================== SECTION 15: MEDIA STORAGE ==================== -->
+  <div class="section-break"></div>
+  <h1>15. Media Storage System (Cloudinary Pipeline)</h1>
+  <p>
+    Photos captured during inspection must <strong>never</strong> be stored as binary blobs inside MongoDB. Doing so bloats database memory and slows query performance. We use <strong>Cloudinary CDN</strong>.
+  </p>
+
+  <pre>
+  [Mobile Camera] ──> [Compress Image: JPEG 70%, max 1200px width]
+                             │
+                             ▼
+            [Direct Signed Upload to Cloudinary]
+                             │
+                             ▼
+               [Cloudinary Returns Secure HTTPS URL]
+                             │
+                             ▼
+  [Fastify API: Saves only the string URL in MongoDB document]
+  </pre>
+
+  <ul>
+    <li><strong>Client-Side Compression:</strong> Expo Image Manipulator resizes images to maximum 1280px width at 75% JPEG quality before upload. Drops file size from 6MB to ~350KB.</li>
+    <li><strong>Security:</strong> Fastify provides short-lived signed upload signatures or uses an authorized server-side multipart stream endpoint (<code>POST /media/upload</code>).</li>
+    <li><strong>Fallback Handling:</strong> If Cloudinary upload times out, store photo locally in device filesystem and retry upload when connection stabilizes.</li>
+  </ul>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Only secure URLs (e.g. <code>https://res.cloudinary.com/demo/image/upload/...</code>) are stored in MongoDB. Fast uploads, minimal bandwidth usage, and instantaneous rendering on the web dashboard.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Photo Upload Ka Tarika:</strong> Ek free Cloudinary account banao (cloud name, api key, upload preset le lo). Mobile app photo khinchte hi usko pehle compress karegi, Cloudinary par upload karegi, aur jo URL aayega wahi backend ko issue ke sath bhejegi. Simple aur fast!
+  </div>
+
+  <!-- ==================== SECTION 16: AUTH & SECURITY ==================== -->
+  <h1>16. Authentication & Security Architecture</h1>
+  <p>
+    Authentication utilizes standard stateless <strong>JSON Web Tokens (JWT)</strong> with passwords hashed using <strong>bcrypt</strong> (salt rounds: 10).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Security Layer</th>
+        <th>Implementation Method</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Password Security</strong></td>
+        <td><code>bcrypt.hash(password, 10)</code></td>
+        <td>Prevents plaintext password exposure in database dumps.</td>
+      </tr>
+      <tr>
+        <td><strong>Access Token</strong></td>
+        <td>JWT signed with <code>process.env.JWT_SECRET</code> (24h expiry)</td>
+        <td>Carries user ID, email, and role inside signed claims.</td>
+      </tr>
+      <tr>
+        <td><strong>Route Protection</strong></td>
+        <td>Fastify <code>preHandler</code> hook (<code>verifyAuth</code>)</td>
+        <td>Extracts Bearer token from <code>Authorization</code> header; decodes user.</td>
+      </tr>
+      <tr>
+        <td><strong>Role Guard</strong></td>
+        <td><code>checkRole(['ADMIN', 'SUPERVISOR'])</code></td>
+        <td>Restricts critical endpoints (e.g., creating templates or closing issues).</td>
+      </tr>
+      <tr>
+        <td><strong>Input Validation</strong></td>
+        <td>Fastify Typebox / Ajv JSON Schema</td>
+        <td>Guards against injection attacks and malformed request bodies.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Practical, industry-standard authentication without over-complexity: Secure JWTs, role-based Fastify route guards, and encrypted password storage.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Security Tips:</strong> JWT token me <code>id</code> aur <code>role</code> dono pass karna hai. Mobile me token ko <code>AsyncStorage</code> ya <code>SecureStore</code> me save karenge aur har API request ke header me <code>Authorization: Bearer &lt;token&gt;</code> bhejenge.
+  </div>
+
+  <!-- ==================== SECTION 17: COMPLETE REST API SPEC ==================== -->
+  <div class="section-break"></div>
+  <h1>17. Complete REST API Specification</h1>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%;">Method</th>
+        <th style="width: 25%;">Endpoint</th>
+        <th style="width: 25%;">Purpose</th>
+        <th style="width: 25%;">Request / Response</th>
+        <th style="width: 15%;">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/auth/login</code></td>
+        <td>Inspector / Admin authentication</td>
+        <td><code>{ email, password }</code> ➔ <code>{ token, user }</code></td>
+        <td>Public</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/auth/register</code></td>
+        <td>Create new system user</td>
+        <td><code>{ name, email, password, role, phone }</code></td>
+        <td>Admin</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-must">GET</span></td>
+        <td><code>/api/v1/facilities</code></td>
+        <td>List all facilities with coordinates</td>
+        <td>Query: <code>?category=&search=</code></td>
+        <td>All Roles</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/facilities</code></td>
+        <td>Register new facility & generate QR</td>
+        <td><code>{ name, category, address, coords, radius }</code></td>
+        <td>Admin</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-must">GET</span></td>
+        <td><code>/api/v1/inspections/assigned</code></td>
+        <td>Get inspections assigned to logged-in inspector</td>
+        <td>Returns list of today's tasks</td>
+        <td>Inspector</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/inspections</code></td>
+        <td>Schedule new inspection</td>
+        <td><code>{ facilityId, inspectorId, templateId, date }</code></td>
+        <td>Admin / Sup</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-high">POST</span></td>
+        <td><code>/api/v1/inspections/:id/verify</code></td>
+        <td>Verify physical presence (QR + GPS)</td>
+        <td><code>{ qrCode, lat, lon }</code> ➔ <code>{ verified: true }</code></td>
+        <td>Inspector</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/inspections/:id/start</code></td>
+        <td>Kickoff inspection audit</td>
+        <td>Emits <code>inspection:started</code> event</td>
+        <td>Inspector</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-medium">PATCH</span></td>
+        <td><code>/api/v1/inspections/:id/answers</code></td>
+        <td>Save checklist response batch</td>
+        <td><code>{ answers: [...] }</code></td>
+        <td>Inspector</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/inspections/:id/submit</code></td>
+        <td>Finalize and lock inspection</td>
+        <td><code>{ signatureUrl, score }</code></td>
+        <td>Inspector</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-critical">POST</span></td>
+        <td><code>/api/v1/issues</code></td>
+        <td>Report hazard / issue</td>
+        <td><code>{ inspectionId, title, severity, photos, desc }</code></td>
+        <td>Inspector</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-must">GET</span></td>
+        <td><code>/api/v1/issues</code></td>
+        <td>Query issues with filters</td>
+        <td>Query: <code>?severity=CRITICAL&status=REPORTED</code></td>
+        <td>All Roles</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-medium">PATCH</span></td>
+        <td><code>/api/v1/issues/:id/status</code></td>
+        <td>Update issue lifecycle status</td>
+        <td><code>{ status, assignedTechnician, notes }</code></td>
+        <td>Supervisor</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-low">POST</span></td>
+        <td><code>/api/v1/media/upload</code></td>
+        <td>Upload photo evidence to Cloudinary</td>
+        <td>Multipart form data (file) ➔ <code>{ url }</code></td>
+        <td>All Roles</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-must">GET</span></td>
+        <td><code>/api/v1/analytics/overview</code></td>
+        <td>Top dashboard KPI metrics</td>
+        <td>Returns counts of active, pending & resolved</td>
+        <td>Admin / Sup</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Standardized RESTful routes under <code>/api/v1/</code> prefix with uniform response payloads and role-specific HTTP status codes.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>API Contract:</strong> Backend aur Frontend developers is table ko print karke desk par rakh lo! Sabhi endpoints isi tarah banenge. Har API me success par <code>{ success: true, data: ... }</code> return hoga. Koi endpoint change mat karna taaki integration smooth rahe.
+  </div>
+
+  <!-- ==================== SECTION 18: SYSTEM ARCHITECTURE DIAGRAM ==================== -->
+  <div class="section-break"></div>
+  <h1>18. Complete System Architecture & Data Flow Diagram</h1>
+  <pre>
+  ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                                     CLIENT TIERS                                            │
+  │                                                                                             │
+  │   📱 MOBILE APP (React Native / Expo)                 💻 ADMIN DASHBOARD (React + Vite)      │
+  │   ├── Camera & Geotag Engine                          ├── Real-Time KPI Cards & Alert Sirens│
+  │   ├── QR Code Reader & GPS Haversine Validator        ├── Interactive Live Map (Leaflet)    │
+  │   ├── Dynamic Checklist Renderer                      ├── Drag-and-Drop Issue Kanban Board  │
+  │   └── Local SQLite Draft & Sync Queue                 └── PDF Inspection Certificate Export │
+  └──────────────────────────────┬──────────────────────────────────────────────┬───────────────┘
+                                 │                                              │
+                     REST HTTPS  │  WebSocket                                   │  WebSocket / REST
+                     Requests    │  (bi-directional)                            │  (bi-directional)
+                                 ▼                                              ▼
+  ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                              BACKEND FASTIFY API GATEWAY                                    │
+  │                                                                                             │
+  │   ├── JWT Auth & Role-Based Access Control (RBAC Guard)                                     │
+  │   ├── Geofence Verification Service (150m boundary check)                                   │
+  │   ├── WebSocket Room Manager ('admin_room', 'supervisor_facility_{id}')                     │
+  │   ├── Dynamic Checklist Template Engine                                                     │
+  │   └── Media Proxy to Cloudinary CDN                                                         │
+  └──────────────────────────────┬──────────────────────────────────────────────┬───────────────┘
+                                 │                                              │
+                                 ▼                                              ▼
+  ┌──────────────────────────────────────────────┐        ┌─────────────────────────────────────┐
+  │         MONGODB DATABASE (ATLAS / LOCAL)     │        │          CLOUDINARY CDN             │
+  │                                              │        │                                     │
+  │   ├── Users Collection (Auth & Roles)        │        │   ├── Photo Evidence Storage        │
+  │   ├── Facilities Collection (GeoJSON 2dsphere)│        │   ├── Auto Compression & Resizing   │
+  │   ├── Inspections & Answers Collection       │        │   └── Secure HTTPS Deliverable URLs │
+  │   └── Issues Collection (Status FSM)         │        └─────────────────────────────────────┘
+  └──────────────────────────────────────────────┘
+  </pre>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Clean separation of concerns: Fastify acts as the central conductor orchestrating MongoDB persistence, Cloudinary asset delivery, and instant WebSocket notifications to the browser.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>System Diagram Samjho:</strong> Mobile aur Dashboard dono Fastify backend se baat karte hain. Photos direct Cloudinary par jaati hain aur uska link MongoDB me save hota hai. Jaise hi Mobile koi event bhejta hai, Fastify turant use Web Dashboard par push kar deta hai!
+  </div>
+
+  <!-- ==================== SECTION 19: TEAM DIVISION ==================== -->
+  <h1>19. Team Workload Division & Ownership Matrix</h1>
+  <p>To eliminate friction, each team member has 100% autonomous ownership over their specific codebase slice:</p>
+
+  <div class="grid-2">
+    <div class="screen-card" style="border-top: 4px solid #4f46e5;">
+      <h3 style="color:#4f46e5; margin-top:0;">TEAM MEMBER 1: Mobile App Lead</h3>
+      <div class="screen-desc">
+        <strong>Primary Focus:</strong> React Native / Expo Application.<br>
+        <strong>Files Owned:</strong> <code>mobile/src/screens/*</code>, <code>mobile/src/components/*</code>, <code>mobile/src/services/api.ts</code>.<br>
+        <strong>Responsibilities:</strong>
+        <ul>
+          <li>Build all 15 mobile screens with React Navigation.</li>
+          <li>Integrate Expo Camera and Expo BarCodeScanner.</li>
+          <li>Implement GPS location checking with Expo Location.</li>
+          <li>Ensure offline saving to SQLite/AsyncStorage.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen-card" style="border-top: 4px solid #16a34a;">
+      <h3 style="color:#16a34a; margin-top:0;">TEAM MEMBER 2: Backend & API Lead</h3>
+      <div class="screen-desc">
+        <strong>Primary Focus:</strong> Fastify Server & Business Logic.<br>
+        <strong>Files Owned:</strong> <code>backend/src/modules/*</code>, <code>backend/src/routes/*</code>, <code>backend/src/server.ts</code>.<br>
+        <strong>Responsibilities:</strong>
+        <ul>
+          <li>Configure Fastify, JWT auth, and role guards.</li>
+          <li>Implement REST API endpoints (Auth, Facilities, Inspections, Issues).</li>
+          <li>Implement Geofence distance calculation logic.</li>
+          <li>Write clean database seed script with mock data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen-card" style="border-top: 4px solid #d97706;">
+      <h3 style="color:#d97706; margin-top:0;">TEAM MEMBER 3: Admin Web Dashboard Lead</h3>
+      <div class="screen-desc">
+        <strong>Primary Focus:</strong> React + Vite + Tailwind Web Application.<br>
+        <strong>Files Owned:</strong> <code>web/src/pages/*</code>, <code>web/src/components/*</code>, <code>web/src/context/*</code>.<br>
+        <strong>Responsibilities:</strong>
+        <ul>
+          <li>Build executive KPI cards and Live Inspection Feed.</li>
+          <li>Implement interactive Leaflet map for facilities.</li>
+          <li>Build Issue Kanban Board with status transitions.</li>
+          <li>Design popup modal with audio siren for CRITICAL alerts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen-card" style="border-top: 4px solid #9333ea;">
+      <h3 style="color:#9333ea; margin-top:0;">TEAM MEMBER 4: Database, WebSockets & Integration Lead</h3>
+      <div class="screen-desc">
+        <strong>Primary Focus:</strong> MongoDB, Real-Time Socket, Media & Presentation.<br>
+        <strong>Files Owned:</strong> <code>backend/src/sockets/*</code>, <code>backend/src/models/*</code>, Demo Script & Pitch Deck.<br>
+        <strong>Responsibilities:</strong>
+        <ul>
+          <li>Set up MongoDB Atlas and Mongoose schemas with indexes.</li>
+          <li>Implement WebSocket rooms and broadcast triggers.</li>
+          <li>Set up Cloudinary integration for photo uploads.</li>
+          <li>Orchestrate end-to-end testing and the 5-minute live demo run.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Zero overlap: Member 1 owns Mobile, Member 2 owns Backend REST, Member 3 owns Web UI, and Member 4 bridges them with WebSockets, DB schemas, and Demo execution.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Kaam ka batwara clear hai:</strong> Koi kisi ke file me hath nahi daalega bina bataye. Mobile wala sirf <code>mobile/</code> folder me kaam karega, Web wala sirf <code>web/</code> me, aur Backend wala sirf <code>backend/</code> me. Member 4 ka kaam hai sabko jodh kar demo chalana!
+  </div>
+
+  <!-- ==================== SECTION 20: DEVELOPMENT PHASES ==================== -->
+  <div class="section-break"></div>
+  <h1>20. Development Phases & Hackathon Timeline (36 Hours)</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Hours</th>
+        <th>Core Objective</th>
+        <th>Deliverables & Checkpoints</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>PHASE 1</strong></td>
+        <td>Hour 00 - 04</td>
+        <td>Project Setup & Monorepo Init</td>
+        <td>Initialize Git, Fastify backend skeleton, Vite React web dashboard, Expo mobile app. Verify all 3 run locally.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 2</strong></td>
+        <td>Hour 04 - 08</td>
+        <td>Authentication & DB Modeling</td>
+        <td>MongoDB connection, User/Facility/Inspection/Issue Mongoose schemas, JWT login endpoints, seeded mock users.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 3</strong></td>
+        <td>Hour 08 - 14</td>
+        <td>Core Inspection APIs & Logic</td>
+        <td>Checklist template endpoints, inspection scheduling, Haversine verification logic, Cloudinary upload route.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 4</strong></td>
+        <td>Hour 14 - 20</td>
+        <td>Mobile App Core Screens</td>
+        <td>Login screen, assigned inspections list, camera integration, dynamic checklist input cards, local draft storage.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 5</strong></td>
+        <td>Hour 20 - 26</td>
+        <td>Web Dashboard UI & Views</td>
+        <td>Overview KPI cards, live facility map, Kanban issue board, facility creation modal with QR download.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 6</strong></td>
+        <td>Hour 26 - 30</td>
+        <td>Real-Time WebSockets Integration</td>
+        <td>Fastify websocket plugin, mobile event dispatchers, web audio siren popup on <code>issue:critical</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 7</strong></td>
+        <td>Hour 30 - 33</td>
+        <td>QR Code & GPS Geofence Hookup</td>
+        <td>Print physical QR sticker, calibrate mobile camera scanner, test 150m radius calculation on actual device.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 8</strong></td>
+        <td>Hour 33 - 35</td>
+        <td>End-to-End Dry Run & Polish</td>
+        <td>Rehearse the 5-minute live demo script 3 times. Fix styling glitches, prepare offline fallback dummy data.</td>
+      </tr>
+      <tr>
+        <td><strong>PHASE 9</strong></td>
+        <td>Hour 35 - 36</td>
+        <td>Pitch Deck Finalization & Rest</td>
+        <td>Finalize slides, rehearse presenter speaking notes, lock code repository (no last-minute commits).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Disciplined phase gates: By Hour 20 the core engine works; by Hour 30 real-time is live; the last 6 hours are strictly reserved for testing, demo rehearsals, and UI polish.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Time Management Mantra:</strong> Aakhiri ke 3 ghante me koi naya code nahi likhega! Hour 33 tak sab kuch freeze ho jana chahiye taaki hum aaram se demo aur presentation ki practice kar sakein.
+  </div>
+
+  <!-- ==================== SECTION 21: MVP FEATURE PRIORITY ==================== -->
+  <h1>21. MVP Feature Priority Matrix</h1>
+  <div class="grid-2">
+    <div>
+      <h3 style="color:#1e40af;">MUST BUILD (P0 - Non-Negotiable Core)</h3>
+      <ul>
+        <li>JWT Authentication & Role-Based Guards (Admin vs Inspector).</li>
+        <li>Facility Directory with printable QR codes & GPS coordinates.</li>
+        <li>QR Scanning + Location verification on mobile app.</li>
+        <li>Dynamic Inspection Checklist with Pass / Fail / Needs Attention.</li>
+        <li>Photo evidence capture & Cloudinary upload.</li>
+        <li>Issue creation with CRITICAL severity level.</li>
+        <li>Fastify WebSocket bridge triggering instant alert siren on Web.</li>
+        <li>Admin Web Dashboard with KPI overview & live issue feed.</li>
+      </ul>
+
+      <h3 style="color:#92400e; margin-top:14px;">SHOULD BUILD (P1 - High Value Polish)</h3>
+      <ul>
+        <li>Interactive Leaflet map showing facility pins on dashboard.</li>
+        <li>Issue lifecycle Kanban board (Reported ➔ Assigned ➔ Resolved).</li>
+        <li>Simple SQLite sync queue for offline checklist drafting.</li>
+        <li>Inspector profile and completed audit history.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:#475569;">NICE TO HAVE (P2 - If Time Permits)</h3>
+      <ul>
+        <li>PDF inspection summary report generation.</li>
+        <li>Digital signature pad for facility manager sign-off.</li>
+        <li>Department-wise compliance analytics charts.</li>
+        <li>SMS notification via Twilio on critical alerts.</li>
+      </ul>
+
+      <h3 style="color:#991b1b; margin-top:14px;">DO NOT BUILD (P3 - Instant Traps)</h3>
+      <ul>
+        <li>❌ Blockchain for immutable audit logging (Overkill).</li>
+        <li>❌ Mandatory AI/ML computer vision for auto-defect detection.</li>
+        <li>❌ Complex microservices architecture (Keep single Fastify server).</li>
+        <li>❌ Multi-tenant SaaS billing and subscription plans.</li>
+        <li>❌ Custom map tile servers (Use standard OpenStreetMap tiles).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Strict triage: If development runs behind schedule, immediately drop P2 items and ensure the P0 core loop (QR ➔ Checklist ➔ Photo ➔ WebSocket Alert) runs flawlessly.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Hackathon Ka Sach:</strong> Judges ko adhi-adhuri AI ya Blockchain nahi chahiye, unhe ek 100% working product chahiye. P0 features par focus rakho. Agar time kam bache toh PDF generation aur SMS alert chhod dena, lekin WebSocket alert aur QR scan zaroor chalna chahiye!
+  </div>
+
+  <!-- ==================== SECTION 22: HACKATHON LIVE DEMO FLOW ==================== -->
+  <div class="section-break"></div>
+  <h1>22. 5-Minute Winning Hackathon Live Demo Scenario</h1>
+  <p>Setup: Laptop running Web Command Center projected on screen; Inspector holding Mobile App connected via screen mirroring (scrcpy / AirPlay).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 12%;">Time</th>
+        <th style="width: 25%;">Presenter Action</th>
+        <th style="width: 35%;">What the Judges See</th>
+        <th style="width: 28%;">Speaking Script (Hinglish / English)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>0:00 - 0:45</strong></td>
+        <td>Admin introduces NIRIKSHAN and assigns inspection on Web Dashboard.</td>
+        <td>Clean Web Dashboard. Admin clicks 'Assign Inspection' to Inspector 'Rahul' for 'Apex City Hospital'.</td>
+        <td><em>"Judges, traditional inspections fail because authorities have zero visibility. Today, we assign an inspection live..."</em></td>
+      </tr>
+      <tr>
+        <td><strong>0:45 - 1:30</strong></td>
+        <td>Switch to Mobile App. Inspector opens app; task appears instantly.</td>
+        <td>Mobile app receives push notification. Task card details show facility location and checklist requirements.</td>
+        <td><em>"Inspector Rahul receives the task on his phone and arrives on site. Notice the app won't let him start until he proves his presence."</em></td>
+      </tr>
+      <tr>
+        <td><strong>1:30 - 2:15</strong></td>
+        <td>Inspector scans physical QR code on paper. GPS checks automatically.</td>
+        <td>Camera viewfinder scans QR code. Green checkmark: "Location Verified: 18m away (Allowed: 150m). Checklist Unlocked!"</td>
+        <td><em>"He scans the on-premise QR code. Our Haversine algorithm validates his GPS. Proxy inspections are mathematically impossible."</em></td>
+      </tr>
+      <tr>
+        <td><strong>2:15 - 3:15</strong></td>
+        <td>Inspector completes checklist items; encounters a severe fire hazard.</td>
+        <td>Inspector marks Fire Safety: <code>FAIL</code>. Camera opens. Captures photo of blocked fire exit. Flags severity as <strong>CRITICAL</strong>.</td>
+        <td><em>"He fills the dynamic checklist. Here, he finds a primary fire escape blocked. He snaps photographic proof and marks it CRITICAL."</em></td>
+      </tr>
+      <tr>
+        <td><strong>3:15 - 4:00</strong></td>
+        <td>Inspector clicks 'Submit Hazard'. Immediate reaction on Web Dashboard!</td>
+        <td><strong>[WOW MOMENT]</strong> Web Dashboard flashes red siren alert with audio chime. Critical hazard card appears instantly with photo evidence!</td>
+        <td><em>"Look at the projector screen! In under 300 milliseconds, without refreshing, the supervisor receives the siren and full evidence!"</em></td>
+      </tr>
+      <tr>
+        <td><strong>4:00 - 4:45</strong></td>
+        <td>Supervisor reassigns issue on Kanban board. Inspector finishes audit.</td>
+        <td>Supervisor drags card from <code>REPORTED</code> to <code>ASSIGNED</code>. Inspector submits complete report with digital signature.</td>
+        <td><em>"The supervisor dispatches an emergency technician immediately. The full audit trail is locked and immutable."</em></td>
+      </tr>
+      <tr>
+        <td><strong>4:45 - 5:00</strong></td>
+        <td>Wrap up with KPI impact and future roadmap.</td>
+        <td>Dashboard updates to show completed audit. Presenter closes presentation.</td>
+        <td><em>"This is NIRIKSHAN: 100% accountability, zero paperwork, real-time hazard resolution. Thank you!"</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    The demo follows a tight, emotionally resonant narrative: The tension of a life-threatening hazard resolved in real time through instant WebSocket alerts.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Live Demo Ka Secret:</strong> Pehle se rehearsal kar lena. Mobile ka internet laptop ke hotspot se connect mat karna (don't share same phone hotspot). QR code ka printout pehle se ready rakhna. Jab red alert pop-up aayega dashboard par, judge khush ho jayenge!
+  </div>
+
+  <!-- ==================== SECTION 23: PITCH DECK STRUCTURE ==================== -->
+  <h1>23. Pitch Deck Presentation Structure (11 Slides)</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Slide Title</th>
+        <th>Key Visuals & Diagrams</th>
+        <th>Key Speaker Pitch Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>NIRIKSHAN: The Future of Field Inspections</strong></td>
+        <td>Logo, mobile mockup + dashboard screenshot, team info.</td>
+        <td>"Transforming slow paper audits into real-time, evidence-backed inspection networks."</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>The Problem: Paper, Proxies & Blind Spots</strong></td>
+        <td>Graphic showing 5-day paper delay, photo chaos on WhatsApp.</td>
+        <td>"Traditional inspections suffer from ghost visits, lost photos, and delayed hazard alerts."</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Our Solution: Dual Verification & Instant Triage</strong></td>
+        <td>3-pillar diagram: Geofenced Proof ➔ Dynamic Audit ➔ WebSocket Siren.</td>
+        <td>"NIRIKSHAN guarantees physical presence and delivers sub-second hazard escalation."</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Anti-Cheat Physical Presence Engine</strong></td>
+        <td>QR Code graphic + 150m Haversine GPS radius diagram.</td>
+        <td>"Two-factor physical proof: You cannot start an audit without being on the premises."</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Dynamic Inspection & Evidence Capture</strong></td>
+        <td>Mobile screen flow: Dynamic checklist categories and geotagged camera.</td>
+        <td>"Admins update audit templates on the fly; inspectors capture timestamped evidence."</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>Real-Time Supervisor Command Center</strong></td>
+        <td>Web dashboard screenshot showing live map & Kanban triage.</td>
+        <td>"Supervisors monitor city-wide operations live without ever refreshing the page."</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>Technical Architecture & Robustness</strong></td>
+        <td>System architecture block diagram (Expo, Fastify, MongoDB, WebSockets).</td>
+        <td>"High-throughput, asynchronous stack engineered for sub-500ms latency and offline resilience."</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><strong>Offline Resilience for Field Reality</strong></td>
+        <td>SQLite queue diagram with auto-sync when network returns.</td>
+        <td>"Inspectors in basements or rural dead zones never lose data. Sync is automatic."</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>Quantifiable Impact & ROI</strong></td>
+        <td>Infographic: 80% time saved, 100% proxy elimination, 90% faster hazard fix.</td>
+        <td>"Municipalities and enterprises slash inspection turnaround from 5 days to 10 minutes."</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><strong>Future Roadmap (Scalability & Optional AI)</strong></td>
+        <td>Roadmap timeline: Computer Vision defect scoring, drone integration.</td>
+        <td>"Next steps: Automated photo defect classification and cross-departmental integration."</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><strong>Live Interactive Demonstration</strong></td>
+        <td>Side-by-side live mobile screen mirror + projected dashboard.</td>
+        <td>"Now, let's watch NIRIKSHAN catch a critical fire hazard live in real time."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    A crisp, 11-slide pitch: First 4 slides hook with problem and validation, next 4 demonstrate the engineering superiority, and final slides lead directly into the live demo.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Presentation Tips:</strong> Slides me zyada text mat bharna. Screenshots, diagrams aur bold stats dikhana. Presenter ko confidently bolna hai: "Humne sirf presentation nahi banayi, hum pura working system live chala kar dikhayenge!"
+  </div>
+
+  <!-- ==================== SECTION 24: RISKS & MITIGATION ==================== -->
+  <div class="section-break"></div>
+  <h1>24. Technical Risks & Fallback Contingency Plans</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Risk Scenario</th>
+        <th>Likelihood</th>
+        <th>Worst Case Impact</th>
+        <th>Built-in Hackathon Fallback Plan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>College Venue Wi-Fi Drops / Slow</strong></td>
+        <td>HIGH</td>
+        <td>WebSockets disconnect; live demo freezes.</td>
+        <td><strong>Backup Hotspot:</strong> Keep a dedicated 5G mobile hotspot strictly for the demo devices. Also include a <em>'Simulate Event'</em> button in the UI.</td>
+      </tr>
+      <tr>
+        <td><strong>GPS Coordinates Inaccurate Indoors</strong></td>
+        <td>MEDIUM</td>
+        <td>Geofence rejects inspector presence at venue.</td>
+        <td><strong>Demo Mode Toggle:</strong> In mobile settings, allow a hidden <em>'Developer Override'</em> switch that relaxes radius to 500m for testing.</td>
+      </tr>
+      <tr>
+        <td><strong>Cloudinary Rate Limit / Slow Upload</strong></td>
+        <td>LOW</td>
+        <td>Photo takes 15 seconds to appear on dashboard.</td>
+        <td><strong>Local Base64 Fallback:</strong> If upload takes > 3s, send compressed Base64 preview via WebSocket directly so the dashboard updates instantly.</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile Screen Mirroring Fails</strong></td>
+        <td>MEDIUM</td>
+        <td>Judges cannot see the mobile app screen.</td>
+        <td><strong>Vysor / Scrcpy USB Cable:</strong> Do not rely on wireless AirPlay. Use a direct USB cable with <code>scrcpy</code> for lag-free 60fps mirroring.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-takeaway">
+    <div class="card-takeaway-header">💡 Key Takeaway (English)</div>
+    Never let a demo fail due to venue conditions. Prepare bypass switches, pre-seeded fallback data, and wired USB mirroring.
+  </div>
+
+  <div class="card-hinglish">
+    <div class="card-hinglish-header">🤝 Teammate Guide (Hinglish - Kaam Ki Baat)</div>
+    <strong>Hackathon Insurance:</strong> Hackathon hall me internet aksar slow ho jata hai. Isliye app ke andar ek secret toggle bana ke rakhna (e.g. settings me 3 baar tap karne par 'Demo Mode ON' ho jaye jo GPS check ko mock kar de). Risk hamesha pehle se plan hona chahiye!
+  </div>
+
+  <!-- ==================== BRANDING & SIGN-OFF ==================== -->
+  <div style="margin-top: 40px; padding: 20px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; text-align: center; page-break-inside: avoid;">
+    <div style="font-size: 11pt; font-weight: 800; color: #0f172a; margin-bottom: 4px;">NIRIKSHAN // SMART FIELD INSPECTION SYSTEM</div>
+    <div style="font-size: 9pt; color: #64748b; margin-bottom: 12px;">Official Project Engineering & Hackathon Execution Plan</div>
+    <div style="display: inline-block; padding: 4px 16px; background: #4f46e5; color: #ffffff; border-radius: 20px; font-size: 8.5pt; font-weight: 700;">
+      Powered by KXO Production
+    </div>
+  </div>
+
+</body>
+</html>
