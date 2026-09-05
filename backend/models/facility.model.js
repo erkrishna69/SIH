@@ -73,6 +73,18 @@ const FacilitySchema = new mongoose.Schema(
       phone: { type: String, default: '+91-0000000000' },
       designation: { type: String, default: 'Center Director' },
     },
+    cctvCameras: [
+      {
+        cameraId: { type: String, required: true },
+        locationName: { type: String, required: true }, // e.g. "Main Kitchen & Dining", "Front Entrance"
+        cameraType: { type: String, enum: ['IP_CAMERA', 'DEMO'], default: 'DEMO' },
+        streamProtocol: { type: String, enum: ['HLS', 'RTSP', 'WEBRTC'], default: 'HLS' },
+        demoVideoUrl: { type: String, default: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        status: { type: String, enum: ['ONLINE', 'OFFLINE', 'MAINTENANCE'], default: 'ONLINE' },
+        lastHeartbeat: { type: Date, default: Date.now },
+        isActive: { type: Boolean, default: true },
+      },
+    ],
     isActive: {
       type: Boolean,
       default: true,

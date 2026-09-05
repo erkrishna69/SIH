@@ -26,6 +26,105 @@ export interface PresenceVerifyResult {
   error?: string;
 }
 
+export interface CctvCameraItem {
+  cameraId: string;
+  locationName: string;
+  status: 'ONLINE' | 'OFFLINE' | 'UNSTABLE' | 'MAINTENANCE';
+  streamProtocol: string;
+  lastHeartbeat?: string;
+}
+
+export interface CctvCatalogResult {
+  success: boolean;
+  facilityId: string;
+  totalCameras: number;
+  onlineCount: number;
+  cameras: CctvCameraItem[];
+}
+
+export interface CctvSessionResult {
+  success: boolean;
+  sessionToken?: string;
+  expiresInSeconds?: number;
+  streamUrl?: string;
+  cameraDetails?: {
+    cameraId: string;
+    locationName: string;
+    status: string;
+  };
+  error?: string;
+  message?: string;
+}
+
+export interface CctvEvidenceResult {
+  success: boolean;
+  message?: string;
+  evidence?: {
+    evidenceId: string;
+    inspectionId: string;
+    facilityId: string;
+    cameraId: string;
+    locationName: string;
+    capturedBy: string;
+    capturedAt: string;
+    presenceVerified: boolean;
+    sha256Hash: string;
+    status: string;
+  };
+}
+
+/**
+ * Fetch camera health catalog for a facility
+ */
+export const getFacilityCameras = async (facilityId: string): Promise<CctvCatalogResult | null> => {
+  try {
+    const res = await apiFetch<CctvCatalogResult>(`/cctv/facilities/${facilityId}/cameras`);
+    return res.data || null;
+  } catch (error) {
+    console.error('Error fetching facility cameras:', error);
+    return null;
+  }
+};
+
+/**
+ * Request Ephemeral Stream Session (Verifies Physical Presence)
+ */
+export const createCctvSession = async (
+  cameraId: string,
+  facilityId: string,
+  inspectionId?: string
+): Promise<CctvSessionResult> => {
+  try {
+    const res = await apiFetch<CctvSessionResult>(`/cctv/cameras/${cameraId}/session`, {
+      method: 'POST',
+      body: JSON.stringify({ facilityId, inspectionId }),
+    });
+    return res.data || { success: false, error: res.error || 'Failed to create CCTV session' };
+  } catch (error: any) {
+    return { success: false, error: error.message || 'Stream session request failed' };
+  }
+};
+
+/**
+ * Register Cryptographic SHA-256 Evidence Snapshot
+ */
+export const registerCctvEvidence = async (
+  cameraId: string,
+  facilityId: string,
+  inspectionId: string,
+  locationName: string
+): Promise<CctvEvidenceResult> => {
+  try {
+    const res = await apiFetch<CctvEvidenceResult>(`/cctv/cameras/${cameraId}/evidence`, {
+      method: 'POST',
+      body: JSON.stringify({ facilityId, inspectionId, locationName }),
+    });
+    return res.data || { success: false };
+  } catch (error) {
+    return { success: false };
+  }
+};
+
 /**
  * GET /api/v1/inspections/assigned
  * Fetches real active tasks assigned to the logged-in officer from MongoDB Atlas

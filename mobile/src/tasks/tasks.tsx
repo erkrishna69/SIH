@@ -6,6 +6,7 @@ import { TasksScreenProps } from './tasks.types';
 import { InspectionTaskData } from '../types/inspection.types';
 import { getAssignedTasks, isWithinGeofence } from '../services/inspection.service';
 import { fastLocationService } from '../services/fastLocationService';
+import { CctvSurveillanceModal } from '../components/cctv-viewer/CctvSurveillanceModal';
 
 function calculateHaversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371e3; // Earth radius in meters
@@ -24,6 +25,17 @@ function calculateHaversineMeters(lat1: number, lon1: number, lat2: number, lon2
 
 export const TasksScreen = ({ tasks: initialTasks, refreshTrigger, onStartInspection }: TasksScreenProps) => {
   const [taskList, setTaskList] = useState<InspectionTaskData[]>(initialTasks || []);
+  const [cctvModalState, setCctvModalState] = useState<{
+    visible: boolean;
+    facilityId: string;
+    facilityName: string;
+    inspectionId?: string;
+    isVerified?: boolean;
+  }>({
+    visible: false,
+    facilityId: '',
+    facilityName: '',
+  });
 
   useEffect(() => {
     let isMounted = true;
@@ -142,20 +154,58 @@ export const TasksScreen = ({ tasks: initialTasks, refreshTrigger, onStartInspec
               </View>
             )}
 
-            {/* Primary Action Button (Blue with Arrow Right) */}
-            <TouchableOpacity
-              style={styles.actionButton}
-              onPress={() => onStartInspection(task)}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.actionButtonText}>
-                {task.isVerified ? 'OPEN AUDIT CHECKLIST' : 'VERIFY PRESENCE & AUDIT'}
-              </Text>
-              <AppIcon name="arrow-right" size={14} color="#FFFFFF" style={styles.actionButtonIcon} />
-            </TouchableOpacity>
+            {/* Action Buttons Row: CCTV & Audit */}
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+              <TouchableOpacity
+                style={{
+                  flex: 1,
+                  backgroundColor: '#1E293B',
+                  borderWidth: 1,
+                  borderColor: '#334155',
+                  borderRadius: 6,
+                  paddingVertical: 10,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                }}
+                onPress={() => setCctvModalState({
+                  visible: true,
+                  facilityId: task.facility.id || task.facility.code,
+                  facilityName: task.facility.name,
+                  inspectionId: task.id,
+                  isVerified: !!task.isVerified,
+                })}
+              >
+                <AppIcon name="videocam" size={14} color="#38BDF8" />
+                <Text style={{ color: '#38BDF8', fontSize: 11, fontWeight: '800', letterSpacing: 0.5 }}>
+                  LIVE CCTV ({task.isVerified ? 'UNLOCKED' : 'LOCKED'})
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.actionButton, { flex: 1.4, marginTop: 0 }]}
+                onPress={() => onStartInspection(task)}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.actionButtonText}>
+                  {task.isVerified ? 'OPEN AUDIT' : 'VERIFY & AUDIT'}
+                </Text>
+                <AppIcon name="arrow-right" size={14} color="#FFFFFF" style={styles.actionButtonIcon} />
+              </TouchableOpacity>
+            </View>
           </View>
         );
       })}
+
+      <CctvSurveillanceModal
+        visible={cctvModalState.visible}
+        facilityId={cctvModalState.facilityId}
+        facilityName={cctvModalState.facilityName}
+        inspectionId={cctvModalState.inspectionId}
+        isPresenceVerified={cctvModalState.isVerified}
+        onClose={() => setCctvModalState((prev) => ({ ...prev, visible: false }))}
+      />
     </ScrollView>
   );
 };

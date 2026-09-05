@@ -20,6 +20,7 @@ const issueRoutes = require('./routes/issueRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const locationRoutes = require('./routes/locationRoutes');
+const cctvRoutes = require('./routes/cctvRoutes');
 
 // Enable Cross-Origin Resource Sharing with credentials support for HttpOnly cookies
 fastify.register(cors, {
@@ -153,6 +154,7 @@ fastify.register(issueRoutes, { prefix: '/api/v1/issues' });
 fastify.register(dashboardRoutes, { prefix: '/api/v1/dashboard' });
 fastify.register(adminRoutes, { prefix: '/api/v1/admin' });
 fastify.register(locationRoutes, { prefix: '/api/v1/locations' });
+fastify.register(cctvRoutes, { prefix: '/api/v1/cctv' });
 
 // System Health Check Endpoint
 fastify.get('/api/v1/health', async () => {
