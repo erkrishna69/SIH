@@ -7,6 +7,7 @@ import {
   Users,
   ShieldCheck,
   LogOut,
+  ChevronRight,
 } from 'lucide-react';
 
 export type NavTab = 'overview' | 'inspections' | 'facilities' | 'violations' | 'officers' | 'audit';
@@ -42,26 +43,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'audit', label: 'Audit Trail', icon: ShieldCheck },
   ];
 
+  const initials = adminName
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <aside className="w-60 bg-[#111827] border-r border-slate-800 flex flex-col justify-between flex-shrink-0 min-h-screen">
+    <aside className="w-60 bg-n-surface border-r border-n-border flex flex-col justify-between flex-shrink-0 min-h-screen">
       <div>
-        {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-slate-950 font-bold text-sm">
-            N
-          </div>
-          <div>
-            <h1 className="font-bold text-sm text-white leading-tight">
-              Nirikshan
-            </h1>
-            <p className="text-xs text-slate-400">
-              Admin Portal
-            </p>
+        {/* Brand Header */}
+        <div className="p-5 border-b border-n-border">
+          <div className="flex items-center space-x-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-glow-accent">
+              N
+            </div>
+            <div>
+              <h1 className="font-bold text-sm text-n-text-primary leading-tight tracking-tight">
+                Nirikshan
+              </h1>
+              <p className="text-2xs text-n-text-muted font-medium">
+                Command Center
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="p-3 space-y-1">
+        {/* Navigation */}
+        <nav className="p-3 space-y-0.5" role="navigation" aria-label="Main navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -69,55 +79,68 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 relative group cursor-pointer ${
                   isActive
-                    ? 'bg-white text-slate-950 font-semibold shadow-sm'
-                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
+                    ? 'bg-n-accent/10 text-blue-400'
+                    : 'text-n-text-secondary hover:bg-n-elevated hover:text-n-text-primary'
                 }`}
               >
+                {/* Active indicator bar */}
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-[60%] bg-blue-500 rounded-r-full" />
+                )}
+
                 <div className="flex items-center space-x-3">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
+                  <Icon
+                    className={`w-[18px] h-[18px] transition-colors duration-200 ${
+                      isActive ? 'text-blue-400' : 'text-n-text-muted group-hover:text-n-text-secondary'
+                    }`}
+                  />
                   <span>{item.label}</span>
                 </div>
-                {item.count !== undefined && (
-                  <span
-                    className={`px-1.5 py-0.5 text-xs font-semibold rounded-full ${
-                      isActive ? 'bg-slate-950 text-white' : 'bg-slate-800 text-slate-200 border border-slate-700'
-                    }`}
-                  >
+
+                {item.count !== undefined ? (
+                  <span className="min-w-[20px] h-5 flex items-center justify-center px-1.5 text-2xs font-bold rounded-full bg-red-500/15 text-red-400 border border-red-500/20 animate-pulse-glow">
                     {item.count}
                   </span>
-                )}
+                ) : isActive ? (
+                  <ChevronRight className="w-3.5 h-3.5 text-blue-400/50" />
+                ) : null}
               </button>
             );
           })}
         </nav>
       </div>
 
-      {/* Admin Identity & Footer */}
-      <div className="p-4 border-t border-slate-800 bg-[#0E1522]">
+      {/* Admin Footer */}
+      <div className="p-4 border-t border-n-border bg-n-bg/50">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-white flex items-center justify-center text-xs font-medium">
-              DG
+            <div className="relative">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-700 to-slate-600 border border-n-border text-white flex items-center justify-center text-2xs font-semibold">
+                {initials}
+              </div>
+              {/* Online indicator */}
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-n-surface status-dot-pulse" />
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-200 truncate max-w-[90px]">
+              <p className="text-xs font-medium text-n-text-primary truncate max-w-[100px]">
                 {adminName}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-2xs text-n-text-muted font-mono">
                 {adminId}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" title="Active Master Admin" />
+          <div className="flex items-center">
             {onLogout && (
               <button
                 onClick={onLogout}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-n-text-muted hover:text-red-400 hover:bg-red-500/10 transition-all duration-200 cursor-pointer"
                 title="Sign out"
+                aria-label="Sign out"
               >
                 <LogOut className="w-4 h-4" />
               </button>

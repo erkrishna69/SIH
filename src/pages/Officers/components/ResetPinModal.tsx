@@ -53,21 +53,22 @@ export const ResetPinModal: React.FC<ResetPinModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#111827] border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal-panel max-w-md w-full overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#0E1522]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-n-border bg-n-surface">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-800/60 text-indigo-400">
+            <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
               <KeyRound className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-bold text-white tracking-wide">
+            <h3 className="text-sm font-bold text-n-text-primary tracking-wide">
               Reset Temporary PIN
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-n-text-muted hover:text-n-text-primary hover:bg-n-elevated transition-colors cursor-pointer"
+            aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
@@ -76,17 +77,17 @@ export const ResetPinModal: React.FC<ResetPinModalProps> = ({
         {/* Content */}
         <form onSubmit={handleReset} className="p-6 space-y-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-300 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2 animate-fade-in">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           <div className="space-y-1">
-            <p className="text-xs text-slate-400">Officer Credentials</p>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-xs text-n-text-muted">Officer Credentials</p>
+            <p className="text-sm font-semibold text-n-text-primary">
               {officer.name}{' '}
-              <span className="text-xs font-mono text-slate-400 font-normal">
+              <span className="text-xs font-mono text-n-text-muted font-normal">
                 ({officer.officerId})
               </span>
             </p>
@@ -94,13 +95,13 @@ export const ResetPinModal: React.FC<ResetPinModalProps> = ({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-medium text-slate-300">
+              <label className="text-xs font-semibold text-n-text-secondary">
                 New Temporary 6-Digit PIN
               </label>
               <button
                 type="button"
                 onClick={generateRandomPin}
-                className="text-2xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-medium transition-colors"
+                className="text-2xs text-blue-400 hover:text-blue-300 flex items-center gap-1 font-medium transition-colors cursor-pointer"
               >
                 <Shuffle className="w-3 h-3" />
                 Generate Random
@@ -115,36 +116,37 @@ export const ResetPinModal: React.FC<ResetPinModalProps> = ({
                 onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
                 placeholder="Enter 6-digit PIN"
                 required
-                className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-mono tracking-widest focus:outline-none focus:border-indigo-500 placeholder-slate-600 transition-colors"
+                className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-n-surface border border-n-border text-n-text-primary text-sm font-mono tracking-widest focus:outline-none focus:border-n-accent placeholder-n-text-dim input-field transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPin(!showPin)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-n-text-muted hover:text-n-text-primary cursor-pointer"
+                aria-label={showPin ? 'Hide PIN' : 'Show PIN'}
               >
                 {showPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
 
-            <p className="text-2xs text-slate-400 leading-relaxed">
-              This will update the officer's credential and set <code className="text-indigo-300">mustChangePin: true</code>. The officer will be forced to set their permanent personal PIN upon next login.
+            <p className="text-2xs text-n-text-muted leading-relaxed">
+              This will update the officer's credential and set <code className="text-blue-300 bg-n-surface px-1 py-0.5 rounded border border-n-border">mustChangePin: true</code>. The officer will be forced to set their permanent personal PIN upon next login.
             </p>
           </div>
 
           {/* Actions */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-n-border flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-n-text-secondary hover:bg-n-elevated hover:text-n-text-primary transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-1.5"
+              className="btn-primary px-4 py-2 text-xs font-semibold flex items-center gap-1.5"
             >
               {isSubmitting ? (
                 <>

@@ -18,24 +18,25 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#111827] border border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative text-center">
+    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal-panel max-w-sm w-full p-6 relative text-center">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
+          className="absolute top-4 right-4 text-n-text-muted hover:text-n-text-primary transition-colors cursor-pointer"
+          aria-label="Close"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header */}
-        <div className="w-12 h-12 mx-auto rounded-xl bg-indigo-600/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-3">
+        <div className="w-12 h-12 mx-auto rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-3">
           <QrCode className="w-6 h-6" />
         </div>
 
-        <h3 className="text-base font-bold text-white tracking-wide">
+        <h3 className="text-base font-bold text-n-text-primary tracking-wide">
           Official Premises QR Token
         </h3>
-        <p className="text-xs text-slate-400 mt-0.5">
+        <p className="text-xs text-n-text-muted mt-0.5">
           Scan this on-site to verify physical officer presence
         </p>
 
@@ -52,14 +53,14 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
         </div>
 
         {/* Details Card */}
-        <div className="bg-[#0B0F17] border border-slate-800 rounded-xl p-3 text-left space-y-1 mb-5">
-          <p className="text-xs font-bold text-slate-200 truncate">{facility.name}</p>
-          <p className="text-[11px] text-slate-400 truncate flex items-center space-x-1">
-            <MapPin className="w-3 h-3 flex-shrink-0 text-slate-500" />
+        <div className="bg-n-surface border border-n-border rounded-xl p-3 text-left space-y-1 mb-5">
+          <p className="text-xs font-bold text-n-text-primary truncate">{facility.name}</p>
+          <p className="text-[11px] text-n-text-muted truncate flex items-center space-x-1">
+            <MapPin className="w-3 h-3 flex-shrink-0 text-n-text-dim" />
             <span>{facility.address}</span>
           </p>
-          <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-800/80">
-            <span>Category: <strong className="text-indigo-400">{facility.category}</strong></span>
+          <div className="flex items-center justify-between text-[10px] text-n-text-muted pt-1 border-t border-n-border">
+            <span>Category: <strong className="text-blue-400">{facility.category}</strong></span>
             <span>Geofence: <strong className="text-emerald-400">{facility.radiusMeters}m</strong></span>
           </div>
         </div>
@@ -77,7 +78,7 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
             download={`QR_${facility.facilityCode}.png`}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors"
+            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-n-surface hover:bg-n-elevated text-n-text-secondary hover:text-n-text-primary text-xs font-semibold border border-n-border transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download</span>
@@ -85,7 +86,7 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
           <button
             type="button"
             onClick={handlePrint}
-            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors shadow-sm"
+            className="btn-primary flex items-center justify-center space-x-1.5 py-2 px-3 text-xs font-bold shadow-sm"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Sticker</span>

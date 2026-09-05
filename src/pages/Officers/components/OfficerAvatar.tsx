@@ -64,7 +64,7 @@ export const OfficerAvatar: React.FC<OfficerAvatarProps> = ({
   if (avatar?.url && !imgError) {
     return (
       <div
-        className={`relative inline-flex items-center justify-center rounded-full overflow-hidden shrink-0 border border-slate-700/80 shadow-inner bg-slate-900 ${sizeClass} ${className}`}
+        className={`relative inline-flex items-center justify-center rounded-full overflow-hidden shrink-0 border border-n-border shadow-inner bg-n-surface ${sizeClass} ${className}`}
       >
         <img
           src={avatar.url}

@@ -7,10 +7,12 @@ import {
   Plus,
   ArrowRight,
   RefreshCw,
+  Users,
 } from 'lucide-react';
 import { AdminService } from '../../services/admin.service';
 import { OverviewKpiData } from '../../types/admin.types';
 import { KpiCard } from '../../components/ui/KpiCard';
+import { LoadingSkeleton } from '../../components/ui/LoadingSkeleton';
 import { AssignInspectionModal } from '../Inspections/AssignInspectionModal';
 import { FacilityModal } from '../Facilities/FacilityModal';
 import { NavTab } from '../../components/layout/Sidebar';
@@ -50,14 +52,14 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
   };
 
   return (
-    <div className="p-8 space-y-6 animate-fadeIn max-w-7xl mx-auto">
-      {/* Header Actions */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-fade-in">
         <div>
-          <h2 className="text-xl font-bold text-white">
+          <h2 className="text-lg font-bold text-n-text-primary">
             Overview
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-n-text-muted mt-0.5">
             Operational metrics, quick duty dispatch, and audit activity
           </p>
         </div>
@@ -65,20 +67,21 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
         <div className="flex items-center space-x-2.5">
           <button
             onClick={() => fetchOverview()}
-            className="p-2 rounded-lg bg-[#111827] border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors shadow-sm"
+            className="btn-secondary p-2 cursor-pointer"
             title="Refresh"
+            aria-label="Refresh overview"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
           <button
             onClick={() => setIsFacilityModalOpen(true)}
-            className="px-3.5 py-2 rounded-lg bg-[#111827] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-medium transition-colors shadow-sm"
+            className="btn-secondary text-xs px-3.5 py-2 cursor-pointer"
           >
             Register Facility
           </button>
           <button
             onClick={() => setIsAssignModalOpen(true)}
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 text-xs font-semibold shadow-sm transition-colors"
+            className="btn-primary text-xs px-3.5 py-2 inline-flex items-center space-x-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Assign Inspection</span>
@@ -86,72 +89,98 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
         </div>
       </div>
 
-      {/* KPI Cards Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
-          title="Total Facilities"
-          value={kpis.totalFacilities}
-          subtitle="Enrolled premises"
-          icon={Building2}
-        />
-        <KpiCard
-          title="Active Duties Today"
-          value={kpis.activeTodayCount}
-          subtitle="Scheduled & In progress"
-          icon={ClipboardList}
-        />
-        <KpiCard
-          title="Completed Audits"
-          value={kpis.completedTotalCount}
-          subtitle="Verified on site"
-          icon={CheckCircle2}
-        />
-        <KpiCard
-          title="Critical Hazards"
-          value={kpis.criticalHazardsCount}
-          subtitle="Remediation pending"
-          icon={AlertTriangle}
-        />
-      </div>
+      {/* KPI Cards */}
+      {isLoading ? (
+        <LoadingSkeleton type="kpi" />
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="animate-fade-in-up stagger-1">
+            <KpiCard
+              title="Total Facilities"
+              value={kpis.totalFacilities}
+              subtitle="Enrolled premises"
+              icon={Building2}
+              variant="primary"
+            />
+          </div>
+          <div className="animate-fade-in-up stagger-2">
+            <KpiCard
+              title="Active Duties Today"
+              value={kpis.activeTodayCount}
+              subtitle="Scheduled & In progress"
+              icon={ClipboardList}
+              variant="warning"
+            />
+          </div>
+          <div className="animate-fade-in-up stagger-3">
+            <KpiCard
+              title="Completed Audits"
+              value={kpis.completedTotalCount}
+              subtitle="Verified on site"
+              icon={CheckCircle2}
+              variant="success"
+            />
+          </div>
+          <div className="animate-fade-in-up stagger-4">
+            <KpiCard
+              title="Critical Hazards"
+              value={kpis.criticalHazardsCount}
+              subtitle="Remediation pending"
+              icon={AlertTriangle}
+              variant="danger"
+            />
+          </div>
+        </div>
+      )}
 
-      {/* Two Column Layout: Quick Dispatch & Recent Activity Stream */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      {/* Two Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 animate-fade-in">
         {/* Left Column */}
         <div className="space-y-5">
-          {/* Active Force Status */}
-          <div className="bg-[#111827] border border-slate-800 rounded-xl p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-semibold text-white">
-                Officer Presence
-              </h3>
+          {/* Officer Presence */}
+          <div className="bg-n-card border border-n-border rounded-xl p-5 shadow-card hover:shadow-card-hover transition-shadow duration-200">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                  <Users className="w-4 h-4 text-emerald-400" />
+                </div>
+                <h3 className="text-sm font-semibold text-n-text-primary">
+                  Officer Presence
+                </h3>
+              </div>
               <span className="flex items-center space-x-1.5 text-xs text-emerald-400 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 status-dot-pulse" />
                 <span>{kpis.onlineOfficersCount} Online</span>
               </span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed mb-4">
-              Active mobile terminals currently connected to the live gateway.
+            <p className="text-xs text-n-text-muted leading-relaxed mb-4">
+              Active mobile terminals connected to the live gateway.
             </p>
             <button
               onClick={() => setActiveTab('officers')}
-              className="w-full flex items-center justify-between px-3.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-n-elevated border border-n-border text-xs font-medium text-n-text-secondary hover:bg-n-border-hover hover:text-n-text-primary transition-all duration-200 cursor-pointer"
             >
               <span>View Officer Roster</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Quick Assign Banner */}
-          <div className="bg-[#161F30] border border-slate-700/60 text-white rounded-xl p-5 shadow-sm">
-            <h3 className="text-sm font-semibold mb-1 text-white">
-              Surprise Inspection Dispatch
-            </h3>
-            <p className="text-xs text-slate-300 leading-relaxed mb-4">
+          {/* Quick Dispatch */}
+          <div className="bg-gradient-to-br from-n-card to-n-elevated border border-n-border rounded-xl p-5 shadow-card">
+            <div className="flex items-center space-x-2 mb-2">
+              <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                <ClipboardList className="w-4 h-4 text-blue-400" />
+              </div>
+              <h3 className="text-sm font-semibold text-n-text-primary">
+                Surprise Inspection
+              </h3>
+            </div>
+            <p className="text-xs text-n-text-muted leading-relaxed mb-4">
               Directly assign an inspection duty. Geofencing ensures officer presence within 150m.
             </p>
             <button
               onClick={() => setIsAssignModalOpen(true)}
-              className="w-full flex items-center justify-center space-x-1.5 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 text-xs font-semibold transition-colors shadow-sm"
+              className="w-full btn-primary text-xs py-2.5 flex items-center justify-center space-x-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Assign New Duty</span>
@@ -160,49 +189,51 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
         </div>
 
         {/* Right Column: Activity Stream */}
-        <div className="lg:col-span-2 bg-[#111827] border border-slate-800 rounded-xl p-5 shadow-sm">
+        <div className="lg:col-span-2 bg-n-card border border-n-border rounded-xl p-5 shadow-card">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-white">
+              <h3 className="text-sm font-semibold text-n-text-primary">
                 Audit Stream
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-2xs text-n-text-muted mt-0.5">
                 Recent security logs, duty assignments, and hazard reports
               </p>
             </div>
             <button
               onClick={() => setActiveTab('audit')}
-              className="text-xs text-slate-300 hover:text-white hover:underline font-medium"
+              className="text-xs text-blue-400 hover:text-blue-300 font-medium transition-colors cursor-pointer"
             >
-              View All Logs →
+              View All →
             </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {(!data?.recentActivity || data.recentActivity.length === 0) ? (
-              <p className="text-center py-8 text-xs text-slate-500">
+              <p className="text-center py-8 text-xs text-n-text-dim">
                 No recent activity recorded.
               </p>
             ) : (
-              data.recentActivity.map((log) => (
+              data.recentActivity.map((log, idx) => (
                 <div
                   key={log._id}
-                  className="flex items-start justify-between p-3 rounded-lg bg-[#0B0F17] border border-slate-800 hover:border-slate-700 transition-colors"
+                  className="flex items-start justify-between p-3 rounded-lg bg-n-surface border border-n-border/60 hover:border-n-border-hover transition-colors duration-150 animate-fade-in"
+                  style={{ animationDelay: `${idx * 50}ms` }}
                 >
-                  <div className="space-y-0.5">
-                    <div className="flex items-center space-x-2">
-                      <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex items-center space-x-2 flex-wrap">
+                      <span className="px-2 py-0.5 rounded text-2xs font-semibold bg-n-elevated text-n-text-secondary border border-n-border">
                         {log.action}
                       </span>
-                      <span className="text-xs font-medium text-slate-200">
-                        by {log.actorOfficerId}
+                      <span className="text-xs font-medium text-n-text-secondary">
+                        by <span className="font-mono text-n-text-primary">{log.actorOfficerId}</span>
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400">
-                      Target: {log.resourceType} {log.details?.facilityName ? `• ${log.details.facilityName}` : ''}
+                    <p className="text-2xs text-n-text-muted truncate">
+                      {log.resourceType}
+                      {log.details?.facilityName ? ` • ${log.details.facilityName}` : ''}
                     </p>
                   </div>
-                  <span className="text-xs text-slate-500 whitespace-nowrap">
+                  <span className="text-2xs text-n-text-dim whitespace-nowrap ml-3 flex-shrink-0 tabular-nums">
                     {new Date(log.createdAt).toLocaleTimeString('en-US', {
                       hour: '2-digit',
                       minute: '2-digit',

@@ -1,16 +1,39 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import './App.css';
 import { Sidebar, NavTab } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
-import { OverviewPage } from './pages/Overview/OverviewPage';
-import { InspectionsPage } from './pages/Inspections/InspectionsPage';
-import { FacilitiesPage } from './pages/Facilities/FacilitiesPage';
-import { ViolationsPage } from './pages/Violations/ViolationsPage';
-import { OfficersPage } from './pages/Officers/OfficersPage';
-import { AuditPage } from './pages/Audit/AuditPage';
-import { AdminLoginPage } from './pages/Auth/AdminLoginPage';
 import { useRealtime, RealtimeEvent } from './hooks/useRealtime';
 import { ApiClient } from './services/api.client';
-import { Bell } from 'lucide-react';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { LoadingSkeleton } from './components/ui/LoadingSkeleton';
+import { Bell, X } from 'lucide-react';
+
+// Lazy-loaded pages for code splitting
+const OverviewPage = lazy(() => import('./pages/Overview/OverviewPage').then(m => ({ default: m.OverviewPage })));
+const InspectionsPage = lazy(() => import('./pages/Inspections/InspectionsPage').then(m => ({ default: m.InspectionsPage })));
+const FacilitiesPage = lazy(() => import('./pages/Facilities/FacilitiesPage').then(m => ({ default: m.FacilitiesPage })));
+const ViolationsPage = lazy(() => import('./pages/Violations/ViolationsPage').then(m => ({ default: m.ViolationsPage })));
+const OfficersPage = lazy(() => import('./pages/Officers/OfficersPage').then(m => ({ default: m.OfficersPage })));
+const AuditPage = lazy(() => import('./pages/Audit/AuditPage').then(m => ({ default: m.AuditPage })));
+const AdminLoginPage = lazy(() => import('./pages/Auth/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
+
+/** Loading fallback for lazy pages */
+const PageLoader: React.FC = () => (
+  <div className="p-8 max-w-7xl mx-auto space-y-6 animate-fade-in">
+    <div className="flex items-center justify-between">
+      <div className="space-y-2">
+        <div className="skeleton h-6 w-48 rounded" />
+        <div className="skeleton h-3 w-72 rounded" />
+      </div>
+      <div className="flex space-x-2">
+        <div className="skeleton h-9 w-9 rounded-lg" />
+        <div className="skeleton h-9 w-32 rounded-lg" />
+      </div>
+    </div>
+    <LoadingSkeleton type="kpi" />
+    <LoadingSkeleton type="table" rows={5} />
+  </div>
+);
 
 export function App() {
   const [token, setToken] = useState<string | null>(ApiClient.getToken());
@@ -24,33 +47,46 @@ export function App() {
   });
 
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
-  const [liveToast, setLiveToast] = useState<{ title: string; message: string } | null>(null);
+  const [liveToast, setLiveToast] = useState<{ title: string; message: string; variant: 'info' | 'danger' | 'success' } | null>(null);
   const [urgentAlertsCount, setUrgentAlertsCount] = useState<number>(0);
 
-  // Handle incoming real-time events over WebSocket
+  // Listen for 401 auth failures from api.client
+  useEffect(() => {
+    const unsubscribe = ApiClient.onAuthFailure(() => {
+      setToken(null);
+      setAdminUser(null);
+      localStorage.removeItem('nirikshan_admin_user');
+    });
+    return unsubscribe;
+  }, []);
+
+  // Handle incoming real-time events
   const handleRealtimeEvent = useCallback((event: RealtimeEvent) => {
     if (event.event === 'INSPECTION_CREATED') {
       setLiveToast({
-        title: 'DUTY DISPATCHED LIVE',
-        message: `Inspection scheduled for ${event.payload?.facilityName || 'Facility'} to ${event.payload?.officerName || 'Officer'}.`,
+        title: 'Duty Dispatched',
+        message: `Inspection scheduled for ${event.payload?.facilityName || 'Facility'} → ${event.payload?.officerName || 'Officer'}.`,
+        variant: 'info',
       });
     } else if (event.event === 'HAZARD_REPORTED') {
       setUrgentAlertsCount((prev) => prev + 1);
       setLiveToast({
-        title: 'CRITICAL HAZARD REPORTED',
-        message: `${event.payload?.severity} severity violation at ${event.payload?.facilityName}: "${event.payload?.title}".`,
+        title: 'Critical Hazard',
+        message: `${event.payload?.severity} violation at ${event.payload?.facilityName}: "${event.payload?.title}".`,
+        variant: 'danger',
       });
     } else if (event.event === 'OFFICER_PRESENCE') {
       if (event.payload?.connectionStatus === 'ONLINE') {
         setLiveToast({
-          title: 'OFFICER TERMINAL ONLINE',
-          message: `${event.payload?.name} (${event.payload?.officerId}) connected to live gateway.`,
+          title: 'Officer Online',
+          message: `${event.payload?.name} (${event.payload?.officerId}) connected.`,
+          variant: 'success',
         });
       }
     }
   }, []);
 
-  const { isConnected } = useRealtime(handleRealtimeEvent);
+  const { connectionState } = useRealtime(handleRealtimeEvent);
 
   // Auto dismiss toast after 5s
   useEffect(() => {
@@ -67,49 +103,63 @@ export function App() {
     setAdminUser(null);
   };
 
-  // If unauthenticated, present the Command Center Login Portal
+  // Unauthenticated → Login
   if (!token) {
     return (
-      <AdminLoginPage
-        onLoginSuccess={(newToken, officer) => {
-          setToken(newToken);
-          setAdminUser(officer);
-        }}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-n-bg" />}>
+        <AdminLoginPage
+          onLoginSuccess={(newToken, officer) => {
+            setToken(newToken);
+            setAdminUser(officer);
+          }}
+        />
+      </Suspense>
     );
   }
 
-  // Section title resolution
+  // Section metadata
   const titles: Record<NavTab, { title: string; subtitle: string }> = {
     overview: {
       title: 'Executive Command Center',
-      subtitle: 'Real-time telemetry, duty dispatch console, and live hazard triage',
+      subtitle: 'Real-time telemetry, duty dispatch, and live hazard triage',
     },
     inspections: {
       title: 'Inspection Duties & Scheduling',
-      subtitle: 'Master audit ledger, automated geofence verifications, and status tracking',
+      subtitle: 'Audit ledger, geofence verifications, and status tracking',
     },
     facilities: {
       title: 'Facilities Master Registry',
-      subtitle: 'Enrolled premises directory with 150m GPS geofencing polygons',
+      subtitle: 'Enrolled premises with 150m GPS geofencing',
     },
     violations: {
-      title: 'Safety Hazards & Violations Triage',
-      subtitle: 'Reported field infractions requiring remediation and work order tracking',
+      title: 'Safety Hazards & Violations',
+      subtitle: 'Field infractions, remediation, and work order tracking',
     },
     officers: {
       title: 'Field Officer Roster',
-      subtitle: 'Inspection force directory, regional assignments, and live terminal status',
+      subtitle: 'Directory, assignments, and live terminal status',
     },
     audit: {
-      title: 'Security & Administrative Audit Trail',
-      subtitle: 'Immutable record of dispatches, verifications, and credential mutations',
+      title: 'Security Audit Trail',
+      subtitle: 'Immutable record of dispatches and credential mutations',
     },
   };
 
+  const toastVariantStyles = {
+    info: 'border-blue-500/20 bg-blue-500/5',
+    danger: 'border-red-500/20 bg-red-500/5',
+    success: 'border-emerald-500/20 bg-emerald-500/5',
+  };
+
+  const toastIconColors = {
+    info: 'text-blue-400',
+    danger: 'text-red-400',
+    success: 'text-emerald-400',
+  };
+
   return (
-    <div className="flex h-screen bg-[#0B0F17] text-slate-100 overflow-hidden">
-      {/* Sidebar Navigation */}
+    <div className="flex h-screen bg-n-bg text-n-text-primary overflow-hidden">
+      {/* Sidebar */}
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -119,42 +169,53 @@ export function App() {
         adminId={adminUser?.officerId || 'ADMIN-2026-001'}
       />
 
-      {/* Main Content Area */}
+      {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Header */}
         <Header
           title={titles[activeTab].title}
           subtitle={titles[activeTab].subtitle}
-          isRealtimeConnected={isConnected}
+          connectionState={connectionState}
         />
 
-        {/* Live Notification Toast (Clean Minimalist Dual-Tone) */}
+        {/* Toast Notification */}
         {liveToast && (
-          <div className="absolute top-20 right-8 z-50 animate-slideDown max-w-sm">
-            <div className="p-4 rounded-xl border border-slate-700 bg-slate-900 text-white shadow-xl flex items-start space-x-3">
-              <div className="mt-0.5 flex-shrink-0">
-                <Bell className="w-4 h-4 text-white" />
+          <div className="absolute top-[72px] right-6 z-50 animate-slide-down max-w-sm">
+            <div className={`p-4 rounded-xl border glass ${toastVariantStyles[liveToast.variant]} shadow-modal flex items-start space-x-3`}>
+              <div className={`mt-0.5 flex-shrink-0 ${toastIconColors[liveToast.variant]}`}>
+                <Bell className="w-4 h-4" />
               </div>
-              <div className="flex-1">
-                <p className="text-xs font-black uppercase tracking-wider font-mono">
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-n-text-primary">
                   {liveToast.title}
                 </p>
-                <p className="text-xs mt-0.5 leading-relaxed text-slate-300">
+                <p className="text-xs mt-0.5 leading-relaxed text-n-text-secondary">
                   {liveToast.message}
                 </p>
               </div>
+              <button
+                onClick={() => setLiveToast(null)}
+                className="text-n-text-muted hover:text-n-text-primary transition-colors flex-shrink-0 cursor-pointer"
+                aria-label="Dismiss notification"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         )}
 
-        {/* Active Page View */}
-        <main className="flex-1 overflow-y-auto bg-[#0B0F17]">
-          {activeTab === 'overview' && <OverviewPage setActiveTab={setActiveTab} />}
-          {activeTab === 'inspections' && <InspectionsPage />}
-          {activeTab === 'facilities' && <FacilitiesPage />}
-          {activeTab === 'violations' && <ViolationsPage />}
-          {activeTab === 'officers' && <OfficersPage />}
-          {activeTab === 'audit' && <AuditPage />}
+        {/* Page Content */}
+        <main className="flex-1 overflow-y-auto bg-n-bg">
+          <ErrorBoundary>
+            <Suspense fallback={<PageLoader />}>
+              {activeTab === 'overview' && <OverviewPage setActiveTab={setActiveTab} />}
+              {activeTab === 'inspections' && <InspectionsPage />}
+              {activeTab === 'facilities' && <FacilitiesPage />}
+              {activeTab === 'violations' && <ViolationsPage />}
+              {activeTab === 'officers' && <OfficersPage />}
+              {activeTab === 'audit' && <AuditPage />}
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
     </div>

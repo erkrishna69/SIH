@@ -1,0 +1,1439 @@
+=== Page 1 ===
+KXO
+PROJECT MASTER BLUEPRINT READY TO BUILD HACKATHON MVP EDITION
+NIRIKSHAN ( िनरीक्षण )
+Smart Real-Time Monitoring & Field Inspection System
+A battle-tested, high-impact hackathon engineering document designed to eliminate paper-
+based manual inspections through geofenced verification, instant photographic evidence
+capture, dynamic checklists, and real-time supervisor escalation via WebSockets.
+PRIMARY STACK
+Expo (RN) • Fastify (Node.js) • React •
+MongoDB
+REAL-TIME CORE
+WebSockets (Socket.io / ws) • Cloudinary CDN
+VERIFICATION ENGINE
+Facility QR Scanner + GPS Geofencing (150m
+radius)
+TARGET ROLES
+Admin • Field Inspector • Regional Supervisor
+EXECUTION STRATEGY
+MVP-First (Rock Solid Demo & Zero Bloat)
+AUTHOR & BRANDING
+Powered by KXO Production
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+
+=== Page 2 ===
+KXO
+1. Executive Summary & Core Mission
+NIRIKSHAN transforms traditional, slow, paper-driven field inspections into an infallible, digital, evidence-first
+workflow. In government, municipal, healthcare, and infrastructure sectors, manual inspections suffer from "ghost
+inspections" (where officers sign papers without visiting), lost photo evidence, and multi-day delays in reporting
+critical safety hazards.
+Our system enforces physical presence via Facility QR Scanning + GPS Geofence validation, allows inspectors to
+dynamically audit checklists and upload geotagged photos, and instantly streams critical hazards to an active
+Supervisor Web Command Center via WebSockets without page reload.
+💡  KEY TAKEAWAY (ENGLISH)
+The core mission is an airtight, evidence-backed inspection loop: Assign ➔  Verify Location (QR+GPS) ➔
+Digital Checklist ➔  Photo Evidence ➔  Instant WebSocket Alert ➔  Track to Resolution. No unnecessary
+bloat; 100% demo-ready reliability.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Bhai seedhi baat ye hai: Hamein ek aisi app aur dashboard banana hai jisse koi fake inspection na kar sake.
+Inspector location par jaayega, QR scan karega, GPS check hoga, checklist bharega, photo khinchega aur
+jaise hi koi Critical Problem report karega—turant bina refresh kiye Admin ke screen par red siren bajega aur
+live alert aayega! Faltu feature me time waste nahi karna, demo me ye loop perfectly chalna chahiye.
+2. Problem Statement & Ground Realities
+The Legacy Inspection Crisis
+Paper & Clipboard Inefficiency: Reports take 3 to
+7 days to reach administrative headquarters.
+Ghost / Proxy Inspections: Inspectors mark "All
+Good" from home or tea stalls with zero physical
+accountability.
+Disconnected Evidence: Photos remain scattered
+on personal WhatsApp chats, unlinked to specific
+audit items.
+Zero Real-Time Triage: Severe fire, safety, or
+sanitation hazards sit in paper files until disaster
+strikes.
+The Nirikshan Solution
+Dual Physical Proof: Requires scanning an on-
+premise encrypted QR code + matching GPS
+lat/long within 150 meters.
+Dynamic Mobile Audit: Responsive checklist with
+Pass/Fail/Attention states & instant camera
+captures.
+Sub-second WebSocket Sirens: Critical issues
+pop up on supervisor screens in under 500
+milliseconds.
+Auditable Issue Lifecycle: Status flow from
+REPORTED  to CLOSED  with proof of fix.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 3 ===
+KXO
+💡  KEY TAKEAWAY (ENGLISH)
+We solve accountability and latency: Eliminating proxy audits through cryptographic physical verification and
+slashing hazard response time from days to seconds.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Judge ke samne problem kya bolna hai: "Sir, aaj tak inspector ghar baithe paper sign kar dete the ya
+WhatsApp par photo bhejte the jo ghum ho jaati thi. Nirikshan me jab tak inspector building ke 150 meter ke
+andar aakar QR code scan nahi karega, inspection shuru hi nahi hogi!"
+3. Solution Overview & Technical Ecosystem
+NIRIKSHAN is an integrated 3−tier reactive system engineered for speed, offline resilience, and ease of
+demonstration:
+Inspector Mobile App (React Native / Expo): Fast, lightweight, touch-optimized field tool with camera, geofencing, QR
+scanner, and offline SQLite synchronization.
+Admin / Supervisor Web Command Center (React + Vite + Tailwind CSS): Live interactive dashboard with real-time
+WebSocket feeds, inspection schedules, visual analytics, and issue triage boards.
+High-Throughput Fastify API Gateway (Node.js + Fastify + MongoDB): Low-overhead asynchronous REST API &
+WebSocket server handling auth, schemas, geo-calculations, and Cloudinary media pipeline.
+💡  KEY TAKEAWAY (ENGLISH)
+The system forms a synchronized triad: Field Inspector (Mobile) ➔  Secure Gateway (Fastify + MongoDB) ➔
+Central Authority (React Web Dashboard).
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+System kaise interact karega: Mobile app inspector ke haath me hogi, Web dashboard judge/admin ke
+samne laptop screen par khula hoga, aur beech me Fastify backend real-time WebSockets ke through dono
+ko connect rakhega.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 4 ===
+KXO
+4. User Roles & Access Control Matrix (RBAC)
+Role Access Scope Key Capabilities Primary Client
+ADMIN Global / System-wide Create/manage facilities, create checklist
+templates, manage user credentials, assign
+inspections, view system-wide analytics,
+resolve/close any issue.
+WEB
+DASHBOARD
+SUPERVISOR Regional / Facility-level Monitor live inspections under their zone, review
+submitted issues, reassign issues to field
+technicians, verify resolved issues, view team
+metrics.
+WEB
+DASHBOARD
+INSPECTOR Assigned Inspections Only View scheduled tasks, verify on-site presence
+via QR/GPS, complete checklists, capture
+photos, flag severity (Low/Med/High/Critical),
+submit reports.
+MOBILE APP
+💡  KEY TAKEAWAY (ENGLISH)
+Strict RBAC enforced at Fastify middleware layer using JWT claims ( req.user.role ). Route guards reject
+unauthorized operations with HTTP 403 Forbidden.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Backend & Frontend Dev dhyan de: Backend me har protected route par JWT verify karna hai aur check karna
+hai ki agar role ADMIN  ya SUPERVISOR  nahi hai toh Web dashboard ke APIs access na ho sakein. Inspector ko
+sirf wahi inspections dikhegi jo uski assignedTo  ID se match karegi.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 5 ===
+KXO
+ 
+5. End-to-End User Flow & Issue Lifecycle
+Inspection Execution Journey
+  [ADMIN / WEB]                 [INSPECTOR / MOBILE]                   [FASTIFY & DB]                  [SUPERVISO
+        │                                 │                                     │                                  │
+   1. Assign Inspection ─────────────────┼─────────────────────────── > Save to MongoDB                          │
+        │                                 │                                     │                                  │
+        │                         2. Open App & View Task                      │                                  │
+        │                                 │                                     │                                  │
+        │                         3. Travel to Facility                        │                                  │
+        │                                 │                                     │                                  │
+        │                         4. Scan QR + Check GPS ───────────── > Validate Geofence                        │
+        │                                 │                                     │                                  │
+        │                         5. Fill Checklist & Take Photos              │                                  │
+        │                                 │                                     │                                  │
+        │                         6. Flag "CRITICAL" Issue ─────────── > Store Issue + Media ──────────── > Live Siren
+        │                                 │                                     │                                  │
+        │                         7. Final Submission ──────────────── > Update Inspection Status ──────── > Real-time
+Auditable Issue Lifecycle
+Status Trigger / Action Responsible Party Required Proof
+REPORTED Inspector flags issue during field
+inspection
+Inspector (Mobile) Photo evidence, GPS coords,
+severity tag
+PENDING Issue queued in supervisor triage stream System / Fastify Automated categorization
+ASSIGNED Supervisor delegates remediation to
+facility maintenance staff
+Supervisor (Web) Assigned contractor / department
+name & deadline
+IN_PROGRESS Remediation work begins on site Maintenance /
+Supervisor
+Work order timestamp
+RESOLVED Maintenance claims repair is finished Maintenance Team Post-repair photo upload
+VERIFIED Supervisor or re-inspector verifies physical
+fix
+Supervisor /
+Inspector
+Verification checklist pass
+CLOSED Final administrative signoff Admin Audit log archival
+💡  KEY TAKEAWAY (ENGLISH)
+Every issue transitions deterministically through a finite state machine (FSM). No issue can jump directly from
+REPORTED  to CLOSED  without passing verification evidence.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 6 ===
+KXO
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Lifecycle ka funda: Problem report hone ke baad direct 'Closed' nahi ho sakti. Uska pura track record rahega
+—kisne report kiya, supervisor ne kise assign kiya, fix hone ki photo aayi ya nahi, aur final verify kisne kiya.
+Demo me hum ek issue ko REPORTED ➔  ASSIGNED ➔  RESOLVED  live karke dikhayenge!
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 7 ===
+KXO
+6. Mobile Application Architecture (React Native / Expo)
+Built with React Native + Expo SDK + TypeScript. Designed for high contrast, low battery consumption, rapid
+single-hand tapping, and fail-safe local persistence.
+SCREEN 01
+Splash Screen
+Purpose: App initialization, auth token
+check, and offline queue hydration.
+Components: Animated NIRIKSHAN
+logo, version badge, loading spinner.
+Logic: If JWT valid in SecureStore ➔
+Dashboard; else ➔  Login.
+SCREEN 02
+Login Screen
+Purpose: Inspector authentication.
+Components: Staff ID / Email input,
+password field, 'Remember Me',
+biometric toggle.
+API: POST /auth/login .
+Offline: Allows cached login if
+previously authenticated offline.
+SCREEN 03
+Inspector Dashboard
+Purpose: Shift overview & quick
+actions.
+Components: Active shift banner,
+quick stats (Assigned: 3, Done: 1), 'Start
+Next Inspection' FAB.
+API: GET /inspections/my-
+summary .
+SCREEN 04
+Assigned Inspections
+Purpose: Filterable task list.
+Components: Tabs (Today, Upcoming,
+Completed), facility cards with address
+& priority tag.
+API: GET /inspections/assigned .
+Offline: Read from local SQLite
+database.
+SCREEN 05
+Inspection Details
+Purpose: Pre-visit briefing.
+Components: Facility name, contact
+person, past hazard history, checklist
+category overview.
+Action: 'Navigate to Facility' (opens
+Google Maps) or 'Proceed to Verify'.
+SCREEN 06
+Facility Verification
+Purpose: Anti-fraud physical presence
+check.
+Components: Live camera viewfinder
+with QR scan target, GPS distance
+indicator (e.g., "42m away - Within
+Bounds").
+Action: Validates QR + GPS ➔  Unlocks
+Checklist.
+SCREEN 07
+Start Inspection
+Purpose: Shift kickoff confirmation.
+Components: Inspector avatar,
+verification timestamp, inspection rules
+checklist, 'Begin Audit' button.
+API: POST
+/inspections/:id/start  (emits
+WebSocket event).
+SCREEN 08
+Dynamic Checklist
+Purpose: Core audit execution screen.
+Components: Category selector tabs,
+question cards with segmented
+controls [Pass | Fail | Needs Attention |
+N/A], photo attach icons, progress bar.
+Offline: Autosaved to local SQLite on
+every tap.
+SCREEN 09
+Add Observation
+Purpose: Detailed notes for individual
+checklist item.
+Components: Textarea for remarks,
+voice-to-text button, optional
+reference tag, save button.
+SCREEN 10
+Report Issue Screen
+Purpose: Instant hazard reporting.
+Components: Issue title, category
+dropdown, 4−tier Severity Selector
+(Low/Med/High/Critical), photo
+preview strip.
+Logic: If 'Critical' selected, banner
+warns: "Instant supervisor alert will be
+triggered".
+SCREEN 11
+Camera / Photo Evidence
+Purpose: Secure, geotagged evidence
+capture.
+Components: Custom camera
+interface, shutter button, gridlines,
+captured photo preview with
+embedded GPS coordinates &
+timestamp watermark overlay.
+SCREEN 12
+Inspection Summary
+Purpose: Final review before lock.
+Components: Scorecard (Passed: 18,
+Failed: 2, Issues Raised: 2), unanswered
+questions alert, digital signature pad
+for on-site facility manager.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 8 ===
+KXO
+SCREEN 13
+Submit Inspection
+Purpose: Final upload confirmation.
+Components: Sync status indicator,
+'Upload Now' button, confirmation
+dialog.
+API: POST
+/inspections/:id/submit .
+SCREEN 14
+Offline Sync Status
+Purpose: Pending queue transparency.
+Components: List of cached
+inspections/photos, sync progress bar,
+'Force Sync' button, network
+connectivity status pill.
+SCREEN 15
+Profile & Settings
+Purpose: Inspector profile &
+preferences.
+Components: Inspector badge, shift
+history, offline cache clearing, app
+version, 'Emergency SOS', logout.
+💡  KEY TAKEAWAY (ENGLISH)
+The mobile app is structured as a fail-safe field pipeline: 15 distinct screens ensuring zero dead-ends, smooth
+navigation via React Navigation (Stack + Bottom Tabs), and persistent local state.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Mobile App Developer ke liye instructions:
+• React Native (Expo) use karna hai. Expo Camera, Expo Location aur BarcodeScanner modules use honge.
+• Sabse zyada focus Screen 6 (QR + GPS verification), Screen 8 (Checklist) aur Screen 10 (Report Critical
+Issue) par hona chahiye. Yahi 3 screens live demo me judge ko dikhani hain!
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 9 ===
+KXO
+7. Facility & Location Verification (Anti-Cheat Geofence)
+To guarantee inspector physical presence, NIRIKSHAN utilizes a Two-Factor Physical Proof mechanism combining
+cryptographically generated QR codes and mobile GPS coordinates evaluated via the Haversine distance formula.
+// Haversine Calculation (Executed locally on Mobile & verified on Fastify Backend)
+function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371e3; // Earth radius in meters
+  const φ 1 = (lat1 * Math.PI) / 180;
+  const φ 2 = (lat2 * Math.PI) / 180;
+  const Δφ  = ((lat2 - lat1) * Math.PI) / 180;
+  const Δλ  = ((lon2 - lon1) * Math.PI) / 180;
+  const a = Math.sin( Δφ  / 2) * Math.sin( Δφ  / 2) +
+            Math.cos( φ 1) * Math.cos( φ 2) *
+            Math.sin( Δλ  / 2) * Math.sin( Δλ  / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c; // Distance in meters
+}
+Verification Factor Tolerance / Rule Success State Failure / Exception Handling
+Facility QR Code Contains signed JSON string: {
+facilityId, code, hash }
+Validates facility ID and
+matches assigned task
+Invalid QR alert: "QR Code does
+not match assigned facility."
+GPS Geofence Within 150 meters of facility
+coordinates
+Unlocks checklist
+automatically
+Red warning: "You are [X] meters
+away. Please enter the facility."
+Indoor / Basements
+(GPS Drift)
+If GPS accuracy > 50m (poor
+satellite fix)
+Allows fallback with
+supervisor OTP / reason log
+Prevents false lockout while
+logging an audit warning in
+backend
+💡  KEY TAKEAWAY (ENGLISH)
+Dual validation prevents both spoofing (QR codes cannot be scanned remotely without GPS spoofing) and
+GPS inaccuracy (geofence ensures the inspector is actually on campus).
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Demo me kaise dikhana hai: Ek printout nikal lena facility QR code ka. Mobile app se scan karte hi screen par
+aayega "Facility Verified! Distance: 15m. Allowed: 150m. Inspection Unlocked!". Agar judge bole ki GPS spoof
+ho sakta hai, bolna "Sir, QR code physical building ke andar laga hota hai aur geofence dono match hona
+zaroori hai."
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 10 ===
+KXO
+8. Dynamic Inspection Checklist Engine
+Hardcoding checklist questions inside the mobile app is an amateur mistake. NIRIKSHAN uses a Dynamic Template
+Schema stored in MongoDB. The mobile app fetches the template dynamically via GET /templates/:id  and renders
+interactive input cards based on the JSON specification.
+Checklist Categories
+Infrastructure: Structural stability, electrical wiring, water
+pipelines, roofing.
+Cleanliness & Sanitation: Washroom hygiene, waste
+disposal, pest control.
+Fire & Life Safety: Extinguisher expiration, fire exits
+unblocked, alarm operational.
+Staff & Attendance: Required medical/security staff
+present, register maintained.
+Equipment & Tools: Machinery operational, calibration
+records valid.
+Statutory Compliance: Licenses displayed, emergency
+numbers pasted.
+Response Types & Triggers
+Status UI Style Trigger Action
+PASS GREEN Satisfactory
+compliance;
+advances to next item.
+NEEDS_ATTENTION YELLOW Prompts inspector to
+add brief observation
+note.
+FAIL ORANGE Mandates
+photographic
+evidence capture.
+N/A GREY Item skipped with
+mandatory one-line
+reason.
+💡  KEY TAKEAWAY (ENGLISH)
+Templates are completely dynamic. Admins can update questions, reorder categories, or change standards
+on the web dashboard without updating or reinstalling the mobile application.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Checklist ka rule: Mobile developer ko koi question hardcode nahi karna hai. Backend se array of questions
+aayega questions: [{ id, text, category, mandatoryPhotoOnFail }]  aur mobile app usko map karke render
+karegi. Agar item FAIL  ho, toh photo button compulsory enable ho jaana chahiye.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 11 ===
+KXO
+9. Issue Reporting System & Severity Matrix
+When an inspector identifies a violation, an Issue Entity is spawned. Every issue is categorized into one of four
+severity tiers with predefined SLA (Service Level Agreements) and escalation logic:
+Severity Definition & Examples System Reaction / Notification Resolution
+SLA
+CRITICAL Immediate threat to human life or property (e.g.,
+exposed high-voltage cables, blocked primary
+fire exit, gas leak).
+Instant WebSocket Siren + Persistent red
+banner on supervisor dashboard +
+SMS/Push notification.
+Under 4
+Hours
+HIGH Major operational failure or legal violation (e.g.,
+CCTV completely down, expired food in
+cafeteria, broken elevator).
+High-priority highlight on supervisor
+dashboard + assigned to department head.
+Within 24
+Hours
+MEDIUM Moderate non-compliance (e.g., non-
+functional water dispenser, peeling paint,
+cracked window pane).
+Added to regular maintenance worklist. Within 72
+Hours
+LOW Minor cosmetic defect (e.g., missing signpost,
+flickering light tube, dusty storage room).
+Logged for routine monthly maintenance
+review.
+7 Days
+💡  KEY TAKEAWAY (ENGLISH)
+CRITICAL severity is special: It bypasses standard polling intervals and triggers an instant, unmissable
+broadcast event across all connected supervisor dashboards.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Hackathon Ka Sabse Bada Demo Point: Jab inspector mobile me CRITICAL select karke submit karega, Web
+Dashboard par bina reload kiye turant screen par ek pop-up flash hoga aur alert sound play hoga. Ye dekh kar
+judges sabse zyada impress hote hain!
+10. Real-Time Monitoring & WebSocket Architecture
+Real-time communication is powered by Fastify WebSockets. The server establishes persistent bi-directional
+channels grouped into logical rooms based on user role and facility jurisdiction:
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 12 ===
+KXO
+Event Name Sender Receiver(s) Payload Highlights Dashboard Reaction
+inspection:started Mobile App Admin /
+Supervisors
+{ inspectionId,
+inspectorId, facilityId,
+timestamp }
+Facility pin on live map
+turns from Gray to Pulsing
+Blue.
+inspection:progress Mobile App Supervisors { inspectionId,
+completedItems, totalItems,
+percent }
+Progress bar updates
+smoothly (e.g., "14/25
+items audited").
+issue:critical Mobile App All Admins &
+Supervisors
+{ issueId, title,
+facilityName, photoUrl,
+severity, coords }
+Red siren popup modal,
+sound chime, counter
+badge increments.
+inspection:completed Mobile App Admin /
+Supervisors
+{ inspectionId, score,
+totalIssues, summary }
+Map pin turns Green;
+inspection moves to
+'Review Required'.
+issue:status_updated Web
+Dashboard
+Mobile & Web
+Clients
+{ issueId, newStatus,
+assignedTo, remarks }
+Kanban column card
+moves automatically.
+💡  KEY TAKEAWAY (ENGLISH)
+No polling loops ( setInterval ) are allowed. Everything relies on clean, low-latency WebSocket push
+notifications using Fastify WebSocket rooms.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Web Developer & Backend Dev dhyan do: Backend me fastify-websocket  ya socket.io  laga lo. Web
+dashboard me React component ke useEffect  me socket listen karna hai. Jab bhi issue:critical  aaye,
+audio chime bajao aur state update karke toast alert show karo.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 13 ===
+KXO
+11. Admin Web Command Center (React + Vite + Tailwind)
+The web command center is built with React 18 + Vite + TypeScript + Tailwind CSS with Lucide icons and
+Chart.js/Recharts for visual clarity.
+SECTION 01
+Executive KPI Overview
+Top statistics cards: Total Inspections, Active Right Now,
+Critical Hazards Pending, Total Facilities Audited. Color-coded
+sparklines and 24−hour delta indicators.
+SECTION 02
+Live Inspection Map & Stream
+Leaflet/Mapbox interactive view showing facilities with status
+markers (Idle, Inspecting, Hazard Alert). Right panel contains
+real-time terminal-style live audit feed.
+SECTION 03
+Inspection Scheduler & Management
+Calendar and table view of all inspections. Filter by date,
+facility, inspector, and status. One-click button: 'Assign New
+Inspection' modal.
+SECTION 04
+Facilities Master Directory
+CRUD table of all registered premises. View coordinates,
+address, facility type, and download generated printable QR
+Code sticker PDFs.
+SECTION 05
+Issue Tracking Kanban Board
+Drag-and-drop or status-click columns: REPORTED  ➔
+ASSIGNED  ➔  IN_PROGRESS  ➔  RESOLVED  ➔  VERIFIED .
+Includes photo thumbnails and severity pills.
+SECTION 06
+Critical Alerts Command Center
+High-urgency triage queue dedicated strictly to CRITICAL and
+HIGH severity issues. Audio alert toggle, instant dispatch
+modal, escalation timer showing remaining SLA.
+SECTION 07
+Inspector Tracking & Rosters
+Field officer directory. Status indicators (On-Duty, In-Transit,
+On-Site, Offline), daily completion metrics, phone/contact
+shortcuts.
+SECTION 08
+Analytics & Compliance Heatmaps
+Compliance scores per department, top recurring violations
+bar chart (e.g., "Fire safety accounts for 42% of all failures"),
+monthly trend lines.
+SECTION 09
+Audit Reports & Export
+Generate comprehensive, official PDF inspection summary
+certificates complete with photo attachments, inspector
+digital signatures, and geo-timestamps.
+SECTION 10
+User & Role Management
+Admin settings to provision new inspectors, assign supervisors
+to regional zones, reset credentials, and configure system alert
+thresholds.
+💡  KEY TAKEAWAY (ENGLISH)
+The web dashboard prioritizes high information density and live action: An authority should be able to look at
+the screen for 5 seconds and instantly know if there is a crisis.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 14 ===
+KXO
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Web Developer ke liye: Vite + React + Tailwind use karo. Header me ek live indicator daalna: ●  LIVE WEBSOCKET
+CONNECTED  (green light). Sidebar me 5 main pages zaroor chalne chahiye: Overview, Live Inspections,
+Facilities, Issues Kanban, aur Critical Alerts.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 15 ===
+KXO
+12. Offline-First Architecture & Sync Strategy (Hackathon
+MVP)
+Field inspectors routinely audit basements, rural schools, and high-security zones with zero cellular reception. The
+application must never crash or block the inspector when offline.
+Offline Storage Pipeline (Expo SQLite / AsyncStorage)
+  [Inspector Taps 'Pass' / Takes Photo]
+                 │
+                 ▼
+  [Local SQLite Store: Active Inspection Draft] ─── > Instant UI response (Zero Lag)
+                 │
+                 ▼
+     [Network Connectivity Listener]
+                 │
+      ┌──────────┴──────────┐
+      ▼                      ▼
+  [ONLINE]              [OFFLINE]
+      │                      │
+      │                      └─── > Append Action to `sync_queue` table with status='PENDING'
+      ▼
+  Send to Fastify API
+      │
+      ├── > On Success: Clear from `sync_queue`
+      └── > On Failure: Increment retryCount; keep in queue
+Sync Entity Offline Storage Strategy Sync Order Priority Conflict Resolution Policy
+Checklist
+Answers
+Stored as key-value JSON in local SQLite
+draft table.
+Priority 1 (Lightweight JSON
+payloads).
+Client-timestamped append-
+only. Later timestamps
+overwrite earlier drafts.
+Evidence
+Photos
+Saved to local device filesystem via
+FileSystem.documentDirectory .
+Priority 2 (Queued
+sequentially to prevent
+network choke).
+Upload to Cloudinary first;
+obtain URL; then sync issue
+record.
+Issues &
+Hazards
+Saved in local pending_issues  table. Priority 1 (Critical issues
+sync immediately upon
+reconnection).
+Always created as new
+documents in backend with
+client GUID.
+💡  KEY TAKEAWAY (ENGLISH)
+An MVP sync queue requires only 3 database columns: id , endpoint , payloadJson , and status . When
+NetInfo.isConnected === true , iterate through the queue sequentially.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 16 ===
+KXO
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Overengineering se bacho: Hackathon me complex CRDTs ya complex sync libraries mat lagao. Simple logic
+rakho: Mobile me local array me save karo, jaise hi internet wapas aaye, ek loop chala kar backend ko POST
+request bhej do aur queue clean kar do. Demo me Airplane mode on karke photo khinch ke dikhao, fir off
+karke sync hote hue dikhao!
+13. Backend Architecture (Node.js + Fastify + TypeScript)
+We choose Fastify over Express because it is up to 2× faster, has built-in JSON Schema validation via Ajv, and offers
+first-class TypeScript and WebSocket support.
+Modular Directory Structure
+backend/
+├──  src/
+│    ├──  config/          # DB, Cloudinary, JWT, Env
+│    ├──  modules/
+│    │    ├──  auth/        # Login, Register, JWT, Roles
+│    │    ├──  facilities/  # QR generation, CRUD, Geofence
+│    │    ├──  templates/   # Dynamic Checklist schemas
+│    │    ├──  inspections/ # Start, checklist, submit
+│    │    ├──  issues/      # Triage, severity, status FSM
+│    │    └──  media/       # Cloudinary upload handlers
+│    ├──  sockets/         # WebSocket rooms & broadcast
+│    ├──  middlewares/     # AuthGuard, RoleGuard, Logger
+│    ├──  utils/           # Geo distance, formatters
+│    ├──  app.ts           # Fastify instance & plugins
+│    └──  server.ts        # Server entrypoint (Port 5000)
+├──  package.json
+└──  tsconfig.json
+Architectural Layering
+Controller / Route Layer: HTTP parameter parsing,
+Fastify route schemas, status code mapping.
+Service Layer: Pure business logic, geofence radius
+evaluation, issue status transition validation.
+Data Access Layer: Mongoose models, indexing,
+compound queries, atomic updates.
+Real-Time Dispatcher: Intercepts mutations and
+broadcasts events across active WebSocket
+clients.
+💡  KEY TAKEAWAY (ENGLISH)
+The backend architecture separates transport (Fastify routes) from business logic (services), ensuring that
+real-time notifications and DB persistence never block the request-response thread.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Backend Developer ke liye: Fastify server port 5000 par chalega. Har module ka alag folder hoga (auth,
+facilities, inspections, issues). Code fail nahi hona chahiye, isliye try-catch aur standard JSON response
+format rakho: { success: true, data: ==. }  ya { success: false, message: ==. } .
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 17 ===
+KXO
+ 
+14. Database Design & Mongoose Schemas (MongoDB)
+MongoDB provides the document flexibility required for dynamic checklist questionnaires and variable inspection
+items.
+1. User Schema & 2. Facility Schema
+// User Collection (Inspectors, Supervisors, Admins)
+const UserSchema = new Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true, index: true },
+  passwordHash: { type: String, required: true },
+  role: { type: String, enum: ['ADMIN', 'SUPERVISOR', 'INSPECTOR'], required: true, index: true },
+  phone: { type: String, required: true },
+  assignedZone: { type: String, default: 'General' },
+  isActive: { type: Boolean, default: true }
+}, { timestamps: true });
+// Facility Collection
+const FacilitySchema = new Schema({
+  name: { type: String, required: true },
+  facilityCode: { type: String, required: true, unique: true, index: true },
+  category: { type: String, enum: ['HOSPITAL', 'SCHOOL', 'FOOD_OUTLET', 'CONSTRUCTION', 'MUNICIPAL'], required: t
+  address: { type: String, required: true },
+  location: {
+    type: { type: String, enum: ['Point'], default: 'Point' },
+    coordinates: { type: [Number], required: true } // [longitude, latitude]
+  },
+  geofenceRadiusMeters: { type: Number, default: 150 },
+  qrSecret: { type: String, required: true },
+  contactPerson: { name: String, phone: String }
+}, { timestamps: true });
+FacilitySchema.index({ location: '2dsphere' });
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 18 ===
+KXO
+ 
+3. Inspection & 4. Issue Schema
+// Inspection Collection
+const InspectionSchema = new Schema({
+  facility: { type: Schema.Types.ObjectId, ref: 'Facility', required: true, index: true },
+  inspector: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+  template: { type: Schema.Types.ObjectId, ref: 'InspectionTemplate', required: true },
+  scheduledDate: { type: Date, required: true, index: true },
+  status: { type: String, enum: ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'MISSED'], default: 'SCHEDULED', index
+  verificationProof: {
+    verifiedAt: Date,
+    qrCodeScanned: String,
+    gpsLatitude: Number,
+    gpsLongitude: Number,
+    distanceMeters: Number,
+    verifiedSuccessfully: Boolean
+  },
+  checklistAnswers: [{
+    questionId: String,
+    category: String,
+    questionText: String,
+    response: { type: String, enum: ['PASS', 'FAIL', 'NEEDS_ATTENTION', 'NOT_APPLICABLE'] },
+    notes: String,
+    photoEvidenceUrls: [String]
+  }],
+  signatureUrl: String,
+  overallScore: Number, // Percentage 0-100%
+  completedAt: Date
+}, { timestamps: true });
+// Issue Collection
+const IssueSchema = new Schema({
+  inspection: { type: Schema.Types.ObjectId, ref: 'Inspection', required: true, index: true },
+  facility: { type: Schema.Types.ObjectId, ref: 'Facility', required: true, index: true },
+  reportedBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  category: { type: String, required: true },
+  severity: { type: String, enum: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'], required: true, index: true },
+  status: { type: String, enum: ['REPORTED', 'PENDING', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'VERIFIED', 'CLOSE
+  photoEvidence: [{ url: String, timestamp: Date, coords: [Number] }],
+  resolutionProof: {
+    resolvedAt: Date,
+    resolvedByNotes: String,
+    repairPhotoUrl: String
+  },
+  assignedTechnician: { name: String, phone: String, assignedAt: Date }
+}, { timestamps: true });
+💡  KEY TAKEAWAY (ENGLISH)
+Schemas are indexed for query performance on status , facility , and severity . MongoDB's 2dsphere
+index enables geospatial verification queries.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 19 ===
+KXO
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Database Schema Clear Hai: 4 main tables banegi: Users, Facilities, Inspections aur Issues. Inspection ke
+andar checklist ke answers ka array save hoga aur Issues alag collection me rahenge taaki Supervisor
+dashboard par unhe filter aur update karna aasan ho.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 20 ===
+KXO
+15. Media Storage System (Cloudinary Pipeline)
+Photos captured during inspection must never be stored as binary blobs inside MongoDB. Doing so bloats
+database memory and slows query performance. We use Cloudinary CDN.
+  [Mobile Camera] ── > [Compress Image: JPEG 70%, max 1200px width]
+                             │
+                             ▼
+            [Direct Signed Upload to Cloudinary]
+                             │
+                             ▼
+               [Cloudinary Returns Secure HTTPS URL]
+                             │
+                             ▼
+  [Fastify API: Saves only the string URL in MongoDB document]
+Client-Side Compression: Expo Image Manipulator resizes images to maximum 1280px width at 75% JPEG quality
+before upload. Drops file size from 6MB to ~350KB.
+Security: Fastify provides short-lived signed upload signatures or uses an authorized server-side multipart stream
+endpoint ( POST /media/upload ).
+Fallback Handling: If Cloudinary upload times out, store photo locally in device filesystem and retry upload when
+connection stabilizes.
+💡  KEY TAKEAWAY (ENGLISH)
+Only secure URLs (e.g. https:=/res.cloudinary.com/demo/image/upload/==. ) are stored in MongoDB. Fast
+uploads, minimal bandwidth usage, and instantaneous rendering on the web dashboard.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Photo Upload Ka Tarika: Ek free Cloudinary account banao (cloud name, api key, upload preset le lo). Mobile
+app photo khinchte hi usko pehle compress karegi, Cloudinary par upload karegi, aur jo URL aayega wahi
+backend ko issue ke sath bhejegi. Simple aur fast!
+16. Authentication & Security Architecture
+Authentication utilizes standard stateless JSON Web Tokens (JWT) with passwords hashed using bcrypt (salt
+rounds: 10).
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 21 ===
+KXO
+Security Layer Implementation Method Purpose
+Password
+Security
+bcrypt.hash(password, 10) Prevents plaintext password exposure in database
+dumps.
+Access Token JWT signed with process.env.JWT_SECRET
+(24h expiry)
+Carries user ID, email, and role inside signed claims.
+Route
+Protection
+Fastify preHandler  hook ( verifyAuth ) Extracts Bearer token from Authorization  header;
+decodes user.
+Role Guard checkRole(['ADMIN', 'SUPERVISOR']) Restricts critical endpoints (e.g., creating templates or
+closing issues).
+Input Validation Fastify Typebox / Ajv JSON Schema Guards against injection attacks and malformed
+request bodies.
+💡  KEY TAKEAWAY (ENGLISH)
+Practical, industry-standard authentication without over-complexity: Secure JWTs, role-based Fastify route
+guards, and encrypted password storage.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Security Tips: JWT token me id  aur role  dono pass karna hai. Mobile me token ko AsyncStorage  ya
+SecureStore  me save karenge aur har API request ke header me Authorization: Bearer <token>  bhejenge.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 22 ===
+KXO
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 23 ===
+KXO
+17. Complete REST API Specification
+Method Endpoint Purpose Request / Response Role
+POST /api/v1/auth/login Inspector /
+Admin
+authentication
+{ email, password }  ➔  { token,
+user }
+Public
+POST /api/v1/auth/register Create new
+system user
+{ name, email, password, role,
+phone }
+Admin
+GET /api/v1/facilities List all
+facilities with
+coordinates
+Query: ?category=&search= All Roles
+POST /api/v1/facilities Register new
+facility &
+generate QR
+{ name, category, address,
+coords, radius }
+Admin
+GET /api/v1/inspections/assigned Get
+inspections
+assigned to
+logged-in
+inspector
+Returns list of today's tasks Inspector
+POST /api/v1/inspections Schedule new
+inspection
+{ facilityId, inspectorId,
+templateId, date }
+Admin /
+Sup
+POST /api/v1/inspections/:id/verify Verify physical
+presence (QR
++ GPS)
+{ qrCode, lat, lon }  ➔  {
+verified: true }
+Inspector
+POST /api/v1/inspections/:id/start Kickoff
+inspection
+audit
+Emits inspection:started  event Inspector
+PATCH /api/v1/inspections/:id/answers Save checklist
+response
+batch
+{ answers: [==.] } Inspector
+POST /api/v1/inspections/:id/submit Finalize and
+lock
+inspection
+{ signatureUrl, score } Inspector
+POST /api/v1/issues Report hazard
+/ issue
+{ inspectionId, title, severity,
+photos, desc }
+Inspector
+GET /api/v1/issues Query issues
+with filters
+Query: ?
+severity=CRITICAL&status=REPORTED
+All Roles
+PATCH /api/v1/issues/:id/status Update issue
+lifecycle
+status
+{ status, assignedTechnician,
+notes }
+Supervisor
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 24 ===
+KXO
+Method Endpoint Purpose Request / Response Role
+POST /api/v1/media/upload Upload photo
+evidence to
+Cloudinary
+Multipart form data (file) ➔  { url } All Roles
+GET /api/v1/analytics/overview Top
+dashboard
+KPI metrics
+Returns counts of active, pending &
+resolved
+Admin /
+Sup
+💡  KEY TAKEAWAY (ENGLISH)
+Standardized RESTful routes under /api/v1/  prefix with uniform response payloads and role-specific HTTP
+status codes.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+API Contract: Backend aur Frontend developers is table ko print karke desk par rakh lo! Sabhi endpoints isi
+tarah banenge. Har API me success par { success: true, data: ==. }  return hoga. Koi endpoint change mat
+karna taaki integration smooth rahe.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 25 ===
+KXO
+18. Complete System Architecture & Data Flow Diagram
+  ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                                      CLIENT TIERS                                            │
+  │                                                                                              │
+  │    📱  MOBILE APP (React Native / Expo)                 💻  ADMIN DASHBOARD (React + Vite)      │
+  │    ├──  Camera & Geotag Engine                          ├──  Real-Time KPI Cards & Alert Sirens │
+  │    ├──  QR Code Reader & GPS Haversine Validator        ├──  Interactive Live Map (Leaflet)    │
+  │    ├──  Dynamic Checklist Renderer                      ├──  Drag-and-Drop Issue Kanban Board  │
+  │    └──  Local SQLite Draft & Sync Queue                 └──  PDF Inspection Certificate Export │
+  └──────────────────────────────┬──────────────────────────────────────────────┬───────────────┘
+                                 │                                               │
+                     REST HTTPS  │   WebSocket                                   │   WebSocket / REST
+                     Requests    │   (bi-directional)                            │   (bi-directional)
+                                 ▼                                               ▼
+  ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+  │                               BACKEND FASTIFY API GATEWAY                                    │
+  │                                                                                              │
+  │    ├──  JWT Auth & Role-Based Access Control (RBAC Guard)                                     │
+  │    ├──  Geofence Verification Service (150m boundary check)                                   │
+  │    ├──  WebSocket Room Manager ('admin_room', 'supervisor_facility_{id}')                     │
+  │    ├──  Dynamic Checklist Template Engine                                                     │
+  │    └──  Media Proxy to Cloudinary CDN                                                         │
+  └──────────────────────────────┬──────────────────────────────────────────────┬───────────────┘
+                                 │                                               │
+                                 ▼                                               ▼
+  ┌──────────────────────────────────────────────┐         ┌─────────────────────────────────────┐
+  │          MONGODB DATABASE (ATLAS / LOCAL)     │         │           CLOUDINARY CDN             │
+  │                                               │         │                                      │
+  │    ├──  Users Collection (Auth & Roles)        │         │    ├──  Photo Evidence Storage        │
+  │    ├──  Facilities Collection (GeoJSON 2dsphere) │         │    ├──  Auto Compression & Resizing   │
+  │    ├──  Inspections & Answers Collection       │         │    └──  Secure HTTPS Deliverable URLs │
+  │    └──  Issues Collection (Status FSM)         │         └─────────────────────────────────────┘
+  └──────────────────────────────────────────────┘
+💡  KEY TAKEAWAY (ENGLISH)
+Clean separation of concerns: Fastify acts as the central conductor orchestrating MongoDB persistence,
+Cloudinary asset delivery, and instant WebSocket notifications to the browser.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+System Diagram Samjho: Mobile aur Dashboard dono Fastify backend se baat karte hain. Photos direct
+Cloudinary par jaati hain aur uska link MongoDB me save hota hai. Jaise hi Mobile koi event bhejta hai, Fastify
+turant use Web Dashboard par push kar deta hai!
+19. Team Workload Division & Ownership Matrix
+To eliminate friction, each team member has 100% autonomous ownership over their specific codebase slice:
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 26 ===
+KXO
+TEAM MEMBER 1: Mobile App Lead
+Primary Focus: React Native / Expo Application.
+Files Owned: mobile/src/screens=* ,
+mobile/src/components=* ,
+mobile/src/services/api.ts .
+Responsibilities:
+Build all 15 mobile screens with React Navigation.
+Integrate Expo Camera and Expo BarCodeScanner.
+Implement GPS location checking with Expo
+Location.
+Ensure offline saving to SQLite/AsyncStorage.
+TEAM MEMBER 2: Backend & API Lead
+Primary Focus: Fastify Server & Business Logic.
+Files Owned: backend/src/modules=* ,
+backend/src/routes=* , backend/src/server.ts .
+Responsibilities:
+Configure Fastify, JWT auth, and role guards.
+Implement REST API endpoints (Auth, Facilities,
+Inspections, Issues).
+Implement Geofence distance calculation logic.
+Write clean database seed script with mock data.
+TEAM MEMBER 3: Admin Web Dashboard
+Lead
+Primary Focus: React + Vite + Tailwind Web Application.
+Files Owned: web/src/pages=* ,
+web/src/components=* , web/src/context=* .
+Responsibilities:
+Build executive KPI cards and Live Inspection Feed.
+Implement interactive Leaflet map for facilities.
+Build Issue Kanban Board with status transitions.
+Design popup modal with audio siren for CRITICAL
+alerts.
+TEAM MEMBER 4: Database, WebSockets &
+Integration Lead
+Primary Focus: MongoDB, Real-Time Socket, Media &
+Presentation.
+Files Owned: backend/src/sockets=* ,
+backend/src/models=* , Demo Script & Pitch Deck.
+Responsibilities:
+Set up MongoDB Atlas and Mongoose schemas with
+indexes.
+Implement WebSocket rooms and broadcast
+triggers.
+Set up Cloudinary integration for photo uploads.
+Orchestrate end-to-end testing and the 5−minute
+live demo run.
+💡  KEY TAKEAWAY (ENGLISH)
+Zero overlap: Member 1 owns Mobile, Member 2 owns Backend REST, Member 3 owns Web UI, and Member 4
+bridges them with WebSockets, DB schemas, and Demo execution.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Kaam ka batwara clear hai: Koi kisi ke file me hath nahi daalega bina bataye. Mobile wala sirf mobile/  folder
+me kaam karega, Web wala sirf web/  me, aur Backend wala sirf backend/  me. Member 4 ka kaam hai sabko
+jodh kar demo chalana!
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 27 ===
+KXO
+20. Development Phases & Hackathon Timeline (36 Hours)
+Phase Hours Core Objective Deliverables & Checkpoints
+PHASE
+1
+Hour 00
+- 04
+Project Setup &
+Monorepo Init
+Initialize Git, Fastify backend skeleton, Vite React web dashboard, Expo
+mobile app. Verify all 3 run locally.
+PHASE
+2
+Hour 04
+- 08
+Authentication & DB
+Modeling
+MongoDB connection, User/Facility/Inspection/Issue Mongoose
+schemas, JWT login endpoints, seeded mock users.
+PHASE
+3
+Hour 08
+- 14
+Core Inspection APIs &
+Logic
+Checklist template endpoints, inspection scheduling, Haversine
+verification logic, Cloudinary upload route.
+PHASE
+4
+Hour 14 -
+20
+Mobile App Core
+Screens
+Login screen, assigned inspections list, camera integration, dynamic
+checklist input cards, local draft storage.
+PHASE
+5
+Hour 20 -
+26
+Web Dashboard UI &
+Views
+Overview KPI cards, live facility map, Kanban issue board, facility creation
+modal with QR download.
+PHASE
+6
+Hour 26 -
+30
+Real-Time WebSockets
+Integration
+Fastify websocket plugin, mobile event dispatchers, web audio siren
+popup on issue:critical .
+PHASE
+7
+Hour 30 -
+33
+QR Code & GPS
+Geofence Hookup
+Print physical QR sticker, calibrate mobile camera scanner, test 150m
+radius calculation on actual device.
+PHASE
+8
+Hour 33 -
+35
+End-to-End Dry Run &
+Polish
+Rehearse the 5−minute live demo script 3 times. Fix styling glitches,
+prepare offline fallback dummy data.
+PHASE
+9
+Hour 35 -
+36
+Pitch Deck Finalization &
+Rest
+Finalize slides, rehearse presenter speaking notes, lock code repository
+(no last-minute commits).
+💡  KEY TAKEAWAY (ENGLISH)
+Disciplined phase gates: By Hour 20 the core engine works; by Hour 30 real-time is live; the last 6 hours are
+strictly reserved for testing, demo rehearsals, and UI polish.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Time Management Mantra: Aakhiri ke 3 ghante me koi naya code nahi likhega! Hour 33 tak sab kuch freeze ho
+jana chahiye taaki hum aaram se demo aur presentation ki practice kar sakein.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 28 ===
+KXO
+21. MVP Feature Priority Matrix
+MUST BUILD (P0 - Non-Negotiable Core)
+JWT Authentication & Role-Based Guards (Admin vs
+Inspector).
+Facility Directory with printable QR codes & GPS
+coordinates.
+QR Scanning + Location verification on mobile app.
+Dynamic Inspection Checklist with Pass / Fail / Needs
+Attention.
+Photo evidence capture & Cloudinary upload.
+Issue creation with CRITICAL severity level.
+Fastify WebSocket bridge triggering instant alert siren on
+Web.
+Admin Web Dashboard with KPI overview & live issue
+feed.
+SHOULD BUILD (P1 - High Value Polish)
+Interactive Leaflet map showing facility pins on
+dashboard.
+Issue lifecycle Kanban board (Reported ➔  Assigned ➔
+Resolved).
+Simple SQLite sync queue for offline checklist drafting.
+Inspector profile and completed audit history.
+NICE TO HAVE (P2 - If Time Permits)
+PDF inspection summary report generation.
+Digital signature pad for facility manager sign-off.
+Department-wise compliance analytics charts.
+SMS notification via Twilio on critical alerts.
+DO NOT BUILD (P3 - Instant Traps)
+❌  Blockchain for immutable audit logging (Overkill).
+❌  Mandatory AI/ML computer vision for auto-defect
+detection.
+❌  Complex microservices architecture (Keep single
+Fastify server).
+❌  Multi-tenant SaaS billing and subscription plans.
+❌  Custom map tile servers (Use standard
+OpenStreetMap tiles).
+💡  KEY TAKEAWAY (ENGLISH)
+Strict triage: If development runs behind schedule, immediately drop P2 items and ensure the P0 core loop
+(QR ➔  Checklist ➔  Photo ➔  WebSocket Alert) runs flawlessly.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Hackathon Ka Sach: Judges ko adhi-adhuri AI ya Blockchain nahi chahiye, unhe ek 100% working product
+chahiye. P0 features par focus rakho. Agar time kam bache toh PDF generation aur SMS alert chhod dena,
+lekin WebSocket alert aur QR scan zaroor chalna chahiye!
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 29 ===
+KXO
+22. 5−Minute Winning Hackathon Live Demo Scenario
+Setup: Laptop running Web Command Center projected on screen; Inspector holding Mobile App connected via
+screen mirroring (scrcpy / AirPlay).
+Time Presenter Action What the Judges See Speaking Script (Hinglish /
+English)
+0:00 -
+0:45
+Admin introduces
+NIRIKSHAN and assigns
+inspection on Web
+Dashboard.
+Clean Web Dashboard. Admin clicks
+'Assign Inspection' to Inspector 'Rahul' for
+'Apex City Hospital'.
+"Judges, traditional inspections
+fail because authorities have
+zero visibility. Today, we assign
+an inspection live..."
+0:45 - 1:30 Switch to Mobile App.
+Inspector opens app; task
+appears instantly.
+Mobile app receives push notification.
+Task card details show facility location
+and checklist requirements.
+"Inspector Rahul receives the
+task on his phone and arrives on
+site. Notice the app won't let him
+start until he proves his
+presence."
+1:30 - 2:15 Inspector scans physical QR
+code on paper. GPS checks
+automatically.
+Camera viewfinder scans QR code. Green
+checkmark: "Location Verified: 18m away
+(Allowed: 150m). Checklist Unlocked!"
+"He scans the on-premise QR
+code. Our Haversine algorithm
+validates his GPS. Proxy
+inspections are mathematically
+impossible."
+2:15 - 3:15 Inspector completes
+checklist items; encounters
+a severe fire hazard.
+Inspector marks Fire Safety: FAIL .
+Camera opens. Captures photo of
+blocked fire exit. Flags severity as
+CRITICAL.
+"He fills the dynamic checklist.
+Here, he finds a primary fire
+escape blocked. He snaps
+photographic proof and marks it
+CRITICAL."
+3:15 - 4:00 Inspector clicks 'Submit
+Hazard'. Immediate reaction
+on Web Dashboard!
+[WOW MOMENT] Web Dashboard
+flashes red siren alert with audio chime.
+Critical hazard card appears instantly with
+photo evidence!
+"Look at the projector screen! In
+under 300 milliseconds, without
+refreshing, the supervisor
+receives the siren and full
+evidence!"
+4:00 -
+4:45
+Supervisor reassigns issue
+on Kanban board. Inspector
+finishes audit.
+Supervisor drags card from REPORTED  to
+ASSIGNED . Inspector submits complete
+report with digital signature.
+"The supervisor dispatches an
+emergency technician
+immediately. The full audit trail is
+locked and immutable."
+4:45 -
+5:00
+Wrap up with KPI impact and
+future roadmap.
+Dashboard updates to show completed
+audit. Presenter closes presentation.
+"This is NIRIKSHAN: 100%
+accountability, zero paperwork,
+real-time hazard resolution.
+Thank you!"
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 30 ===
+KXO
+💡  KEY TAKEAWAY (ENGLISH)
+The demo follows a tight, emotionally resonant narrative: The tension of a life-threatening hazard resolved in
+real time through instant WebSocket alerts.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Live Demo Ka Secret: Pehle se rehearsal kar lena. Mobile ka internet laptop ke hotspot se connect mat karna
+(don't share same phone hotspot). QR code ka printout pehle se ready rakhna. Jab red alert pop-up aayega
+dashboard par, judge khush ho jayenge!
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 31 ===
+KXO
+23. Pitch Deck Presentation Structure (11 Slides)
+# Slide Title Key Visuals & Diagrams Key Speaker Pitch Note
+1 NIRIKSHAN: The Future of
+Field Inspections
+Logo, mobile mockup + dashboard
+screenshot, team info.
+"Transforming slow paper audits into real-time,
+evidence-backed inspection networks."
+2 The Problem: Paper,
+Proxies & Blind Spots
+Graphic showing 5−day paper delay,
+photo chaos on WhatsApp.
+"Traditional inspections suffer from ghost
+visits, lost photos, and delayed hazard alerts."
+3 Our Solution: Dual
+Verification & Instant
+Triage
+3−pillar diagram: Geofenced Proof ➔
+Dynamic Audit ➔  WebSocket Siren.
+"NIRIKSHAN guarantees physical presence
+and delivers sub-second hazard escalation."
+4 Anti-Cheat Physical
+Presence Engine
+QR Code graphic + 150m Haversine
+GPS radius diagram.
+"Two-factor physical proof: You cannot start
+an audit without being on the premises."
+5 Dynamic Inspection &
+Evidence Capture
+Mobile screen flow: Dynamic
+checklist categories and geotagged
+camera.
+"Admins update audit templates on the fly;
+inspectors capture timestamped evidence."
+6 Real-Time Supervisor
+Command Center
+Web dashboard screenshot showing
+live map & Kanban triage.
+"Supervisors monitor city-wide operations live
+without ever refreshing the page."
+7 Technical Architecture &
+Robustness
+System architecture block diagram
+(Expo, Fastify, MongoDB,
+WebSockets).
+"High-throughput, asynchronous stack
+engineered for sub-500ms latency and offline
+resilience."
+8 Offline Resilience for Field
+Reality
+SQLite queue diagram with auto-sync
+when network returns.
+"Inspectors in basements or rural dead zones
+never lose data. Sync is automatic."
+9 Quantifiable Impact & ROI Infographic: 80% time saved, 100%
+proxy elimination, 90% faster hazard
+fix.
+"Municipalities and enterprises slash
+inspection turnaround from 5 days to 10
+minutes."
+10 Future Roadmap
+(Scalability & Optional AI)
+Roadmap timeline: Computer Vision
+defect scoring, drone integration.
+"Next steps: Automated photo defect
+classification and cross-departmental
+integration."
+11 Live Interactive
+Demonstration
+Side-by-side live mobile screen
+mirror + projected dashboard.
+"Now, let's watch NIRIKSHAN catch a critical
+fire hazard live in real time."
+💡  KEY TAKEAWAY (ENGLISH)
+A crisp, 11−slide pitch: First 4 slides hook with problem and validation, next 4 demonstrate the engineering
+superiority, and final slides lead directly into the live demo.
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 32 ===
+KXO
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Presentation Tips: Slides me zyada text mat bharna. Screenshots, diagrams aur bold stats dikhana. Presenter
+ko confidently bolna hai: "Humne sirf presentation nahi banayi, hum pura working system live chala kar
+dikhayenge!"
+NIRIKSHAN // SMART FIELD INSPECTION & REAL-TIME MONITORING CONFIDENTIAL TEAM DOCUMENT
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+
+=== Page 33 ===
+KXO
+24. Technical Risks & Fallback Contingency Plans
+Risk Scenario Likelihood Worst Case Impact Built-in Hackathon Fallback Plan
+College Venue Wi-Fi
+Drops / Slow
+HIGH WebSockets
+disconnect; live demo
+freezes.
+Backup Hotspot: Keep a dedicated 5G mobile hotspot
+strictly for the demo devices. Also include a 'Simulate
+Event' button in the UI.
+GPS Coordinates
+Inaccurate Indoors
+MEDIUM Geofence rejects
+inspector presence at
+venue.
+Demo Mode Toggle: In mobile settings, allow a hidden
+'Developer Override' switch that relaxes radius to 500m
+for testing.
+Cloudinary Rate
+Limit / Slow Upload
+LOW Photo takes 15 seconds
+to appear on dashboard.
+Local Base64 Fallback: If upload takes > 3s, send
+compressed Base64 preview via WebSocket directly so
+the dashboard updates instantly.
+Mobile Screen
+Mirroring Fails
+MEDIUM Judges cannot see the
+mobile app screen.
+Vysor / Scrcpy USB Cable: Do not rely on wireless
+AirPlay. Use a direct USB cable with scrcpy  for lag-free
+60fps mirroring.
+💡  KEY TAKEAWAY (ENGLISH)
+Never let a demo fail due to venue conditions. Prepare bypass switches, pre-seeded fallback data, and wired
+USB mirroring.
+🤝  TEAMMATE GUIDE (HINGLISH - KAAM KI BAAT)
+Hackathon Insurance: Hackathon hall me internet aksar slow ho jata hai. Isliye app ke andar ek secret toggle
+bana ke rakhna (e.g. settings me 3 baar tap karne par 'Demo Mode ON' ho jaye jo GPS check ko mock kar de).
+Risk hamesha pehle se plan hona chahiye!
+NIRIKSHAN // SMART FIELD INSPECTION SYSTEM
+Official Project Engineering & Hackathon Execution Plan
+Powered by KXO Production
+NIRIKSHAN Hackathon Master Blueprint INTERNAL HACKATHON EDITION Powered by KXO Production
+

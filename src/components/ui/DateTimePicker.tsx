@@ -159,7 +159,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
   return (
     <div className="relative" ref={containerRef}>
-      <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+      <label className="block text-xs font-semibold text-n-text-secondary mb-1.5">
         {label}
       </label>
 
@@ -167,21 +167,21 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`w-full bg-[#0B0F17] border ${
-          isOpen ? 'border-indigo-500 ring-1 ring-indigo-500/30' : 'border-slate-700 hover:border-slate-500'
-        } rounded-lg p-2.5 text-sm text-left text-slate-100 flex items-center justify-between transition-all group focus:outline-none`}
+        className={`w-full bg-n-surface border ${
+          isOpen ? 'border-n-accent ring-1 ring-blue-500/30' : 'border-n-border hover:border-slate-500'
+        } rounded-lg p-2.5 text-sm text-left text-n-text-primary flex items-center justify-between transition-all group focus:outline-none cursor-pointer input-field`}
       >
         <div className="flex items-center space-x-2 truncate">
-          <CalendarIcon className="w-4 h-4 text-indigo-400 flex-shrink-0" />
-          <span className="font-medium text-slate-200 truncate text-xs sm:text-sm">
+          <CalendarIcon className="w-4 h-4 text-blue-400 flex-shrink-0" />
+          <span className="font-medium text-n-text-primary truncate text-xs sm:text-sm">
             {formattedDisplay}
           </span>
         </div>
         <div className="flex items-center space-x-1 flex-shrink-0 ml-1">
-          <Clock className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-200 transition-colors" />
+          <Clock className="w-3.5 h-3.5 text-n-text-muted group-hover:text-n-text-secondary transition-colors" />
           <ChevronDown
-            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-400' : ''
+            className={`w-3.5 h-3.5 text-n-text-muted transition-transform duration-200 ${
+              isOpen ? 'rotate-180 text-blue-400' : ''
             }`}
           />
         </div>
@@ -189,30 +189,32 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
       {/* Compact Popover Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1.5 z-50 bg-[#111827] border border-slate-700 rounded-xl shadow-2xl p-3 w-[290px] sm:w-[310px] backdrop-blur-xl animate-fadeIn">
+        <div className="absolute top-full left-0 mt-1.5 z-50 bg-n-card border border-n-border rounded-xl shadow-2xl p-3 w-[290px] sm:w-[310px] backdrop-blur-xl animate-fade-in">
           {/* 1. CALENDAR: MONTH HEADER */}
           <div className="flex items-center justify-between mb-1.5 px-0.5">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+              className="p-1 rounded bg-n-surface hover:bg-n-elevated text-n-text-secondary hover:text-n-text-primary transition-colors cursor-pointer"
+              aria-label="Previous month"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <div className="text-xs font-bold text-slate-100">
+            <div className="text-xs font-bold text-n-text-primary">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </div>
             <button
               type="button"
               onClick={handleNextMonth}
-              className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+              className="p-1 rounded bg-n-surface hover:bg-n-elevated text-n-text-secondary hover:text-n-text-primary transition-colors cursor-pointer"
+              aria-label="Next month"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* Day Headers */}
-          <div className="grid grid-cols-7 gap-0.5 text-center mb-0.5 text-[10px] font-bold text-slate-500 uppercase">
+          <div className="grid grid-cols-7 gap-0.5 text-center mb-0.5 text-[10px] font-bold text-n-text-muted uppercase">
             {DAYS_SHORT.map((d) => (
               <div key={d} className="py-0.5">
                 {d}
@@ -228,7 +230,7 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
               return (
                 <div
                   key={`prev-${i}`}
-                  className="py-0.5 text-[11px] text-slate-600 cursor-not-allowed select-none"
+                  className="py-0.5 text-[11px] text-n-text-dim cursor-not-allowed select-none"
                 >
                   {dayNum}
                 </div>
@@ -253,12 +255,12 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                   key={`curr-${dayNum}`}
                   type="button"
                   onClick={() => handleSelectDay(dayNum)}
-                  className={`py-0.5 rounded text-[11px] font-semibold transition-all ${
+                  className={`py-0.5 rounded text-[11px] font-semibold transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600 text-white font-bold shadow-sm'
+                      ? 'bg-blue-600 text-white font-bold shadow-sm'
                       : isToday
-                      ? 'bg-slate-800 text-indigo-300 hover:bg-slate-700 border border-indigo-500/30'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-n-surface text-blue-300 hover:bg-n-elevated border border-blue-500/30'
+                      : 'text-n-text-secondary hover:bg-n-elevated hover:text-n-text-primary'
                   }`}
                 >
                   {dayNum}
@@ -268,17 +270,17 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
           </div>
 
           {/* 2. COMPACT TIME SELECTOR ROW */}
-          <div className="pt-2 border-t border-slate-800">
-            <div className="grid grid-cols-3 gap-1.5 bg-[#0B0F17] p-2 rounded-lg border border-slate-800 items-center">
+          <div className="pt-2 border-t border-n-border">
+            <div className="grid grid-cols-3 gap-1.5 bg-n-surface p-2 rounded-lg border border-n-border items-center">
               {/* Hour Dropdown */}
               <div>
-                <span className="block text-[9px] text-slate-500 mb-0.5 font-bold uppercase">
+                <span className="block text-[9px] text-n-text-muted mb-0.5 font-bold uppercase">
                   Hour
                 </span>
                 <select
                   value={displayHour12}
                   onChange={(e) => handleSetHour12(parseInt(e.target.value, 10))}
-                  className="w-full bg-[#111827] border border-slate-700 text-white font-mono text-xs font-bold rounded px-1.5 py-1 focus:outline-none focus:border-indigo-500 cursor-pointer"
+                  className="w-full bg-n-card border border-n-border text-n-text-primary font-mono text-xs font-bold rounded px-1.5 py-1 focus:outline-none focus:border-n-accent cursor-pointer"
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => (
                     <option key={h} value={h}>
@@ -290,13 +292,13 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
               {/* Minute Dropdown */}
               <div>
-                <span className="block text-[9px] text-slate-500 mb-0.5 font-bold uppercase">
+                <span className="block text-[9px] text-n-text-muted mb-0.5 font-bold uppercase">
                   Minute
                 </span>
                 <select
                   value={minutes}
                   onChange={(e) => handleSetMinutes(parseInt(e.target.value, 10))}
-                  className="w-full bg-[#111827] border border-slate-700 text-white font-mono text-xs font-bold rounded px-1.5 py-1 focus:outline-none focus:border-cyan-400 cursor-pointer"
+                  className="w-full bg-n-card border border-n-border text-n-text-primary font-mono text-xs font-bold rounded px-1.5 py-1 focus:outline-none focus:border-n-accent cursor-pointer"
                 >
                   {minuteOptions.map((m) => (
                     <option key={m} value={m}>
@@ -308,15 +310,15 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
               {/* AM / PM Toggle */}
               <div>
-                <span className="block text-[9px] text-slate-500 mb-0.5 font-bold uppercase">
+                <span className="block text-[9px] text-n-text-muted mb-0.5 font-bold uppercase">
                   AM / PM
                 </span>
-                <div className="flex bg-[#111827] border border-slate-700 rounded p-0.5">
+                <div className="flex bg-n-card border border-n-border rounded p-0.5">
                   <button
                     type="button"
                     onClick={() => handleToggleAMPM(false)}
-                    className={`flex-1 py-0.5 text-[10px] font-bold rounded transition-all ${
-                      !isPM ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                    className={`flex-1 py-0.5 text-[10px] font-bold rounded transition-all cursor-pointer ${
+                      !isPM ? 'bg-blue-600 text-white shadow-sm' : 'text-n-text-muted hover:text-n-text-primary'
                     }`}
                   >
                     AM
@@ -324,8 +326,8 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                   <button
                     type="button"
                     onClick={() => handleToggleAMPM(true)}
-                    className={`flex-1 py-0.5 text-[10px] font-bold rounded transition-all ${
-                      isPM ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                    className={`flex-1 py-0.5 text-[10px] font-bold rounded transition-all cursor-pointer ${
+                      isPM ? 'bg-blue-600 text-white shadow-sm' : 'text-n-text-muted hover:text-n-text-primary'
                     }`}
                   >
                     PM
@@ -341,10 +343,10 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
                   key={m}
                   type="button"
                   onClick={() => handleSetMinutes(m)}
-                  className={`flex-1 py-0.5 rounded text-[10px] font-mono font-semibold transition-colors ${
+                  className={`flex-1 py-0.5 rounded text-[10px] font-mono font-semibold transition-colors cursor-pointer ${
                     minutes === m
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50'
-                      : 'bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700'
+                      ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50'
+                      : 'bg-n-surface text-n-text-muted hover:text-n-text-primary hover:bg-n-elevated border border-n-border'
                   }`}
                 >
                   :{String(m).padStart(2, '0')}
@@ -354,11 +356,11 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
           </div>
 
           {/* Compact Done Button */}
-          <div className="mt-2 pt-1.5 border-t border-slate-800 flex justify-end">
+          <div className="mt-2 pt-1.5 border-t border-n-border flex justify-end">
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="w-full py-1 rounded bg-white hover:bg-slate-200 text-slate-950 text-xs font-bold shadow-sm transition-colors flex items-center justify-center space-x-1"
+              className="btn-primary w-full py-1 text-xs font-bold flex items-center justify-center space-x-1"
             >
               <Check className="w-3 h-3" />
               <span>Done</span>

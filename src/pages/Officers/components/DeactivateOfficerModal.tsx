@@ -45,21 +45,22 @@ export const DeactivateOfficerModal: React.FC<DeactivateOfficerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#111827] border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal-panel max-w-md w-full overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#0E1522]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-n-border bg-n-surface">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-rose-950/60 border border-rose-800/60 text-rose-400">
+            <div className="p-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400">
               <ShieldAlert className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-bold text-white tracking-wide">
+            <h3 className="text-sm font-bold text-n-text-primary tracking-wide">
               Deactivate Officer
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-n-text-muted hover:text-n-text-primary hover:bg-n-elevated transition-colors cursor-pointer"
+            aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
@@ -68,23 +69,23 @@ export const DeactivateOfficerModal: React.FC<DeactivateOfficerModalProps> = ({
         {/* Content */}
         <div className="p-6 space-y-4">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-300 text-xs">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs animate-fade-in">
               {errorMessage}
             </div>
           )}
 
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-n-text-primary">
               Deactivate {officer.name} ({officer.officerId})?
             </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-n-text-muted leading-relaxed">
               This officer will no longer be able to sign in or receive new inspection assignments. Historical records and signed inspection reports will remain permanently archived.
             </p>
           </div>
 
           {/* Active assignments guard */}
           {hasActiveDuties ? (
-            <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-800/60 text-amber-300 text-xs space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs space-y-1.5 animate-fade-in">
               <div className="flex items-center gap-2 font-semibold">
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
                 Active assignments: {officer.activeTasksCount}
@@ -95,7 +96,7 @@ export const DeactivateOfficerModal: React.FC<DeactivateOfficerModalProps> = ({
             </div>
           ) : (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-300">
+              <label className="text-xs font-semibold text-n-text-secondary">
                 Administrative Reason (Optional)
               </label>
               <textarea
@@ -103,18 +104,18 @@ export const DeactivateOfficerModal: React.FC<DeactivateOfficerModalProps> = ({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g. Transferred to another department / Leave of absence"
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-rose-500 placeholder-slate-600 transition-colors resize-none"
+                className="w-full px-3.5 py-2 rounded-xl bg-n-surface border border-n-border text-n-text-primary text-xs focus:outline-none focus:border-red-500 placeholder-n-text-dim input-field transition-colors resize-none"
               />
             </div>
           )}
 
           {/* Action buttons */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-n-border flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-n-text-secondary hover:bg-n-elevated hover:text-n-text-primary transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -122,7 +123,7 @@ export const DeactivateOfficerModal: React.FC<DeactivateOfficerModalProps> = ({
               type="button"
               onClick={handleDeactivate}
               disabled={isSubmitting || hasActiveDuties}
-              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-lg shadow-rose-600/20 transition-all flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-lg shadow-red-600/20 transition-all flex items-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>

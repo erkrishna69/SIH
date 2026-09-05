@@ -30,19 +30,9 @@ export class AdminService {
   }
 
   /**
-   * Ensure admin session exists; auto-authenticates default master admin in development
-   */
-  static async ensureAdminSession() {
-    if (!ApiClient.getToken()) {
-      await this.loginAdmin();
-    }
-  }
-
-  /**
    * Retrieve executive command center overview
    */
   static async getOverview() {
-    await this.ensureAdminSession();
     return ApiClient.get<OverviewKpiData>('/admin/overview');
   }
 
@@ -50,7 +40,6 @@ export class AdminService {
    * Retrieve officer directory with active task counts
    */
   static async getOfficers(includeDeactivated: boolean = true) {
-    await this.ensureAdminSession();
     return ApiClient.get<Officer[]>('/admin/officers', { includeDeactivated });
   }
 
@@ -66,7 +55,6 @@ export class AdminService {
     pin: string;
     staffId?: string;
   }) {
-    await this.ensureAdminSession();
     return ApiClient.post<Officer>('/admin/officers', data);
   }
 
@@ -74,7 +62,6 @@ export class AdminService {
    * Retrieve specific officer details
    */
   static async getOfficer(id: string) {
-    await this.ensureAdminSession();
     return ApiClient.get<Officer>(`/admin/officers/${id}`);
   }
 
@@ -88,7 +75,6 @@ export class AdminService {
     jurisdictionZone?: string;
     role?: string;
   }) {
-    await this.ensureAdminSession();
     return ApiClient.put<Officer>(`/admin/officers/${id}`, data);
   }
 
@@ -96,7 +82,6 @@ export class AdminService {
    * Upload officer profile photo to Cloudinary
    */
   static async uploadOfficerPhoto(id: string, imageData: string) {
-    await this.ensureAdminSession();
     return ApiClient.post<{ officer: Officer; avatar: { url: string; publicId: string } }>(
       `/admin/officers/${id}/photo`,
       { imageData }
@@ -107,7 +92,6 @@ export class AdminService {
    * Deactivate officer account
    */
   static async deactivateOfficer(id: string, reason?: string) {
-    await this.ensureAdminSession();
     return ApiClient.post<{ officer: Officer; message: string }>(
       `/admin/officers/${id}/deactivate`,
       { reason }
@@ -118,7 +102,6 @@ export class AdminService {
    * Reactivate officer account
    */
   static async reactivateOfficer(id: string) {
-    await this.ensureAdminSession();
     return ApiClient.post<{ officer: Officer; message: string }>(
       `/admin/officers/${id}/reactivate`
     );
@@ -128,7 +111,6 @@ export class AdminService {
    * Reset officer temporary PIN
    */
   static async resetOfficerPin(id: string, newPin: string) {
-    await this.ensureAdminSession();
     return ApiClient.post<{ message: string }>(
       `/admin/officers/${id}/reset-pin`,
       { newPin }
@@ -139,7 +121,6 @@ export class AdminService {
    * Retrieve paginated security audit trail
    */
   static async getAuditLogs(action?: string) {
-    await this.ensureAdminSession();
     return ApiClient.get<AuditLog[]>('/admin/audit-logs', { action });
   }
 
@@ -147,7 +128,6 @@ export class AdminService {
    * Retrieve inspections list
    */
   static async getInspections(filters?: { status?: string; priority?: string }) {
-    await this.ensureAdminSession();
     return ApiClient.get<Inspection[]>('/inspections', filters);
   }
 
@@ -161,7 +141,6 @@ export class AdminService {
     priority: Priority;
     notes?: string;
   }) {
-    await this.ensureAdminSession();
     return ApiClient.post<Inspection>('/inspections', data);
   }
 
@@ -169,7 +148,6 @@ export class AdminService {
    * Cancel an existing inspection
    */
   static async cancelInspection(id: string, reason: string) {
-    await this.ensureAdminSession();
     return ApiClient.post(`/inspections/${id}/cancel`, { reason });
   }
 
@@ -177,7 +155,6 @@ export class AdminService {
    * Retrieve facilities directory
    */
   static async getFacilities(filters?: { category?: string; search?: string }) {
-    await this.ensureAdminSession();
     return ApiClient.get<Facility[]>('/facilities', filters);
   }
 
@@ -185,7 +162,6 @@ export class AdminService {
    * Retrieve facility categories (default + custom)
    */
   static async getCategories() {
-    await this.ensureAdminSession();
     return ApiClient.get<string[]>('/facilities/categories');
   }
 
@@ -201,7 +177,6 @@ export class AdminService {
     radiusMeters?: number;
     jurisdictionZone?: string;
   }) {
-    await this.ensureAdminSession();
     return ApiClient.post<Facility>('/facilities', data);
   }
 
@@ -209,7 +184,6 @@ export class AdminService {
    * Retrieve reported safety violations
    */
   static async getViolations(filters?: { severity?: string; status?: string }) {
-    await this.ensureAdminSession();
     return ApiClient.get<Violation[]>('/issues', filters);
   }
 
@@ -217,7 +191,6 @@ export class AdminService {
    * Update violation remediation status
    */
   static async updateViolationStatus(id: string, status: ViolationStatus, repairNotes?: string) {
-    await this.ensureAdminSession();
     return ApiClient.patch(`/issues/${id}/status`, { status, repairNotes });
   }
 }

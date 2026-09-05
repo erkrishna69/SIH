@@ -23,10 +23,10 @@ export const InspectionReportModal: React.FC<InspectionReportModalProps> = ({
   onClose,
   inspection,
 }) => {
-  if (!isOpen || !inspection) return null;
-
   // Accordion state: set of expanded question IDs (default all collapsed)
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  if (!isOpen || !inspection) return null;
 
   const toggleAccordion = (qId: string) => {
     setExpandedIds((prev) => ({
@@ -83,14 +83,14 @@ export const InspectionReportModal: React.FC<InspectionReportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-slate-900 border border-slate-800/90 rounded-2xl shadow-2xl overflow-hidden">
+    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal-panel relative w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* 1. TOP HEADER - MINIMAL & CLEAN */}
-        <div className="px-6 py-4 border-b border-slate-800 bg-slate-900/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-n-border bg-n-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <button
               onClick={onClose}
-              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors mb-2 group"
+              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-n-text-muted hover:text-n-text-primary transition-colors mb-2 group cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
               <span>Back to Reports</span>
@@ -99,14 +99,14 @@ export const InspectionReportModal: React.FC<InspectionReportModalProps> = ({
               <span className="text-[11px] font-bold tracking-wider uppercase text-blue-400">
                 INSPECTION REPORT
               </span>
-              <span className="font-mono text-xs font-semibold text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/60">
+              <span className="font-mono text-xs font-semibold text-n-text-secondary bg-n-elevated px-2 py-0.5 rounded border border-n-border">
                 {inspection.inspectionId || inspection._id.slice(-8).toUpperCase()}
               </span>
             </div>
-            <h2 className="text-lg font-bold text-white mt-0.5">
+            <h2 className="text-lg font-bold text-n-text-primary mt-0.5">
               {inspection.facility?.name || 'Navjyoti Rehabilitation Centre'}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-n-text-muted">
               {inspection.facility?.address || 'Okhla Phase III, New Delhi'}
             </p>
           </div>
@@ -128,16 +128,17 @@ export const InspectionReportModal: React.FC<InspectionReportModalProps> = ({
               </span>
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ml-1"
+                className="p-1 rounded-lg text-n-text-muted hover:text-n-text-primary hover:bg-n-elevated transition-colors ml-1 cursor-pointer"
                 title="Close"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="text-xs text-slate-400">
-              <span className="text-slate-500 font-medium">Inspection Date:</span>{' '}
-              <span className="text-slate-200 font-semibold">{formattedDate}</span> •{' '}
-              <span className="text-slate-200 font-semibold">{formattedTime}</span>
+            <div className="text-xs text-n-text-muted">
+              <span className="text-n-text-dim font-medium">Inspection Date:</span>{' '}
+              <span className="text-n-text-secondary font-semibold">{formattedDate}</span> •{' '}
+              <span className="text-n-text-secondary font-semibold">{formattedTime}</span>
             </div>
           </div>
         </div>

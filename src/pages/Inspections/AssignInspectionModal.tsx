@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Calendar, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { X, Calendar, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { AdminService } from '../../services/admin.service';
 import { Facility, Officer, Priority } from '../../types/admin.types';
 import { DateTimePicker } from '../../components/ui/DateTimePicker';
@@ -11,9 +11,7 @@ interface AssignInspectionModalProps {
 }
 
 export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
-  isOpen,
-  onClose,
-  onAssignedSuccess,
+  isOpen, onClose, onAssignedSuccess,
 }) => {
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [officers, setOfficers] = useState<Officer[]>([]);
@@ -22,7 +20,6 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
   const [scheduledDate, setScheduledDate] = useState<string>('');
   const [priority, setPriority] = useState<Priority>('NORMAL');
   const [notes, setNotes] = useState<string>('');
-
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -31,7 +28,6 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
     if (isOpen) {
       setError(null);
       setSuccessMsg(null);
-
       const now = new Date();
       now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
       setScheduledDate(now.toISOString().slice(0, 16));
@@ -42,12 +38,9 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
           if (res.data.length > 0) setSelectedFacilityId(res.data[0]._id);
         }
       });
-
       AdminService.getOfficers().then((res) => {
         if (res.success && res.data) {
-          const inspectors = res.data.filter(
-            (o) => o.role === 'OFFICER' || o.role === 'INSPECTOR'
-          );
+          const inspectors = res.data.filter((o) => o.role === 'OFFICER' || o.role === 'INSPECTOR');
           setOfficers(inspectors.length > 0 ? inspectors : res.data);
           if (inspectors.length > 0) setSelectedInspectorId(inspectors[0].id);
         }
@@ -61,29 +54,19 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
     e.preventDefault();
     setError(null);
     setSuccessMsg(null);
-
     if (!selectedFacilityId || !selectedInspectorId || !scheduledDate) {
       setError('Please select both a facility and an assigned inspector.');
       return;
     }
-
     setIsLoading(true);
-
     try {
       const res = await AdminService.assignInspection({
-        facilityId: selectedFacilityId,
-        inspectorId: selectedInspectorId,
-        scheduledDate: new Date(scheduledDate).toISOString(),
-        priority,
-        notes,
+        facilityId: selectedFacilityId, inspectorId: selectedInspectorId,
+        scheduledDate: new Date(scheduledDate).toISOString(), priority, notes,
       });
-
       if (res.success) {
         setSuccessMsg('Inspection duty assigned and dispatched via WebSocket!');
-        setTimeout(() => {
-          onAssignedSuccess();
-          onClose();
-        }, 1200);
+        setTimeout(() => { onAssignedSuccess(); onClose(); }, 1200);
       } else {
         setError(res.error || 'Failed to assign inspection duty.');
       }
@@ -95,101 +78,61 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#111827] border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
-        >
+    <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal-panel max-w-lg w-full p-6 relative">
+        <button onClick={onClose} className="absolute top-4 right-4 text-n-text-muted hover:text-n-text-primary transition-colors cursor-pointer" aria-label="Close">
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center space-x-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-white">
+          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white tracking-wide">
-              Assign Inspection Duty
-            </h3>
-            <p className="text-xs text-slate-400">
-              Select a facility and assign a field officer for on-site audit
-            </p>
+            <h3 className="text-base font-bold text-n-text-primary">Assign Inspection Duty</h3>
+            <p className="text-xs text-n-text-muted">Select a facility and assign a field officer for on-site audit</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-rose-950/40 border border-rose-800/60 flex items-start space-x-2.5 text-xs text-rose-300">
+          <div className="mb-4 p-3 rounded-lg bg-red-500/5 border border-red-500/20 flex items-start space-x-2.5 text-xs text-red-400 animate-fade-in">
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-4 p-3 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 flex items-start space-x-2.5 text-xs">
+          <div className="mb-4 p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/20 text-emerald-400 flex items-start space-x-2.5 text-xs animate-fade-in">
             <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Target Facility */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Select Facility / Center *
-            </label>
-            <select
-              value={selectedFacilityId}
-              onChange={(e) => setSelectedFacilityId(e.target.value)}
-              className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 focus:outline-none focus:border-slate-500"
-              required
-            >
-              {facilities.map((fac) => (
-                <option key={fac._id} value={fac._id}>
-                  [{fac.facilityCode}] {fac.name} — {fac.category}
-                </option>
-              ))}
+            <label className="block text-xs font-semibold text-n-text-secondary mb-1.5">Select Facility / Center <span className="text-red-400">*</span></label>
+            <select value={selectedFacilityId} onChange={(e) => setSelectedFacilityId(e.target.value)}
+              className="w-full bg-n-surface border border-n-border rounded-lg p-2.5 text-sm text-n-text-primary input-field cursor-pointer" required>
+              {facilities.map((fac) => (<option key={fac._id} value={fac._id}>[{fac.facilityCode}] {fac.name} — {fac.category}</option>))}
             </select>
           </div>
 
-          {/* Assigned Field Officer */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Assign Field Inspector *
-            </label>
-            <select
-              value={selectedInspectorId}
-              onChange={(e) => setSelectedInspectorId(e.target.value)}
-              className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 focus:outline-none focus:border-slate-500"
-              required
-            >
-              {officers.map((off) => (
-                <option key={off.id} value={off.id}>
-                  [{off.officerId}] {off.name} ({off.jurisdictionZone})
-                </option>
-              ))}
+            <label className="block text-xs font-semibold text-n-text-secondary mb-1.5">Assign Field Inspector <span className="text-red-400">*</span></label>
+            <select value={selectedInspectorId} onChange={(e) => setSelectedInspectorId(e.target.value)}
+              className="w-full bg-n-surface border border-n-border rounded-lg p-2.5 text-sm text-n-text-primary input-field cursor-pointer" required>
+              {officers.map((off) => (<option key={off.id} value={off.id}>[{off.officerId}] {off.name} ({off.jurisdictionZone})</option>))}
             </select>
           </div>
 
-          {/* Date and Priority Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <DateTimePicker
-                value={scheduledDate}
-                onChange={setScheduledDate}
-                label="Date & Time *"
-              />
+              <DateTimePicker value={scheduledDate} onChange={setScheduledDate} label="Date & Time *" />
             </div>
-
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Priority *
-              </label>
-              <select
-                value={priority}
-                onChange={(e) => setPriority(e.target.value as Priority)}
-                className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 focus:outline-none focus:border-slate-500"
-              >
+              <label className="block text-xs font-semibold text-n-text-secondary mb-1.5">Priority <span className="text-red-400">*</span></label>
+              <select value={priority} onChange={(e) => setPriority(e.target.value as Priority)}
+                className="w-full bg-n-surface border border-n-border rounded-lg p-2.5 text-sm text-n-text-primary input-field cursor-pointer">
                 <option value="LOW">Low</option>
                 <option value="NORMAL">Normal</option>
                 <option value="HIGH">High (Urgent Check)</option>
@@ -198,35 +141,18 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
             </div>
           </div>
 
-          {/* Special Instructions / Notes */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Instructions / Notes (Optional)
-            </label>
-            <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
+            <label className="block text-xs font-semibold text-n-text-secondary mb-1.5">Instructions / Notes (Optional)</label>
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Check patient attendance, clean drinking water, and medicine stock."
-              rows={2}
-              className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 focus:outline-none focus:border-slate-500 placeholder-slate-500"
-            />
+              rows={2} className="w-full bg-n-surface border border-n-border rounded-lg p-2.5 text-sm text-n-text-primary input-field placeholder-n-text-dim resize-none" />
           </div>
 
-          {/* Modal Actions */}
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="px-5 py-2 text-sm font-bold rounded-lg bg-white hover:bg-slate-200 text-slate-950 shadow-sm transition-colors disabled:opacity-60"
-            >
-              {isLoading ? 'Assigning...' : 'Assign Duty'}
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-n-border">
+            <button type="button" onClick={onClose} className="btn-secondary text-sm cursor-pointer">Cancel</button>
+            <button type="submit" disabled={isLoading} className="btn-primary text-sm inline-flex items-center space-x-1.5 cursor-pointer">
+              {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+              <span>{isLoading ? 'Assigning...' : 'Assign Duty'}</span>
             </button>
           </div>
         </form>

@@ -1,7 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, ShieldCheck } from 'lucide-react';
 import { AdminService } from '../../services/admin.service';
 import { AuditLog } from '../../types/admin.types';
+import { LoadingSkeleton } from '../../components/ui/LoadingSkeleton';
+import { EmptyState } from '../../components/ui/EmptyState';
+
+const actionColorMap: Record<string, string> = {
+  INSPECTION_ASSIGNED: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+  INSPECTION_CANCELLED: 'bg-red-500/10 text-red-400 border-red-500/20',
+  FACILITY_REGISTERED: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  VIOLATION_REPORTED: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
+  VIOLATION_STATUS_CHANGED: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+};
 
 export const AuditPage: React.FC = () => {
   const [logs, setLogs] = useState<AuditLog[]>([]);
@@ -12,50 +22,37 @@ export const AuditPage: React.FC = () => {
     setIsLoading(true);
     try {
       const res = await AdminService.getAuditLogs(actionFilter !== 'ALL' ? actionFilter : undefined);
-      if (res.success && res.data) {
-        setLogs(res.data);
-      }
+      if (res.success && res.data) setLogs(res.data);
     } finally {
       setIsLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchLogs();
-  }, [actionFilter]);
+  useEffect(() => { fetchLogs(); }, [actionFilter]);
 
   return (
-    <div className="p-8 space-y-6 animate-fadeIn max-w-7xl mx-auto">
+    <div className="p-6 lg:p-8 space-y-6 max-w-7xl mx-auto animate-fade-in">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-white">
-            Audit Trail
-          </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <h2 className="text-lg font-bold text-n-text-primary">Audit Trail</h2>
+          <p className="text-xs text-n-text-muted mt-0.5">
             Cryptographically sealed and immutable log of all duty dispatches and mutations
           </p>
         </div>
-
-        <button
-          onClick={() => fetchLogs()}
-          className="p-2 rounded-lg bg-[#111827] border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors shadow-sm"
-          title="Refresh"
-        >
+        <button onClick={() => fetchLogs()} className="btn-secondary p-2 cursor-pointer" title="Refresh" aria-label="Refresh audit logs">
           <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between shadow-sm">
+      <div className="bg-n-card border border-n-border rounded-xl p-3.5 flex items-center justify-between shadow-card">
         <div className="flex items-center space-x-2">
-          <span className="text-xs font-medium text-slate-400">
-            Action:
-          </span>
+          <span className="text-xs font-medium text-n-text-muted">Action:</span>
           <select
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}
-            className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500"
+            className="bg-n-surface border border-n-border rounded-lg px-2.5 py-1.5 text-xs text-n-text-secondary focus:outline-none focus:border-n-accent transition-colors cursor-pointer"
           >
             <option value="ALL">All Actions</option>
             <option value="INSPECTION_ASSIGNED">Inspection Assigned</option>
@@ -68,62 +65,60 @@ export const AuditPage: React.FC = () => {
       </div>
 
       {/* Audit Logs Table */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-[#0E1522] text-xs text-slate-400 font-medium border-b border-slate-800">
-              <tr>
-                <th className="px-5 py-3">Timestamp</th>
-                <th className="px-5 py-3">Actor</th>
-                <th className="px-5 py-3">Action</th>
-                <th className="px-5 py-3">Resource</th>
-                <th className="px-5 py-3">Details</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/80">
-              {logs.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="px-5 py-8 text-center text-sm text-slate-500">
-                    No security audit logs recorded yet.
-                  </td>
-                </tr>
-              ) : (
-                logs.map((log) => (
-                  <tr key={log._id} className="hover:bg-slate-800/40 transition-colors">
-                    <td className="px-5 py-3.5 text-xs text-slate-400 whitespace-nowrap">
-                      {new Date(log.createdAt).toLocaleString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        second: '2-digit',
-                        hour12: true,
-                      })}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <p className="font-medium text-slate-100">{log.actorOfficerId}</p>
-                      <p className="text-xs text-slate-400">
-                        {log.actorRole}
-                      </p>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
-                        {log.action}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-slate-300">
-                      {log.resourceType}
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-slate-400 max-w-md truncate">
-                      {log.details ? JSON.stringify(log.details) : '—'}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+      {isLoading ? (
+        <LoadingSkeleton type="table" rows={8} />
+      ) : logs.length === 0 ? (
+        <div className="bg-n-card border border-n-border rounded-xl shadow-card">
+          <EmptyState
+            icon={ShieldCheck}
+            title="No security audit logs"
+            description="Logs will appear here as duty dispatches, facility registrations, and credential mutations are recorded."
+          />
         </div>
-      </div>
+      ) : (
+        <div className="bg-n-card border border-n-border rounded-xl overflow-hidden shadow-card">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-n-surface text-xs text-n-text-muted font-medium border-b border-n-border">
+                <tr>
+                  <th className="px-5 py-3">Timestamp</th>
+                  <th className="px-5 py-3">Actor</th>
+                  <th className="px-5 py-3">Action</th>
+                  <th className="px-5 py-3">Resource</th>
+                  <th className="px-5 py-3">Details</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-n-border/60">
+                {logs.map((log, idx) => {
+                  const actionStyle = actionColorMap[log.action] || 'bg-n-elevated text-n-text-secondary border-n-border';
+                  return (
+                    <tr key={log._id} className="table-row-hover animate-fade-in" style={{ animationDelay: `${idx * 30}ms` }}>
+                      <td className="px-5 py-3.5 text-xs text-n-text-muted whitespace-nowrap font-mono tabular-nums">
+                        {new Date(log.createdAt).toLocaleString('en-US', {
+                          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+                        })}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <p className="font-medium text-n-text-primary text-sm font-mono">{log.actorOfficerId}</p>
+                        <p className="text-2xs text-n-text-muted">{log.actorRole}</p>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <span className={`px-2 py-0.5 rounded text-2xs font-semibold border ${actionStyle}`}>
+                          {log.action}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 text-xs text-n-text-secondary">{log.resourceType}</td>
+                      <td className="px-5 py-3.5 text-2xs text-n-text-muted max-w-md truncate font-mono">
+                        {log.details ? JSON.stringify(log.details) : '—'}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

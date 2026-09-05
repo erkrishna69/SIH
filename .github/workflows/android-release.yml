@@ -1,0 +1,137 @@
+name: Build & Release Android App
+
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+      - feature
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release Tag (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+      release_title:
+        description: 'Release Title'
+        required: false
+        default: 'NIRIKSHAN Field Officer App v1.0.0'
+      is_prerelease:
+        description: 'Is this a pre-release?'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: ☕ Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 📱 Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: 🟢 Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'mobile/package-lock.json'
+
+      - name: 📦 Install Mobile Dependencies
+        run: |
+          cd mobile
+          npm ci --legacy-peer-deps
+
+      - name: 🔑 Ensure Android Debug Keystore Exists
+        run: |
+          cd mobile/android/app
+          if [ ! -f debug.keystore ]; then
+            echo "Generating debug keystore for release signing..."
+            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: 🔧 Make Gradle Wrapper Executable
+        run: chmod +x mobile/android/gradlew
+
+      - name: 🚀 Build Android Release APK
+        run: |
+          cd mobile/android
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: 📋 Prepare APK Output Artifact
+        id: package_apk
+        run: |
+          mkdir -p build-output
+          # Locate built APK
+          APK_FILE=$(find mobile/android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          if [ -z "$APK_FILE" ]; then
+            APK_FILE=$(find mobile/android/app/build/outputs/apk -name "*.apk" | head -n 1)
+          fi
+          echo "Found APK at: $APK_FILE"
+          cp "$APK_FILE" build-output/NIRIKSHAN-Officer-App.apk
+          ls -la build-output/
+
+      - name: 📤 Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIRIKSHAN-Officer-App-APK
+          path: build-output/NIRIKSHAN-Officer-App.apk
+          if-no-files-found: error
+
+      - name: 🏷️ Determine Release Tag
+        id: release_info
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ github.event.inputs.release_tag }}" >> $GITHUB_OUTPUT
+            echo "title=${{ github.event.inputs.release_title }}" >> $GITHUB_OUTPUT
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF#refs/tags/}"
+            echo "tag=$TAG_NAME" >> $GITHUB_OUTPUT
+            echo "title=NIRIKSHAN Field Officer App $TAG_NAME" >> $GITHUB_OUTPUT
+          else
+            echo "tag=v1.0.0" >> $GITHUB_OUTPUT
+            echo "title=NIRIKSHAN Field Officer App v1.0.0" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 🚀 Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature'
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ steps.release_info.outputs.tag }}
+          name: ${{ steps.release_info.outputs.title }}
+          draft: false
+          prerelease: ${{ github.event.inputs.is_prerelease == true }}
+          make_latest: true
+          files: build-output/NIRIKSHAN-Officer-App.apk
+          body: |
+            ## 📱 NIRIKSHAN Field Officer Mobile Application
+
+            Official field inspection & geofenced premises verification app for officers.
+
+            ### ✨ Features in this Release:
+            - 📷 **Cryptographic QR Scanner**: Instant premises authentication at welfare facilities.
+            - 📍 **Fast GPS Geofencing**: Validates officer presence within authorized perimeter boundaries.
+            - 📋 **Compliance Checklist Engine**: Interactive multi-section compliance audit with instant scoring.
+            - 🛡️ **Biometric & Session Security**: Secure session lock, audit logging, and offline token management.
+            - ⚡ **Real-Time Duty Dispatch**: WebSocket synchronisation for instant assignment notifications.
+
+            ### 📲 Installation Instructions:
+            1. Download `NIRIKSHAN-Officer-App.apk` below to your Android device.
+            2. Enable **"Install from unknown sources"** in your device Settings if prompted.
+            3. Open the APK and tap **Install**.
