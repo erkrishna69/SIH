@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Shield, KeyRound, UserCheck, AlertCircle } from 'lucide-react';
 import { ApiClient, API_BASE_URL } from '../../services/api.client';
 
 interface AdminLoginPageProps {
@@ -7,8 +6,9 @@ interface AdminLoginPageProps {
 }
 
 export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }) => {
-  const [officerId, setOfficerId] = useState<string>('ADMIN-2026-001');
-  const [pin, setPin] = useState<string>('123456');
+  const [identifier, setIdentifier] = useState<string>('ADMIN-2026-001');
+  const [password, setPassword] = useState<string>('123456');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,7 +21,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
       const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ officerId: officerId.trim(), pin: pin.trim() }),
+        body: JSON.stringify({ officerId: identifier.trim(), pin: password.trim() }),
       });
 
       const data = await res.json();
@@ -38,7 +38,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
         localStorage.setItem('nirikshan_admin_user', JSON.stringify(data.officer));
         onLoginSuccess(data.token, data.officer);
       } else {
-        setError(data.error || 'Invalid credentials. Please try again.');
+        setError(data.error || 'Invalid username or password.');
       }
     } catch (err: any) {
       setError('Unable to reach server. Please ensure backend is running.');
@@ -48,96 +48,116 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm bg-[#111827] border border-slate-800 rounded-xl p-8 shadow-2xl">
-        {/* Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#0B0F17] border border-slate-800 p-2 mb-3 shadow-inner">
-            <img src="/favicon.png" alt="NIRIKSHAN" className="w-8 h-8 rounded-lg object-contain" />
-          </div>
-          <h1 className="text-xl font-bold text-white">
-            Nirikshan Admin
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Sign in to access admin portal
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col justify-between items-center py-10 px-4 select-none">
+      {/* Spacer / Top Header */}
+      <div className="w-full flex flex-col items-center pt-4 sm:pt-8">
+        {/* Geometric 'N' Logo */}
+        <div className="mb-3 flex items-center justify-center">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 6V26M8 6L24 26M24 6V26"
+              stroke="#0F172A"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h1 className="text-[22px] font-semibold text-[#0F172A] tracking-tight">
+          NIRIKSHAN
+        </h1>
+        <p className="text-[13px] text-[#64748B] mt-1 font-normal">
+          Inspection & Monitoring Platform
+        </p>
+      </div>
+
+      {/* Main Login Card */}
+      <div className="w-full max-w-[400px] bg-white border border-[#E2E8F0] rounded-xl p-7 sm:p-8 shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] my-6">
+        <div className="mb-6">
+          <h2 className="text-[20px] font-semibold text-[#0F172A] tracking-tight">
+            Admin Sign In
+          </h2>
+          <p className="text-[13px] text-[#64748B] mt-0.5">
+            Authorized personnel only
           </p>
         </div>
 
-        {/* Error Alert Card */}
+        {/* Error Alert Box */}
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-rose-950/40 border border-rose-800/60 flex items-start space-x-2.5 text-xs text-rose-300">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-            <span>{error}</span>
+          <div className="mb-5 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[13px] leading-relaxed">
+            {error}
           </div>
         )}
 
         {/* Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
-              Officer ID
+            <label className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
+              Email or Username
             </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                <UserCheck className="w-4 h-4" />
-              </div>
-              <input
-                type="text"
-                value={officerId}
-                onChange={(e) => setOfficerId(e.target.value)}
-                placeholder="ADMIN-2026-001"
-                className="w-full pl-9 pr-3 py-2 bg-[#0B0F17] border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-blue-500 placeholder-slate-500"
-                required
-              />
-            </div>
+            <input
+              type="text"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              placeholder="admin@example.gov.in"
+              autoComplete="username"
+              className="w-full h-[46px] px-3.5 bg-white border border-[#E2E8F0] rounded-lg text-[14px] text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0F172A] transition-colors"
+              required
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
-              Security PIN
+            <label className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
+              Password
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                <KeyRound className="w-4 h-4" />
-              </div>
               <input
-                type="password"
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                placeholder="123456"
-                maxLength={8}
-                className="w-full pl-9 pr-3 py-2 bg-[#0B0F17] border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-blue-500 placeholder-slate-500"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                autoComplete="current-password"
+                className="w-full h-[46px] pl-3.5 pr-14 bg-white border border-[#E2E8F0] rounded-lg text-[14px] text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0F172A] transition-colors"
                 required
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[12px] font-medium text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer select-none"
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
             </div>
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-2.5 px-4 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-medium text-sm shadow-sm transition-colors duration-150 disabled:opacity-60"
+            className="w-full h-[48px] mt-2 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium text-[14px] transition-colors duration-150 disabled:opacity-60 cursor-pointer"
           >
             {isLoading ? 'Signing in...' : 'Sign In'}
           </button>
-        </form>
 
-        <div className="mt-5 pt-4 border-t border-slate-800 text-center">
-          <p className="text-xs text-slate-400 mb-1.5">
-            Default: <span className="font-semibold text-slate-200">ADMIN-2026-001</span> (PIN: 123456)
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setOfficerId('ADMIN-2026-001');
-              setPin('123456');
-              handleLogin();
-            }}
-            className="text-xs text-slate-300 hover:text-white hover:underline font-medium"
-          >
-            Login as DG Sharma →
-          </button>
-        </div>
+          <div className="pt-2 text-center">
+            <p className="text-[11.5px] text-[#64748B] tracking-normal">
+              Secure Administrative Access
+            </p>
+          </div>
+        </form>
       </div>
+
+      {/* Footer */}
+      <footer className="w-full text-center pb-2 text-[12px] text-[#94A3B8]">
+        NIRIKSHAN • Inspection & Monitoring Platform
+      </footer>
     </div>
   );
 };
