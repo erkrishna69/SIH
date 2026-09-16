@@ -35,5 +35,7 @@ yarn-debug.log*
 yarn-error.log*
 scratch/
 *.bak
-local.properties
+# Next.js build output
+.next/
+out/
 
