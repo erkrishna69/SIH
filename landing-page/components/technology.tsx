@@ -38,22 +38,16 @@ function TechLogo({ type }: { type: TechnologyCardItem['logo'] }) {
       );
 
     case 'node':
-      // Node.js architectural hexagon mark
+      // Authentic Node.js logo provided by user
       return (
-        <svg
-          viewBox="0 0 32 32"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" />
-          <path d="M16 12V20M12 14L16 12L20 14M12 18L16 20L20 18" />
-        </svg>
+        <img
+          src="/nodejs.png"
+          alt="Node.js"
+          width="26"
+          height="26"
+          className="tech-logo-img"
+          style={{ objectFit: 'contain', display: 'block' }}
+        />
       );
 
     case 'mongodb':
