@@ -175,11 +175,11 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="hero-glow" />
-              <div className="device-frame device-floating">
-                <div className="device-screen">
+              <div className="hero-artwork-frame device-floating">
+                <div className="hero-artwork-screen">
                   <img
-                    src="/app-screen.png"
-                    alt="NIRIKSHAN Officer Mobile App"
+                    src="/hero-inspection.jpg"
+                    alt="NIRIKSHAN Field Presence & Premises QR Verification"
                   />
                 </div>
               </div>
