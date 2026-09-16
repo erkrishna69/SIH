@@ -32,9 +32,6 @@ export const AuditPage: React.FC = () => {
           <h2 className="text-xl font-bold text-white">
             Audit Trail
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Cryptographically sealed and immutable log of all duty dispatches and mutations
-          </p>
         </div>
 
         <button

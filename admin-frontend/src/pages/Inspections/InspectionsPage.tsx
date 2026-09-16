@@ -68,9 +68,6 @@ export const InspectionsPage: React.FC = () => {
           <h2 className="text-xl font-bold text-white">
             Inspections
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Active duties, field allocations, and verification status
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">

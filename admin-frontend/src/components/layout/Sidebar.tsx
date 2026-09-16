@@ -48,16 +48,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside className="w-60 bg-[#111827] border-r border-slate-800 flex flex-col justify-between flex-shrink-0 min-h-screen">
       <div>
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-slate-950 font-bold text-sm">
-            N
-          </div>
+        <div className="p-4 border-b border-slate-800 flex items-center space-x-3">
+          <img src="/favicon.png" alt="Nirikshan" className="w-7 h-7 rounded" />
           <div>
             <h1 className="font-bold text-sm text-white leading-tight">
               Nirikshan
             </h1>
             <p className="text-xs text-slate-400">
-              Admin Portal
+              Admin
             </p>
           </div>
         </div>
@@ -104,11 +102,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               DG
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-200 truncate max-w-[90px]">
+              <p className="text-xs font-medium text-slate-200 truncate max-w-[120px]">
                 {adminName}
-              </p>
-              <p className="text-xs text-slate-500">
-                {adminId}
               </p>
             </div>
           </div>

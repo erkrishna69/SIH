@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   RefreshCw,
-  UserPlus,
   Search,
   KeyRound,
   Edit2,
   ShieldOff,
   ShieldCheck,
-  Filter,
   CheckCircle2,
   AlertCircle,
   X,
@@ -174,77 +172,74 @@ export const OfficersPage: React.FC = () => {
         </div>
       )}
 
-      {/* Header */}
+      {/* Header Actions */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-white tracking-tight">
-            Field Officer Management
+          <h2 className="text-xl font-bold text-white">
+            Field Officers
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Command Center roster, regional deployment, role authorization, and credential security
-          </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center space-x-2.5">
           <button
             onClick={() => fetchOfficers()}
-            className="p-2 rounded-xl bg-[#111827] border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors shadow-sm"
-            title="Refresh Directory"
+            className="p-2 rounded-lg bg-[#111827] border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors shadow-sm"
+            title="Refresh"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
-
           <button
             onClick={handleOpenCreateModal}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-2"
+            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 text-xs font-semibold shadow-sm transition-colors"
           >
-            <UserPlus className="w-4 h-4" />
-            Register Officer
+            <span>+</span>
+            <span>Register Officer</span>
           </button>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
+      <div className="bg-[#111827] border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         {/* Search */}
-        <div className="relative flex-1 min-w-[240px]">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+        <div className="flex items-center space-x-2 flex-1 min-w-[240px]">
+          <Search className="w-4 h-4 text-slate-500 flex-shrink-0" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by officer name, staff ID, badge number, or division..."
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-indigo-500 placeholder-slate-500 transition-colors"
+            placeholder="Search officers..."
+            className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
           />
         </div>
 
         {/* Dropdowns */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center space-x-3">
           {/* Role Filter */}
-          <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
-            <Filter className="w-3.5 h-3.5 text-slate-500" />
+          <div className="flex items-center space-x-2">
+            <span className="text-xs font-medium text-slate-400">Role:</span>
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="bg-transparent text-xs text-slate-300 focus:outline-none cursor-pointer"
+              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 cursor-pointer"
             >
-              <option value="ALL" className="bg-slate-900">All Roles</option>
-              <option value="OFFICER" className="bg-slate-900">Officer</option>
-              <option value="SUPERVISOR" className="bg-slate-900">Supervisor</option>
-              <option value="ADMIN" className="bg-slate-900">Admin</option>
+              <option value="ALL">All</option>
+              <option value="OFFICER">Officer</option>
+              <option value="SUPERVISOR">Supervisor</option>
+              <option value="ADMIN">Admin</option>
             </select>
           </div>
 
           {/* Status Filter */}
-          <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
+          <div className="flex items-center space-x-2">
+            <span className="text-xs font-medium text-slate-400">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-transparent text-xs text-slate-300 focus:outline-none cursor-pointer"
+              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 cursor-pointer"
             >
-              <option value="ALL" className="bg-slate-900">All Statuses</option>
-              <option value="ACTIVE" className="bg-slate-900">Active Only</option>
-              <option value="DEACTIVATED" className="bg-slate-900">Deactivated Only</option>
+              <option value="ALL">All</option>
+              <option value="ACTIVE">Active</option>
+              <option value="DEACTIVATED">Deactivated</option>
             </select>
           </div>
         </div>
@@ -258,8 +253,7 @@ export const OfficersPage: React.FC = () => {
               <tr>
                 <th className="px-5 py-3.5">Officer</th>
                 <th className="px-5 py-3.5">Staff ID</th>
-                <th className="px-5 py-3.5">Badge</th>
-                <th className="px-5 py-3.5">Jurisdiction Zone</th>
+                <th className="px-5 py-3.5">Region</th>
                 <th className="px-5 py-3.5">Role</th>
                 <th className="px-5 py-3.5">Status</th>
                 <th className="px-5 py-3.5">Active Duties</th>
@@ -269,10 +263,10 @@ export const OfficersPage: React.FC = () => {
             <tbody className="divide-y divide-slate-800/80">
               {filteredOfficers.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-slate-500">
+                  <td colSpan={7} className="px-5 py-12 text-center text-sm text-slate-500">
                     {searchQuery || roleFilter !== 'ALL' || statusFilter !== 'ALL'
-                      ? 'No field officers match your filter criteria.'
-                      : 'No field officers registered in Command Gateway.'}
+                      ? 'No officers match your search.'
+                      : 'No officers found.'}
                   </td>
                 </tr>
               ) : (
@@ -286,7 +280,7 @@ export const OfficersPage: React.FC = () => {
                         isDeactivated ? 'opacity-60 bg-slate-950/20' : ''
                       }`}
                     >
-                      {/* Officer: Avatar + Name + Email */}
+                      {/* Officer: Avatar + Name (no email) */}
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
                           <OfficerAvatar
@@ -294,41 +288,31 @@ export const OfficersPage: React.FC = () => {
                             avatar={officer.avatar}
                             size="md"
                           />
-                          <div className="min-w-0">
-                            <div className="font-medium text-slate-100 text-sm truncate flex items-center gap-2">
-                              <span>{officer.name}</span>
-                              {isDeactivated && (
-                                <span className="px-1.5 py-0.2 rounded text-3xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-800/60 uppercase">
-                                  Deactivated
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-xs text-slate-400 truncate">
-                              {officer.email || 'No email registered'}
-                            </div>
+                          <div className="font-medium text-slate-100 text-sm truncate flex items-center gap-2">
+                            <span>{officer.name}</span>
+                            {isDeactivated && (
+                              <span className="px-1.5 py-0.5 rounded text-2xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-800/60">
+                                Deactivated
+                              </span>
+                            )}
                           </div>
                         </div>
                       </td>
 
                       {/* Staff ID */}
-                      <td className="px-5 py-3.5 text-xs font-mono font-medium text-slate-200">
+                      <td className="px-5 py-3.5 text-xs font-mono text-slate-300">
                         {officer.officerId}
                       </td>
 
-                      {/* Badge Number */}
-                      <td className="px-5 py-3.5 text-xs font-mono text-slate-300">
-                        {officer.badgeNumber}
-                      </td>
-
-                      {/* Jurisdiction */}
-                      <td className="px-5 py-3.5 text-xs text-slate-400">
-                        {officer.jurisdictionZone}
+                      {/* Region (formerly Jurisdiction Zone) */}
+                      <td className="px-5 py-3.5 text-xs text-slate-300">
+                        {officer.jurisdictionZone || '—'}
                       </td>
 
                       {/* Role */}
                       <td className="px-5 py-3.5">
                         <span
-                          className={`px-2.5 py-1 rounded text-2xs font-semibold border ${getRoleBadgeStyle(
+                          className={`px-2 py-0.5 rounded text-xs font-medium border ${getRoleBadgeStyle(
                             officer.role
                           )}`}
                         >
@@ -338,22 +322,25 @@ export const OfficersPage: React.FC = () => {
 
                       {/* Status */}
                       <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-2">
+                        {isDeactivated ? (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                            <span className="w-1.5 h-1.5 rounded-full mr-1.5 bg-rose-400" />
+                            Deactivated
+                          </span>
+                        ) : (
                           <StatusBadge status={officer.connectionStatus || 'OFFLINE'} />
-                        </div>
+                        )}
                       </td>
 
                       {/* Active Duties */}
                       <td className="px-5 py-3.5 text-xs font-medium">
-                        <span
-                          className={`px-2 py-0.5 rounded border ${
-                            (officer.activeTasksCount || 0) > 0
-                              ? 'bg-amber-950/60 text-amber-300 border-amber-800/50'
-                              : 'bg-slate-800/80 text-slate-400 border-slate-700/50'
-                          }`}
-                        >
-                          {officer.activeTasksCount || 0} Active
-                        </span>
+                        {(officer.activeTasksCount || 0) > 0 ? (
+                          <span className="px-2 py-0.5 rounded border bg-amber-950/60 text-amber-300 border-amber-800/50">
+                            {officer.activeTasksCount} Active
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">0</span>
+                        )}
                       </td>
 
                       {/* Actions */}
@@ -363,7 +350,7 @@ export const OfficersPage: React.FC = () => {
                           <button
                             onClick={() => handleOpenEditModal(officer)}
                             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                            title="Edit Officer Profile"
+                            title="Edit Officer"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -372,7 +359,7 @@ export const OfficersPage: React.FC = () => {
                           <button
                             onClick={() => handleOpenResetPinModal(officer)}
                             className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-300 hover:bg-slate-800 transition-colors"
-                            title="Reset Temporary PIN"
+                            title="Reset PIN"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
                           </button>

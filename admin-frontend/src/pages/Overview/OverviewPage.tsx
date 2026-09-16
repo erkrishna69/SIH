@@ -57,9 +57,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
           <h2 className="text-xl font-bold text-white">
             Overview
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Operational metrics, quick duty dispatch, and audit activity
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">

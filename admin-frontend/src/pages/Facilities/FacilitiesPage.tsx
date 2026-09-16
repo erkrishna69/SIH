@@ -69,9 +69,6 @@ export const FacilitiesPage: React.FC = () => {
           <h2 className="text-xl font-bold text-white">
             Facilities
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Registered premises, 150m GPS geofencing, and category directories
-          </p>
         </div>
 
         <div className="flex items-center space-x-2.5">

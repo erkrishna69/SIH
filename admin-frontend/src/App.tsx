@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Sidebar, NavTab } from './components/layout/Sidebar';
-import { Header } from './components/layout/Header';
 import { OverviewPage } from './pages/Overview/OverviewPage';
 import { InspectionsPage } from './pages/Inspections/InspectionsPage';
 import { FacilitiesPage } from './pages/Facilities/FacilitiesPage';
@@ -118,38 +117,6 @@ export function App() {
     );
   }
 
-  // Section title resolution
-  const titles: Record<NavTab, { title: string; subtitle: string }> = {
-    overview: {
-      title: 'Executive Command Center',
-      subtitle: 'Real-time telemetry, duty dispatch console, and live hazard triage',
-    },
-    inspections: {
-      title: 'Inspection Duties & Scheduling',
-      subtitle: 'Master audit ledger, automated geofence verifications, and status tracking',
-    },
-    facilities: {
-      title: 'Facilities Master Registry',
-      subtitle: 'Enrolled premises directory with 150m GPS geofencing polygons',
-    },
-    cctv: {
-      title: 'Live CCTV Surveillance',
-      subtitle: 'Live Monitoring • 4 Cameras',
-    },
-    violations: {
-      title: 'Safety Hazards & Violations Triage',
-      subtitle: 'Reported field infractions requiring remediation and work order tracking',
-    },
-    officers: {
-      title: 'Field Officer Roster',
-      subtitle: 'Inspection force directory, regional assignments, and live terminal status',
-    },
-    audit: {
-      title: 'Security & Administrative Audit Trail',
-      subtitle: 'Immutable record of dispatches, verifications, and credential mutations',
-    },
-  };
-
   return (
     <div className="flex h-screen bg-[#0B0F17] text-slate-100 overflow-hidden">
       {/* Sidebar Navigation */}
@@ -164,13 +131,6 @@ export function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
-        {/* Header */}
-        <Header
-          title={titles[activeTab].title}
-          subtitle={titles[activeTab].subtitle}
-          isRealtimeConnected={isConnected}
-        />
-
         {/* Live Notification Toast (Clean Minimalist Dual-Tone) */}
         {liveToast && (
           <div className="absolute top-20 right-8 z-50 animate-slideDown max-w-sm">
