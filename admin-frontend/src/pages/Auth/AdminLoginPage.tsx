@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Shield, KeyRound, UserCheck, AlertCircle } from 'lucide-react';
-import { ApiClient } from '../../services/api.client';
+import { ApiClient, API_BASE_URL } from '../../services/api.client';
 
 interface AdminLoginPageProps {
   onLoginSuccess: (token: string, officer: any) => void;
@@ -18,7 +18,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
     setIsLoading(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/v1/auth/login', {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ officerId: officerId.trim(), pin: pin.trim() }),
