@@ -57,35 +57,90 @@ export const workflowSteps = [
   },
 ] as const;
 
-export const techStack = [
-  {
-    layer: 'Mobile',
-    framework: 'React Native / Expo',
-    details: 'Camera • GPS • QR • Local Cache',
-  },
-  {
-    layer: 'Backend',
-    framework: 'Node.js / Fastify',
-    details: 'REST API • Authentication • WebSockets',
-  },
-  {
-    layer: 'Data',
-    framework: 'MongoDB Atlas',
-    details: 'Cloudinary media storage',
-  },
-  {
-    layer: 'Communication',
-    framework: 'WebSockets • WebRTC',
-    details: 'Real-time alerts • Voice/Video',
-  },
-] as const;
+export interface TechnologyCardItem {
+  id: string;
+  category: string;
+  primaryTech: string;
+  capabilities: string;
+  logo: 'react' | 'node' | 'mongodb' | 'webrtc';
+}
 
-export const techSpecs = [
-  { label: 'Authentication', value: 'JWT' },
-  { label: 'Presence', value: 'QR + GPS' },
-  { label: 'Field Evidence', value: 'Geo-tagged Media' },
-  { label: 'Cloud Storage', value: 'Cloudinary' },
-] as const;
+export const technologyCards: TechnologyCardItem[] = [
+  {
+    id: 'mobile',
+    category: 'Mobile',
+    primaryTech: 'React Native / Expo',
+    capabilities: 'Camera · GPS · QR · Local Cache',
+    logo: 'react',
+  },
+  {
+    id: 'backend',
+    category: 'Backend',
+    primaryTech: 'Node.js / Fastify',
+    capabilities: 'REST API · Authentication · WebSockets',
+    logo: 'node',
+  },
+  {
+    id: 'data',
+    category: 'Data',
+    primaryTech: 'MongoDB Atlas',
+    capabilities: 'Cloudinary media storage',
+    logo: 'mongodb',
+  },
+  {
+    id: 'communication',
+    category: 'Communication',
+    primaryTech: 'WebSockets · WebRTC',
+    capabilities: 'Real-time alerts · Voice / Video',
+    logo: 'webrtc',
+  },
+];
+
+export interface VerificationPillar {
+  label: string;
+  value: string;
+  icon: 'jwt' | 'presence' | 'geofence' | 'evidence' | 'storage';
+}
+
+export const verificationItems: VerificationPillar[] = [
+  {
+    label: 'Authentication',
+    value: 'JWT',
+    icon: 'jwt',
+  },
+  {
+    label: 'Presence',
+    value: 'QR + GPS',
+    icon: 'presence',
+  },
+  {
+    label: 'Geofencing',
+    value: '150 m',
+    icon: 'geofence',
+  },
+  {
+    label: 'Field Evidence',
+    value: 'Geo-tagged Media',
+    icon: 'evidence',
+  },
+  {
+    label: 'Cloud Storage',
+    value: 'Cloudinary',
+    icon: 'storage',
+  },
+];
+
+// Kept for backward compatibility
+export const techStack = technologyCards.map((t) => ({
+  layer: t.category,
+  framework: t.primaryTech,
+  details: t.capabilities,
+}));
+
+export const techSpecs = verificationItems.map((v) => ({
+  label: v.label,
+  value: v.value,
+}));
 
 export const impactCards = [
   {

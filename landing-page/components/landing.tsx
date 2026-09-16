@@ -5,11 +5,10 @@ import { motion } from 'motion/react';
 import { Icon } from './icon';
 import FAQ from './faq';
 import WorkflowStepper from './workflow-stepper';
+import TechnologySection from './technology';
 import {
   LINKS,
   problems,
-  techStack,
-  techSpecs,
   impactCards,
 } from '@/lib/content';
 
@@ -247,48 +246,7 @@ export default function Landing() {
         </section>
 
         {/* 5. Technology */}
-        <section id="technology" className="section-pad section-subtle">
-          <div className="container">
-            <div className="section-header">
-              <h2>Technology</h2>
-            </div>
-            <div className="tech-grid">
-              {techStack.map((t, idx) => (
-                <motion.div
-                  key={t.layer}
-                  className="tech-card"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                >
-                  <span className="tech-tag">{t.layer}</span>
-                  <h3>{t.framework}</h3>
-                  <p>{t.details}</p>
-                </motion.div>
-              ))}
-            </div>
-            <div className="specs-strip">
-              {techSpecs.map((s, idx) => (
-                <motion.div
-                  key={s.label}
-                  className="spec-item"
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.35, delay: idx * 0.08 }}
-                >
-                  <span className="spec-label">{s.label}:</span>
-                  <span className="spec-value">{s.value}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TechnologySection />
 
         {/* 6. Impact */}
         <section id="impact" className="section-pad">
