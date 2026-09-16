@@ -78,16 +78,6 @@ export default function Landing() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-content">
-              <motion.div
-                className="hero-badge"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                <span className="hero-badge-tag">SIH 2026</span>
-                <span className="hero-badge-text">Digital Field Inspection & Monitoring</span>
-              </motion.div>
-
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
