@@ -78,23 +78,34 @@ export default function Landing() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-content">
+              <motion.div
+                className="hero-badge"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+              >
+                <span className="hero-badge-tag">SIH 2026</span>
+                <span className="hero-badge-text">Digital Field Inspection & Monitoring</span>
+              </motion.div>
+
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
-                Inspect. Verify. Act.
+                Inspect. <span className="hero-highlight">Verify.</span> Act.
               </motion.h1>
+
               <motion.p
                 className="hero-desc"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
-                NIRIKSHAN is a digital inspection platform that verifies field presence,
-                captures evidence, and helps supervisors respond to inspection issues
-                in real time.
+                NIRIKSHAN verifies officer field presence, secures geo-tagged inspection evidence,
+                and provides supervisors with live oversight to resolve violations without delay.
               </motion.p>
+
               <motion.div
                 className="hero-actions"
                 initial={{ opacity: 0, y: 20 }}
@@ -105,18 +116,85 @@ export default function Landing() {
                   href={LINKS.portal}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-primary"
+                  className="btn btn-primary hero-btn-primary"
                 >
-                  Open Live Portal
+                  <span>Open Live Portal</span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 11L11 5M11 5H6M11 5V10" />
+                  </svg>
                 </a>
                 <a
                   href={LINKS.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-secondary"
+                  className="btn btn-secondary hero-btn-secondary"
                 >
-                  Watch Demo
+                  <span className="play-icon-circle">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+                      <polygon points="2,1 9,5 2,9" />
+                    </svg>
+                  </span>
+                  <span>Watch Demo</span>
                 </a>
+              </motion.div>
+
+              <motion.div
+                className="hero-highlights"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="hero-highlight-item">
+                  <svg
+                    className="check-svg"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
+                  </svg>
+                  <span>GPS + QR Verification</span>
+                </div>
+                <div className="hero-highlight-item">
+                  <svg
+                    className="check-svg"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
+                  </svg>
+                  <span>Geo-Tagged Evidence</span>
+                </div>
+                <div className="hero-highlight-item">
+                  <svg
+                    className="check-svg"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
+                  </svg>
+                  <span>Live Supervisor Oversight</span>
+                </div>
               </motion.div>
             </div>
 
