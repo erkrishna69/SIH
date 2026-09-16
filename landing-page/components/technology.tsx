@@ -75,6 +75,19 @@ function TechLogo({ type }: { type: TechnologyCardItem['logo'] }) {
           style={{ objectFit: 'contain', display: 'block', borderRadius: '4px' }}
         />
       );
+
+    case 'vercel':
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 2L24 22H0L12 2Z" />
+        </svg>
+      );
   }
 }
 
@@ -171,6 +184,19 @@ function VerificationIcon({ icon }: { icon: VerificationPillar['icon'] }) {
           aria-hidden="true"
         >
           <path d="M5 14.5C3.3 14.5 2 13.2 2 11.5C2 10 3.1 8.7 4.6 8.5C5.1 5.9 7.3 4 10 4C13 4 15.5 6.2 15.9 9.1C17.1 9.4 18 10.4 18 11.7C18 13.2 16.8 14.5 15.3 14.5H5Z" />
+        </svg>
+      );
+
+    case 'vercel':
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 2L24 22H0L12 2Z" />
         </svg>
       );
   }

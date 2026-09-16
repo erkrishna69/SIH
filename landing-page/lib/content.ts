@@ -1,5 +1,6 @@
 export const LINKS = {
-  portal: 'https://nirikshan.gov.in',
+  portal: 'https://adminaccess.kxoproduction.in',
+  login: 'https://adminaccess.kxoproduction.in',
   app: 'https://github.com/erkrishna69/SIH/releases/download/v1.0.0/NIRIKSHAN-Officer-App.apk',
   github: 'https://github.com/erkrishna69/SIH',
   report: 'https://nirikshan.kxoproduction.in/report.pdf',
@@ -62,7 +63,7 @@ export interface TechnologyCardItem {
   category: string;
   primaryTech: string;
   capabilities: string;
-  logo: 'react' | 'node' | 'mongodb' | 'webrtc';
+  logo: 'react' | 'node' | 'mongodb' | 'webrtc' | 'vercel';
 }
 
 export const technologyCards: TechnologyCardItem[] = [
@@ -94,12 +95,19 @@ export const technologyCards: TechnologyCardItem[] = [
     capabilities: 'Real-time alerts · Voice / Video',
     logo: 'webrtc',
   },
+  {
+    id: 'cloud',
+    category: 'Cloud & Hosting',
+    primaryTech: 'Vercel',
+    capabilities: 'Global Edge Network · Automated CI/CD · SSL',
+    logo: 'vercel',
+  },
 ];
 
 export interface VerificationPillar {
   label: string;
   value: string;
-  icon: 'jwt' | 'presence' | 'geofence' | 'evidence' | 'storage';
+  icon: 'jwt' | 'presence' | 'geofence' | 'evidence' | 'storage' | 'vercel';
 }
 
 export const verificationItems: VerificationPillar[] = [
@@ -127,6 +135,11 @@ export const verificationItems: VerificationPillar[] = [
     label: 'Cloud Storage',
     value: 'Cloudinary',
     icon: 'storage',
+  },
+  {
+    label: 'Cloud Hosting',
+    value: 'Vercel',
+    icon: 'vercel',
   },
 ];
 

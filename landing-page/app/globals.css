@@ -653,17 +653,23 @@ h1, h2, h3, h4 {
 /* Technology Architecture Section */
 .tech-architecture-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 24px;
   margin-bottom: 24px;
 }
 
 .tech-arch-card {
+  grid-column: span 2;
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px 26px;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-arch-card:nth-child(4),
+.tech-arch-card:nth-child(5) {
+  grid-column: span 3;
 }
 
 .tech-arch-card:hover {
@@ -731,7 +737,7 @@ h1, h2, h3, h4 {
   border-radius: 14px;
   padding: 18px 24px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 20px;
 }
 
@@ -1159,6 +1165,26 @@ footer {
   .try-grid {
     grid-template-columns: 1fr;
   }
+
+  .tech-architecture-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .tech-arch-card,
+  .tech-arch-card:nth-child(4),
+  .tech-arch-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .tech-arch-card:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .tech-verification-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1231,6 +1257,12 @@ footer {
   .tech-architecture-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .tech-arch-card,
+  .tech-arch-card:nth-child(4),
+  .tech-arch-card:nth-child(5) {
+    grid-column: auto;
   }
 
   .tech-verification-strip {

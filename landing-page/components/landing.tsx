@@ -52,23 +52,13 @@ export default function Landing() {
             </a>
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a
-              href={LINKS.portal}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary nav-cta"
-            >
-              Live Portal
-            </a>
-            <button
-              className="menu-toggle"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Menu"
-            >
-              <Icon name={mobileMenuOpen ? 'close' : 'menu'} size={18} />
-            </button>
-          </div>
+          <button
+            className="menu-toggle"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Menu"
+          >
+            <Icon name={mobileMenuOpen ? 'close' : 'menu'} size={18} />
+          </button>
         </div>
       </header>
 
@@ -102,12 +92,12 @@ export default function Landing() {
                 transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
                 <a
-                  href={LINKS.portal}
+                  href={LINKS.login}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-primary hero-btn-primary"
                 >
-                  <span>Open Live Portal</span>
+                  <span>Go to Login</span>
                   <svg
                     width="15"
                     height="15"
@@ -120,19 +110,6 @@ export default function Landing() {
                   >
                     <path d="M5 11L11 5M11 5H6M11 5V10" />
                   </svg>
-                </a>
-                <a
-                  href={LINKS.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary hero-btn-secondary"
-                >
-                  <span className="play-icon-circle">
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
-                      <polygon points="2,1 9,5 2,9" />
-                    </svg>
-                  </span>
-                  <span>Watch Demo</span>
                 </a>
               </motion.div>
 
@@ -308,13 +285,13 @@ export default function Landing() {
                   <p>Open the monitoring portal.</p>
                 </div>
                 <a
-                  href={LINKS.portal}
+                  href={LINKS.login}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-secondary"
                   style={{ alignSelf: 'flex-start' }}
                 >
-                  Open Live Portal
+                  Go to Login
                 </a>
               </div>
             </div>
@@ -372,8 +349,8 @@ export default function Landing() {
                 <h4>Resources</h4>
                 <ul>
                   <li>
-                    <a href={LINKS.portal} target="_blank" rel="noreferrer">
-                      Live Portal
+                    <a href={LINKS.login} target="_blank" rel="noreferrer">
+                      Admin Login
                     </a>
                   </li>
                   <li>
