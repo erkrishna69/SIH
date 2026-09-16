@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { Icon } from './icon';
 import FAQ from './faq';
+import WorkflowStepper from './workflow-stepper';
 import {
   LINKS,
   problems,
-  workflowSteps,
   techStack,
   techSpecs,
   impactCards,
@@ -14,11 +15,20 @@ import {
 
 export default function Landing() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div>
       {/* 1. Navbar */}
-      <header className="nav-shell">
+      <header className={`nav-shell ${scrolled ? 'nav-scrolled' : ''}`}>
         <div className="container nav">
           <a href="#" className="nav-brand">
             <img src="/favicon.png" alt="NIRIKSHAN" />
@@ -68,13 +78,29 @@ export default function Landing() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-content">
-              <h1>Inspect. Verify. Act.</h1>
-              <p className="hero-desc">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              >
+                Inspect. Verify. Act.
+              </motion.h1>
+              <motion.p
+                className="hero-desc"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              >
                 NIRIKSHAN is a digital inspection platform that verifies field presence,
                 captures evidence, and helps supervisors respond to inspection issues
                 in real time.
-              </p>
-              <div className="hero-actions">
+              </motion.p>
+              <motion.div
+                className="hero-actions"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              >
                 <a
                   href={LINKS.portal}
                   target="_blank"
@@ -91,17 +117,32 @@ export default function Landing() {
                 >
                   Watch Demo
                 </a>
-              </div>
+              </motion.div>
             </div>
 
-            <div className="device-frame">
-              <div className="device-screen">
-                <img
-                  src="/app-screen.png"
-                  alt="NIRIKSHAN Officer Mobile App"
-                />
+            <motion.div
+              className="hero-device-wrapper"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="hero-glow" />
+              <div className="device-frame device-floating">
+                <div className="terminal-status-bar">
+                  <div className="terminal-status-badge">
+                    <span className="terminal-status-dot" />
+                    <span className="terminal-status-text">LIVE</span>
+                    <span className="terminal-status-sub">Terminal Online</span>
+                  </div>
+                </div>
+                <div className="device-screen">
+                  <img
+                    src="/app-screen.png"
+                    alt="NIRIKSHAN Officer Mobile App"
+                  />
+                </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
@@ -112,12 +153,23 @@ export default function Landing() {
               <h2>The Problem</h2>
             </div>
             <div className="problem-grid">
-              {problems.map((p) => (
-                <div key={p.num} className="problem-card">
+              {problems.map((p, idx) => (
+                <motion.div
+                  key={p.num}
+                  className="problem-card"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
                   <span className="card-num">{p.num}</span>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -129,15 +181,7 @@ export default function Landing() {
             <div className="section-header">
               <h2>How NIRIKSHAN Works</h2>
             </div>
-            <div className="workflow-flow">
-              {workflowSteps.map((s) => (
-                <div key={s.step} className="workflow-card">
-                  <span className="step-badge">{s.step}</span>
-                  <h3>{s.name}</h3>
-                  <p>{s.desc}</p>
-                </div>
-              ))}
-            </div>
+            <WorkflowStepper />
           </div>
         </section>
 
@@ -148,20 +192,38 @@ export default function Landing() {
               <h2>Technology</h2>
             </div>
             <div className="tech-grid">
-              {techStack.map((t) => (
-                <div key={t.layer} className="tech-card">
+              {techStack.map((t, idx) => (
+                <motion.div
+                  key={t.layer}
+                  className="tech-card"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
                   <span className="tech-tag">{t.layer}</span>
                   <h3>{t.framework}</h3>
                   <p>{t.details}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
             <div className="specs-strip">
-              {techSpecs.map((s) => (
-                <div key={s.label} className="spec-item">
+              {techSpecs.map((s, idx) => (
+                <motion.div
+                  key={s.label}
+                  className="spec-item"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                >
                   <span className="spec-label">{s.label}:</span>
                   <span className="spec-value">{s.value}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -174,11 +236,22 @@ export default function Landing() {
               <h2>Impact</h2>
             </div>
             <div className="impact-grid">
-              {impactCards.map((c) => (
-                <div key={c.title} className="impact-card">
+              {impactCards.map((c, idx) => (
+                <motion.div
+                  key={c.title}
+                  className="impact-card"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.1,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
                   <h3>{c.title}</h3>
                   <p>{c.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -230,8 +303,14 @@ export default function Landing() {
             <div className="qr-box">
               <h4>Scan to Install Officer App</h4>
               <p>Open camera on an Android phone to download directly.</p>
-              <div className="qr-image-wrapper">
-                <img src="/nirikshan-app-qr.svg" alt="NIRIKSHAN Officer App QR Code" />
+              <div className="qr-container-relative">
+                <span className="qr-reticle-corner qr-reticle-tl" />
+                <span className="qr-reticle-corner qr-reticle-tr" />
+                <span className="qr-reticle-corner qr-reticle-bl" />
+                <span className="qr-reticle-corner qr-reticle-br" />
+                <div className="qr-image-wrapper">
+                  <img src="/nirikshan-app-qr.svg" alt="NIRIKSHAN Officer App QR Code" />
+                </div>
               </div>
             </div>
           </div>

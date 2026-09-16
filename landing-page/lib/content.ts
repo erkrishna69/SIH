@@ -61,7 +61,7 @@ export const techStack = [
   {
     layer: 'Mobile',
     framework: 'React Native / Expo',
-    details: 'Camera • GPS • QR • SQLite',
+    details: 'Camera • GPS • QR • Local Cache',
   },
   {
     layer: 'Backend',
@@ -83,8 +83,8 @@ export const techStack = [
 export const techSpecs = [
   { label: 'Authentication', value: 'JWT' },
   { label: 'Presence', value: 'QR + GPS' },
-  { label: 'Offline capture', value: 'SQLite' },
-  { label: 'Media', value: 'Cloudinary' },
+  { label: 'Field Evidence', value: 'Geo-tagged Media' },
+  { label: 'Cloud Storage', value: 'Cloudinary' },
 ] as const;
 
 export const impactCards = [
