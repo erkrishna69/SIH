@@ -12,10 +12,17 @@ const {
  */
 async function createOfficerAuditLog(request, action, officer, details = {}) {
   try {
-    const actor = request.user || {};
+    const actor = request.admin || request.officer || request.user || {};
+    let actorId = actor._id || actor.id;
+    if (!actorId) {
+      const master = await Officer.findOne({ role: { $in: ['ADMIN', 'SUPER_ADMIN'] } });
+      actorId = master?._id;
+    }
+    if (!actorId) return;
+
     await AuditLog.create({
-      actorId: actor._id || actor.id,
-      actorOfficerId: actor.officerId || 'SYSTEM_ADMIN',
+      actorId,
+      actorOfficerId: actor.officerId || 'ADMIN-2026-001',
       actorRole: actor.role || 'ADMIN',
       action,
       resourceType: 'Officer',
@@ -381,9 +388,9 @@ exports.updateOfficer = async (request, reply) => {
  */
 exports.uploadOfficerPhoto = async (request, reply) => {
   try {
-    const actorRole = request.user?.role || 'ADMIN';
+    const actorRole = request.user?.role || request.admin?.role || request.officer?.role || 'ADMIN';
     const { id } = request.params;
-    const { image } = request.body || {};
+    const image = request.body?.image || request.body?.imageData || request.body?.photo;
 
     if (!image) {
       return reply.status(400).send({

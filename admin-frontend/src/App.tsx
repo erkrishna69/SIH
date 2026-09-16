@@ -7,10 +7,27 @@ import { FacilitiesPage } from './pages/Facilities/FacilitiesPage';
 import { ViolationsPage } from './pages/Violations/ViolationsPage';
 import { OfficersPage } from './pages/Officers/OfficersPage';
 import { AuditPage } from './pages/Audit/AuditPage';
+import { CctvPage } from './pages/Cctv/CctvPage';
 import { AdminLoginPage } from './pages/Auth/AdminLoginPage';
 import { useRealtime, RealtimeEvent } from './hooks/useRealtime';
 import { ApiClient } from './services/api.client';
 import { Bell } from 'lucide-react';
+
+const VALID_TABS: NavTab[] = ['overview', 'inspections', 'facilities', 'cctv', 'violations', 'officers', 'audit'];
+
+function getInitialTab(): NavTab {
+  if (typeof window !== 'undefined') {
+    const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase() as NavTab;
+    if (VALID_TABS.includes(hash)) {
+      return hash;
+    }
+    const saved = localStorage.getItem('nirikshan_admin_active_tab') as NavTab;
+    if (VALID_TABS.includes(saved)) {
+      return saved;
+    }
+  }
+  return 'overview';
+}
 
 export function App() {
   const [token, setToken] = useState<string | null>(ApiClient.getToken());
@@ -23,7 +40,29 @@ export function App() {
     }
   });
 
-  const [activeTab, setActiveTab] = useState<NavTab>('overview');
+  const [activeTab, setActiveTabState] = useState<NavTab>(getInitialTab);
+
+  const setActiveTab = useCallback((tab: NavTab) => {
+    setActiveTabState(tab);
+    if (typeof window !== 'undefined') {
+      window.location.hash = `#${tab}`;
+      localStorage.setItem('nirikshan_admin_active_tab', tab);
+    }
+  }, []);
+
+  // Listen to browser back/forward buttons and external hash changes
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase() as NavTab;
+      if (VALID_TABS.includes(hash)) {
+        setActiveTabState(hash);
+        localStorage.setItem('nirikshan_admin_active_tab', hash);
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
   const [liveToast, setLiveToast] = useState<{ title: string; message: string } | null>(null);
   const [urgentAlertsCount, setUrgentAlertsCount] = useState<number>(0);
 
@@ -93,6 +132,10 @@ export function App() {
       title: 'Facilities Master Registry',
       subtitle: 'Enrolled premises directory with 150m GPS geofencing polygons',
     },
+    cctv: {
+      title: 'Live CCTV Surveillance',
+      subtitle: 'Live Monitoring • 4 Cameras',
+    },
     violations: {
       title: 'Safety Hazards & Violations Triage',
       subtitle: 'Reported field infractions requiring remediation and work order tracking',
@@ -152,6 +195,7 @@ export function App() {
           {activeTab === 'overview' && <OverviewPage setActiveTab={setActiveTab} />}
           {activeTab === 'inspections' && <InspectionsPage />}
           {activeTab === 'facilities' && <FacilitiesPage />}
+          {activeTab === 'cctv' && <CctvPage />}
           {activeTab === 'violations' && <ViolationsPage />}
           {activeTab === 'officers' && <OfficersPage />}
           {activeTab === 'audit' && <AuditPage />}

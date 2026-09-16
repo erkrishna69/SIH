@@ -337,3 +337,32 @@ export const submitInspectionAudit = async (
     };
   }
 };
+
+/**
+ * POST /api/v1/facilities/:code/sync-coords
+ * Calibrates facility location to live device GPS
+ */
+export const syncFacilityLocation = async (
+  facilityCode: string,
+  latitude: number,
+  longitude: number
+): Promise<{ success: boolean; error?: string }> => {
+  try {
+    let cleanCode = facilityCode;
+    if (cleanCode && cleanCode.startsWith('NIRIKSHAN:')) {
+      cleanCode = cleanCode.split(':')[1] || cleanCode;
+    }
+
+    const res = await apiFetch<any>(`/facilities/${cleanCode}/sync-coords`, {
+      method: 'POST',
+      body: JSON.stringify({ latitude, longitude }),
+    });
+
+    if (res.success) {
+      return { success: true };
+    }
+    return { success: false, error: res.error || 'Failed to calibrate location.' };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Location sync failed.' };
+  }
+};

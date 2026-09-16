@@ -23,7 +23,15 @@ export function useRealtime(onEvent?: (event: RealtimeEvent) => void) {
         return;
       }
 
-      const wsUrl = `ws://localhost:5000/ws/v1?token=${encodeURIComponent(token)}`;
+      const configuredWsUrl = import.meta.env.VITE_WS_URL;
+      let wsBase = configuredWsUrl;
+      if (!wsBase) {
+        const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://sih-yz1x.onrender.com/api/v1';
+        const protocol = apiBase.startsWith('https') ? 'wss' : 'ws';
+        const host = apiBase.replace(/^https?:\/\//, '').replace(/\/api\/v1\/?$/, '');
+        wsBase = `${protocol}://${host}/ws/v1`;
+      }
+      const wsUrl = `${wsBase}?token=${encodeURIComponent(token)}`;
       const ws = new WebSocket(wsUrl);
       socketRef.current = ws;
 

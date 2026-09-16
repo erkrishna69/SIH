@@ -147,7 +147,7 @@ export default function App() {
         contactPhone: '+91 98765 43210',
         latitude: 28.55503,
         longitude: 77.37605,
-        geofenceRadius: 157,
+        geofenceRadius: 150,
       },
       scheduledTime: '11:30 AM',
       priority: 'NORMAL',

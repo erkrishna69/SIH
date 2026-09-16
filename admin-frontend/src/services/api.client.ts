@@ -4,7 +4,7 @@
  * Manages HTTP communication with the Fastify REST Gateway, token injection, and error handling.
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://sih-yz1x.onrender.com/api/v1';
 
 export class ApiClient {
   private static token: string | null = localStorage.getItem('nirikshan_admin_token');

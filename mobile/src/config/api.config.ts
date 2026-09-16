@@ -6,8 +6,8 @@ import { Platform } from 'react-native';
  */
 
 const getBaseUrl = (): string => {
-  // Using 127.0.0.1:5000 routed via adb reverse tcp:5000 tcp:5000 for physical phone and local dev
-  return 'http://127.0.0.1:5000/api/v1';
+  // Live Cloud API Gateway (Render Production Deployment)
+  return 'https://sih-yz1x.onrender.com/api/v1';
 };
 
 export const API_CONFIG = {

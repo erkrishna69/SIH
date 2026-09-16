@@ -7,9 +7,10 @@ import {
   Users,
   ShieldCheck,
   LogOut,
+  Video,
 } from 'lucide-react';
 
-export type NavTab = 'overview' | 'inspections' | 'facilities' | 'violations' | 'officers' | 'audit';
+export type NavTab = 'overview' | 'inspections' | 'facilities' | 'cctv' | 'violations' | 'officers' | 'audit';
 
 interface SidebarProps {
   activeTab: NavTab;
@@ -32,6 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'inspections', label: 'Inspections', icon: ClipboardList },
     { id: 'facilities', label: 'Facilities', icon: Building2 },
+    { id: 'cctv', label: 'Live CCTV', icon: Video },
     {
       id: 'violations',
       label: 'Violations',

@@ -7,6 +7,22 @@ import { OfficerHeaderProps } from './officer-header.types';
 const LOGO_IMAGE = require('../../../assets/logo.png');
 
 export const OfficerHeader = ({ officer, onEndDuty }: OfficerHeaderProps) => {
+  const [imgError, setImgError] = React.useState(false);
+
+  const getInitials = (fullName?: string): string => {
+    if (!fullName) return 'OF';
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    if (parts.length === 1 && parts[0].length >= 2) {
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+    return (parts[0]?.[0] || 'O').toUpperCase();
+  };
+
+  const avatarUrl = officer?.avatar?.url;
+
   return (
     <View style={styles.container}>
       {/* 1. Top Branding & Exit Row */}
@@ -33,7 +49,15 @@ export const OfficerHeader = ({ officer, onEndDuty }: OfficerHeaderProps) => {
       {/* 2. Officer Profile Floating Card */}
       <View style={styles.profileCard}>
         <View style={styles.avatarCircle}>
-          <AppIcon name="person" size={26} color="#1D4ED8" />
+          {avatarUrl && !imgError ? (
+            <Image
+              source={{ uri: avatarUrl }}
+              style={styles.avatarImage}
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <Text style={styles.avatarInitials}>{getInitials(officer?.name)}</Text>
+          )}
         </View>
 
         <View style={styles.officerDetails}>

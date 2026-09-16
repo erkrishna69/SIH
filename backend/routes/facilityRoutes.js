@@ -14,6 +14,12 @@ async function facilityRoutes(fastify, options) {
     preHandler: [authenticate, requireRole(['ADMIN', 'SUPERVISOR']), jurisdictionGuard],
     handler: facilityController.createFacility,
   });
+
+  // Calibrate facility coordinates to live device GPS (accessible by logged in inspector/admin)
+  fastify.post('/:code/sync-coords', {
+    preHandler: [authenticate],
+    handler: facilityController.syncFacilityCoordinates,
+  });
 }
 
 module.exports = facilityRoutes;

@@ -14,12 +14,12 @@ async function updateRadius() {
 
     for (const fac of facilities) {
       const oldRadius = fac.radiusMeters;
-      fac.radiusMeters = 157;
+      fac.radiusMeters = 150;
       await fac.save();
       console.log(`Updated facility [${fac.facilityCode}] (${fac.name}): ${oldRadius}m -> ${fac.radiusMeters}m`);
     }
 
-    console.log('All facilities updated successfully to 157m.');
+    console.log('All facilities updated successfully to 150m.');
     await mongoose.disconnect();
     process.exit(0);
   } catch (err) {

@@ -76,6 +76,21 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
+    overflow: 'hidden',
+    borderWidth: 1.5,
+    borderColor: '#BFDBFE',
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 27,
+    resizeMode: 'cover',
+  },
+  avatarInitials: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#1D4ED8',
+    letterSpacing: 0.5,
   },
   officerDetails: {
     flex: 1,

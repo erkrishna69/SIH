@@ -33,3 +33,7 @@ android/.gradle/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+scratch/
+*.bak
+local.properties
+

@@ -99,7 +99,7 @@ export class AdminService {
     await this.ensureAdminSession();
     return ApiClient.post<{ officer: Officer; avatar: { url: string; publicId: string } }>(
       `/admin/officers/${id}/photo`,
-      { imageData }
+      { image: imageData, imageData }
     );
   }
 
@@ -220,4 +220,40 @@ export class AdminService {
     await this.ensureAdminSession();
     return ApiClient.patch(`/issues/${id}/status`, { status, repairNotes });
   }
+
+  /**
+   * Retrieve CCTV cameras for a facility
+   */
+  static async getFacilityCameras(facilityId: string) {
+    await this.ensureAdminSession();
+    return ApiClient.get<any>(`/cctv/facilities/${facilityId}/cameras`);
+  }
+
+  /**
+   * Generate authenticated ephemeral stream session for a camera
+   */
+  static async createCctvSession(cameraId: string, facilityId: string) {
+    await this.ensureAdminSession();
+    return ApiClient.post<any>(`/cctv/cameras/${cameraId}/session`, {
+      facilityId,
+    });
+  }
+
+  /**
+   * Register cryptographic SHA-256 evidence snapshot
+   */
+  static async registerEvidenceSnapshot(
+    cameraId: string,
+    facilityId: string,
+    snapshotBase64: string,
+    locationName: string
+  ) {
+    await this.ensureAdminSession();
+    return ApiClient.post<any>(`/cctv/cameras/${cameraId}/evidence`, {
+      facilityId,
+      snapshotBase64,
+      locationName,
+    });
+  }
 }
+

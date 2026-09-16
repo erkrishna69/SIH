@@ -15,20 +15,20 @@ const JWT_SECRET = process.env.JWT_SECRET || 'nirikshan_secret_2026_team_square'
 const DEMO_CAMERAS_PRESETS = [
   {
     cameraId: 'CAM_KITCHEN_01',
-    locationName: 'Kitchen & Meal Prep Area',
+    locationName: 'Kitchen & Meal Prep',
     cameraType: 'DEMO',
     streamProtocol: 'HLS',
-    demoVideoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    demoVideoUrl: '/videos/cam1.webm',
     status: 'ONLINE',
     lastHeartbeat: new Date(),
     isActive: true,
   },
   {
     cameraId: 'CAM_ENTRANCE_02',
-    locationName: 'Front Entrance & Gate',
+    locationName: 'Front Entrance',
     cameraType: 'DEMO',
     streamProtocol: 'HLS',
-    demoVideoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    demoVideoUrl: '/videos/cam2.mp4',
     status: 'ONLINE',
     lastHeartbeat: new Date(),
     isActive: true,
@@ -38,7 +38,7 @@ const DEMO_CAMERAS_PRESETS = [
     locationName: 'Common Dining Hall',
     cameraType: 'DEMO',
     streamProtocol: 'HLS',
-    demoVideoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    demoVideoUrl: '/videos/cam3.mp4',
     status: 'ONLINE',
     lastHeartbeat: new Date(),
     isActive: true,
@@ -48,7 +48,7 @@ const DEMO_CAMERAS_PRESETS = [
     locationName: 'Activity & Skill Room',
     cameraType: 'DEMO',
     streamProtocol: 'HLS',
-    demoVideoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyflights.mp4',
+    demoVideoUrl: '/videos/cam4.mp4',
     status: 'UNSTABLE',
     lastHeartbeat: new Date(),
     isActive: true,
@@ -101,7 +101,10 @@ const createStreamSession = async (request, reply) => {
     const { facilityId, inspectionId } = request.body || {};
     const officerId = request.user?.officerId || request.user?.id || 'OFFICER_CURRENT';
 
-    // Verify Active Inspection
+    const userRole = request.user?.role || request.officer?.role;
+    const isCommandCenterAuthorized = ['ADMIN', 'SUPERVISOR', 'DIRECTOR'].includes(userRole);
+
+    // Verify Active Inspection for field officers
     let isPhysicalPresenceVerified = false;
     if (inspectionId) {
       const inspection = await Inspection.findById(inspectionId);
@@ -110,7 +113,7 @@ const createStreamSession = async (request, reply) => {
       }
     }
 
-    if (!isPhysicalPresenceVerified) {
+    if (!isCommandCenterAuthorized && !isPhysicalPresenceVerified) {
       return reply.status(403).send({
         success: false,
         error: 'PHYSICAL_VERIFICATION_REQUIRED',

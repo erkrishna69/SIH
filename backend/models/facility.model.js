@@ -52,7 +52,7 @@ const FacilitySchema = new mongoose.Schema(
     // Maximum allowed geofence distance from premises center (meters)
     radiusMeters: {
       type: Number,
-      default: 157,
+      default: 150,
     },
     // Cryptographic signature secret for physical QR Code (Hidden from select queries by default)
     qrSecret: {

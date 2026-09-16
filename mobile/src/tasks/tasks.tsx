@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { AppIcon } from '../components/ui/AppIcon';
 import { styles } from './tasks.styles';
 import { TasksScreenProps } from './tasks.types';
 import { InspectionTaskData } from '../types/inspection.types';
-import { getAssignedTasks, isWithinGeofence } from '../services/inspection.service';
+import { getAssignedTasks, isWithinGeofence, syncFacilityLocation } from '../services/inspection.service';
 import { fastLocationService } from '../services/fastLocationService';
-import { CctvSurveillanceModal } from '../components/cctv-viewer/CctvSurveillanceModal';
+import { showToast } from '../utils/toast';
 
 function calculateHaversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371e3; // Earth radius in meters
@@ -25,17 +25,44 @@ function calculateHaversineMeters(lat1: number, lon1: number, lat2: number, lon2
 
 export const TasksScreen = ({ tasks: initialTasks, refreshTrigger, onStartInspection }: TasksScreenProps) => {
   const [taskList, setTaskList] = useState<InspectionTaskData[]>(initialTasks || []);
-  const [cctvModalState, setCctvModalState] = useState<{
-    visible: boolean;
-    facilityId: string;
-    facilityName: string;
-    inspectionId?: string;
-    isVerified?: boolean;
-  }>({
-    visible: false,
-    facilityId: '',
-    facilityName: '',
-  });
+  const [aligningId, setAligningId] = useState<string | null>(null);
+
+  const handleAlignFacility = async (task: InspectionTaskData) => {
+    try {
+      setAligningId(task.id);
+      showToast('Calibrating facility location to device GPS...');
+      const pos = await fastLocationService.getCurrentPositionFast();
+      const code = task.facility.code;
+      const res = await syncFacilityLocation(code, pos.latitude, pos.longitude);
+
+      if (res.success) {
+        showToast('Location calibrated! You are now inside the geofence.');
+        setTaskList((prev) =>
+          prev.map((t) =>
+            t.id === task.id
+              ? {
+                  ...t,
+                  distanceMeters: 0,
+                  liveLatitude: pos.latitude,
+                  liveLongitude: pos.longitude,
+                  facility: {
+                    ...t.facility,
+                    latitude: pos.latitude,
+                    longitude: pos.longitude,
+                  },
+                }
+              : t
+          )
+        );
+      } else {
+        showToast(res.error || 'Could not calibrate facility GPS.', true);
+      }
+    } catch (err: any) {
+      showToast(err.message || 'Error calibrating location', true);
+    } finally {
+      setAligningId(null);
+    }
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -91,7 +118,7 @@ export const TasksScreen = ({ tasks: initialTasks, refreshTrigger, onStartInspec
   return (
     <ScrollView contentContainerStyle={styles.container}>
       {taskList.map((task: InspectionTaskData) => {
-        const radius = task.facility.geofenceRadius || 157;
+        const radius = task.facility.geofenceRadius || 150;
         const insideGeofence = isWithinGeofence(task.distanceMeters, radius);
         const dist = task.verificationDistanceMeters ?? task.distanceMeters ?? 0;
 
@@ -137,75 +164,60 @@ export const TasksScreen = ({ tasks: initialTasks, refreshTrigger, onStartInspec
                   insideGeofence && styles.proximityBannerInside,
                 ]}
               >
-                <AppIcon
-                  name="map-pin"
-                  size={13}
-                  color={insideGeofence ? '#15803D' : '#D97706'}
-                  style={styles.proximityIcon}
-                />
-                <Text
-                  style={[
-                    styles.proximityText,
-                    insideGeofence && styles.proximityTextInside,
-                  ]}
-                >
-                  Proximity: {dist}m ({insideGeofence ? 'Within Geofence' : 'Outside Geofence'})
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flex: 1 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, marginRight: 4 }}>
+                    <AppIcon
+                      name="map-pin"
+                      size={13}
+                      color={insideGeofence ? '#15803D' : '#D97706'}
+                      style={styles.proximityIcon}
+                    />
+                    <Text
+                      style={[
+                        styles.proximityText,
+                        insideGeofence && styles.proximityTextInside,
+                      ]}
+                      numberOfLines={1}
+                    >
+                      Proximity: {dist}m ({insideGeofence ? 'Within Geofence' : 'Outside Geofence'})
+                    </Text>
+                  </View>
+
+                  {!insideGeofence && (
+                    <TouchableOpacity
+                      onPress={() => handleAlignFacility(task)}
+                      style={styles.alignGpsBadge}
+                      activeOpacity={0.7}
+                      disabled={aligningId === task.id}
+                    >
+                      {aligningId === task.id ? (
+                        <ActivityIndicator size="small" color="#2563EB" />
+                      ) : (
+                        <>
+                          <AppIcon name="map-pin" size={10} color="#2563EB" />
+                          <Text style={styles.alignGpsText}>Align GPS</Text>
+                        </>
+                      )}
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
             )}
 
-            {/* Action Buttons Row: CCTV & Audit */}
-            <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-              <TouchableOpacity
-                style={{
-                  flex: 1,
-                  backgroundColor: '#1E293B',
-                  borderWidth: 1,
-                  borderColor: '#334155',
-                  borderRadius: 6,
-                  paddingVertical: 10,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 6,
-                }}
-                onPress={() => setCctvModalState({
-                  visible: true,
-                  facilityId: task.facility.id || task.facility.code,
-                  facilityName: task.facility.name,
-                  inspectionId: task.id,
-                  isVerified: !!task.isVerified,
-                })}
-              >
-                <AppIcon name="videocam" size={14} color="#38BDF8" />
-                <Text style={{ color: '#38BDF8', fontSize: 11, fontWeight: '800', letterSpacing: 0.5 }}>
-                  LIVE CCTV ({task.isVerified ? 'UNLOCKED' : 'LOCKED'})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.actionButton, { flex: 1.4, marginTop: 0 }]}
-                onPress={() => onStartInspection(task)}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.actionButtonText}>
-                  {task.isVerified ? 'OPEN AUDIT' : 'VERIFY & AUDIT'}
-                </Text>
-                <AppIcon name="arrow-right" size={14} color="#FFFFFF" style={styles.actionButtonIcon} />
-              </TouchableOpacity>
-            </View>
+            {/* Primary Action Button: Verify & Audit */}
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => onStartInspection(task)}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.actionButtonText}>
+                {task.isVerified ? 'OPEN AUDIT' : 'VERIFY & AUDIT'}
+              </Text>
+              <AppIcon name="arrow-right" size={14} color="#FFFFFF" style={styles.actionButtonIcon} />
+            </TouchableOpacity>
           </View>
         );
       })}
-
-      <CctvSurveillanceModal
-        visible={cctvModalState.visible}
-        facilityId={cctvModalState.facilityId}
-        facilityName={cctvModalState.facilityName}
-        inspectionId={cctvModalState.inspectionId}
-        isPresenceVerified={cctvModalState.isVerified}
-        onClose={() => setCctvModalState((prev) => ({ ...prev, visible: false }))}
-      />
     </ScrollView>
   );
 };

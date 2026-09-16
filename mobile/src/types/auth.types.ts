@@ -8,6 +8,10 @@ export interface OfficerProfile {
   badgeNumber: string;
   jurisdictionZone: string;
   role: OfficerRole;
+  avatar?: {
+    url?: string | null;
+    publicId?: string | null;
+  } | null;
 }
 
 export interface LoginCredentials {

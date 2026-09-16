@@ -16,8 +16,10 @@ class MobileRealtimeService {
       return;
     }
 
+    const isSecure = API_CONFIG.BASE_URL.startsWith('https');
+    const protocol = isSecure ? 'wss' : 'ws';
     const host = API_CONFIG.BASE_URL.replace(/^https?:\/\//, '').replace(/\/api\/v1\/?$/, '');
-    const wsUrl = `ws://${host}/ws/v1?token=${encodeURIComponent(token)}`;
+    const wsUrl = `${protocol}://${host}/ws/v1?token=${encodeURIComponent(token)}`;
 
     try {
       this.socket = new WebSocket(wsUrl);

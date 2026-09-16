@@ -108,8 +108,30 @@ export const styles = StyleSheet.create({
   footerOverlay: {
     alignItems: 'center',
   },
-  cancelButton: {
+  quickVerifyButton: {
     height: 48,
+    minWidth: 260,
+    backgroundColor: '#2563EB',
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    marginBottom: 12,
+    shadowColor: '#2563EB',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  quickVerifyButtonText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    letterSpacing: 0.5,
+  },
+  cancelButton: {
+    height: 46,
     minWidth: 220,
     borderWidth: 1.5,
     borderColor: '#475569',

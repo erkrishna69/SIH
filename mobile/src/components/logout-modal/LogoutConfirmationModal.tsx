@@ -8,6 +8,7 @@ import {
   Animated,
   Easing,
   Dimensions,
+  Image,
 } from 'react-native';
 import { AppIcon } from '../ui/AppIcon';
 
@@ -15,6 +16,7 @@ interface LogoutConfirmationModalProps {
   visible: boolean;
   officerName?: string;
   officerId?: string;
+  officerAvatar?: string | null;
   onConfirmLogout: () => void;
   onCancel: () => void;
 }
@@ -30,6 +32,7 @@ export const LogoutConfirmationModal: React.FC<LogoutConfirmationModalProps> = (
   visible,
   officerName = 'Priya Patel',
   officerId = 'INSP-2026-089',
+  officerAvatar,
   onConfirmLogout,
   onCancel,
 }) => {
@@ -137,7 +140,14 @@ export const LogoutConfirmationModal: React.FC<LogoutConfirmationModalProps> = (
 
               <View style={styles.officerBox}>
                 <View style={styles.officerAvatarMini}>
-                  <AppIcon name="person" size={14} color="#1D4ED8" />
+                  {officerAvatar ? (
+                    <Image
+                      source={{ uri: officerAvatar }}
+                      style={styles.officerAvatarImage}
+                    />
+                  ) : (
+                    <AppIcon name="person" size={14} color="#1D4ED8" />
+                  )}
                 </View>
                 <View style={styles.officerInfo}>
                   <Text style={styles.officerName}>{officerName}</Text>
@@ -286,6 +296,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
+    overflow: 'hidden',
+  },
+  officerAvatarImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 16,
+    resizeMode: 'cover',
   },
   officerInfo: {
     flex: 1,

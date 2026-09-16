@@ -107,9 +107,27 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: '#B45309',
+    flexShrink: 1,
   },
   proximityTextInside: {
     color: '#15803D',
+  },
+  alignGpsBadge: {
+    backgroundColor: '#EFF6FF',
+    borderWidth: 1,
+    borderColor: '#93C5FD',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 6,
+  },
+  alignGpsText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#2563EB',
+    marginLeft: 3,
   },
 
   // Verified Presence Strip

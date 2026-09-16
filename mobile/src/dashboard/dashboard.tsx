@@ -239,6 +239,7 @@ export const DashboardScreen = ({
           visible={showLogoutModal}
           officerName={officer.name}
           officerId={officer.officerId}
+          officerAvatar={officer.avatar?.url}
           onConfirmLogout={() => {
             setShowLogoutModal(false);
             if (onLogout) onLogout();

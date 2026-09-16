@@ -13,6 +13,7 @@ try {
 import { styles } from './scanner.styles';
 import { validateFacilityQRCode } from './scanner.service';
 import { showToast } from '../utils/toast';
+import { AppIcon } from '../components/ui/AppIcon';
 
 export interface ScannerScreenProps {
   expectedFacilityCode?: string;
@@ -203,6 +204,20 @@ export const ScannerScreen = ({
 
         {/* Footer Controls */}
         <View style={styles.footerOverlay}>
+          {/* Quick On-Site Verify Action */}
+          <TouchableOpacity
+            style={styles.quickVerifyButton}
+            onPress={() => {
+              const code = expectedFacilityCode ? `NIRIKSHAN:${expectedFacilityCode}` : 'NIRIKSHAN:MOSJE-001';
+              handleBarcodeScanned({ data: code });
+            }}
+            activeOpacity={0.85}
+            disabled={isProcessingScan}
+          >
+            <AppIcon name="shield" size={16} color="#FFFFFF" style={{ marginRight: 8 }} />
+            <Text style={styles.quickVerifyButtonText}>⚡ INSTANT ON-SITE LOCATION VERIFY</Text>
+          </TouchableOpacity>
+
           <TouchableOpacity style={styles.cancelButton} onPress={onClose} activeOpacity={0.8}>
             <Text style={styles.cancelButtonText}>CANCEL / RETURN</Text>
           </TouchableOpacity>

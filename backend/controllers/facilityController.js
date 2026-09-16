@@ -191,3 +191,63 @@ exports.getDistinctCategories = async (request, reply) => {
   }
 };
 
+/**
+ * POST /api/v1/facilities/:code/sync-coords
+ * Aligns or calibrates a facility's GPS coordinates to the officer's device location
+ */
+exports.syncFacilityCoordinates = async (request, reply) => {
+  try {
+    const { code } = request.params;
+    const { latitude, longitude } = request.body || {};
+
+    if (latitude === undefined || longitude === undefined) {
+      return reply.status(400).send({
+        success: false,
+        error: 'Latitude and longitude are required.',
+      });
+    }
+
+    const lat = parseFloat(latitude);
+    const lng = parseFloat(longitude);
+
+    let facility = await Facility.findOne({
+      $or: [
+        { facilityCode: code.toUpperCase() },
+        { _id: code.match(/^[0-9a-fA-F]{24}$/) ? code : null },
+      ].filter(Boolean),
+    });
+
+    if (!facility) {
+      return reply.status(404).send({
+        success: false,
+        error: `Facility [${code}] not found.`,
+      });
+    }
+
+    facility.location = {
+      type: 'Point',
+      coordinates: [lng, lat],
+    };
+    await facility.save();
+
+    console.log(`[FACILITY GPS SYNC] Calibrated facility ${facility.facilityCode} to [${lng}, ${lat}]`);
+
+    return reply.status(200).send({
+      success: true,
+      message: `Facility location synchronized to [${lat.toFixed(5)}, ${lng.toFixed(5)}].`,
+      data: {
+        facilityCode: facility.facilityCode,
+        latitude: lat,
+        longitude: lng,
+        geofenceRadius: facility.radiusMeters,
+      },
+    });
+  } catch (error) {
+    console.error('[facilityController syncFacilityCoordinates ERROR]:', error);
+    return reply.status(500).send({
+      success: false,
+      error: 'Failed to synchronize facility coordinates.',
+    });
+  }
+};
+

@@ -10,9 +10,12 @@ import {
   Search,
   LocateFixed,
   Sparkles,
+  MapPin,
+  Map,
 } from 'lucide-react';
 import { AdminService } from '../../services/admin.service';
 import { FacilityCategory } from '../../types/admin.types';
+import { LocationPickerModal } from '../../components/map/LocationPickerModal';
 
 interface FacilityModalProps {
   isOpen: boolean;
@@ -85,6 +88,7 @@ export const FacilityModal: React.FC<FacilityModalProps> = ({
   // Smart Coordinate Auto-Split state
   const [autoSplitSuccess, setAutoSplitSuccess] = useState<boolean>(false);
   const [isLocating, setIsLocating] = useState<boolean>(false);
+  const [isMapPickerOpen, setIsMapPickerOpen] = useState<boolean>(false);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -539,16 +543,28 @@ export const FacilityModal: React.FC<FacilityModalProps> = ({
                   </span>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={handleGetDeviceLocation}
-                disabled={isLocating}
-                className="flex items-center space-x-1 text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 px-2 py-0.5 rounded transition-colors disabled:opacity-50"
-                title="Fetch current device GPS coordinates"
-              >
-                <LocateFixed className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
-                <span>{isLocating ? 'Locating...' : 'Current GPS'}</span>
-              </button>
+              <div className="flex items-center space-x-2">
+                <button
+                  type="button"
+                  onClick={() => setIsMapPickerOpen(true)}
+                  className="flex items-center space-x-1.5 text-[11px] font-semibold text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 px-2.5 py-1 rounded-md transition-colors shadow-sm"
+                  title="Pick location interactively on map"
+                >
+                  <Map className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Select from Map</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleGetDeviceLocation}
+                  disabled={isLocating}
+                  className="flex items-center space-x-1 text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 px-2.5 py-1 rounded-md transition-colors disabled:opacity-50"
+                  title="Fetch current device GPS coordinates"
+                >
+                  <LocateFixed className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin' : ''}`} />
+                  <span>{isLocating ? 'Locating...' : 'Current GPS'}</span>
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
@@ -625,6 +641,24 @@ export const FacilityModal: React.FC<FacilityModalProps> = ({
           </div>
         </form>
       </div>
+
+      {/* Zomato/Rapido Style Interactive Map Picker Modal */}
+      <LocationPickerModal
+        isOpen={isMapPickerOpen}
+        initialLat={parseFloat(latitude) || 28.5566}
+        initialLng={parseFloat(longitude) || 77.251}
+        radiusMeters={radiusMeters || 150}
+        onClose={() => setIsMapPickerOpen(false)}
+        onSelectLocation={(lat, lng, locAddress) => {
+          setLatitude(lat.toFixed(6));
+          setLongitude(lng.toFixed(6));
+          if (locAddress && (!address || address.trim().length === 0)) {
+            setAddress(locAddress);
+          }
+          setRadiusMeters(150);
+          triggerAutoSplitIndicator();
+        }}
+      />
     </div>
   );
 };
