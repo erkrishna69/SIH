@@ -183,270 +183,137 @@ fastify.get('/', async (request, reply) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NIRIKSHAN API Gateway — Operational Status</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title>NIRIKSHAN API Gateway</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0B0F17;
-      color: #E2E8F0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      line-height: 1.5;
+      background: #000000;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      padding: 36px 20px;
+      line-height: 1.6;
+      max-width: 640px;
+      margin: 0 auto;
     }
-    .card {
-      background: #111827;
-      border: 1px solid #1F2937;
-      border-radius: 20px;
-      max-width: 680px;
-      width: 100%;
-      padding: 36px 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 100px rgba(29, 78, 216, 0.08);
-      position: relative;
-      overflow: hidden;
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
     }
-    .glow-line {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #1D4ED8, #10B981, #3B82F6);
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .logo-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1E3A8A, #1D4ED8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 16px rgba(29, 78, 216, 0.3);
-      flex-shrink: 0;
-    }
-    .logo-badge svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: #FFFFFF;
-      stroke-width: 2;
-    }
-    .title h1 {
-      font-size: 20px;
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.02em;
-    }
-    .title p {
+    p, div {
       font-size: 13px;
-      color: #94A3B8;
-      font-weight: 500;
-      margin-top: 2px;
     }
-    .status-banner {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 28px;
+    .sub {
+      color: #999999;
+      margin-bottom: 18px;
     }
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    hr {
+      border: 0;
+      border-top: 1px solid #333333;
+      margin: 16px 0;
     }
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 12px #10B981;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.15); }
-    }
-    .status-text {
-      font-size: 13px;
+    .status-badge {
+      display: inline-block;
+      border: 1px solid #ffffff;
+      padding: 4px 10px;
       font-weight: 700;
-      color: #10B981;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 8px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .status-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #34D399;
-      background: rgba(16, 185, 129, 0.15);
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 560px) {
-      .metrics-grid { grid-template-columns: 1fr; }
-    }
-    .metric-card {
-      background: #0B0F17;
-      border: 1px solid #1E293B;
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .metric-label {
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #64748B;
-      font-weight: 600;
-      margin-bottom: 4px;
+      letter-spacing: 1px;
+      color: #888888;
     }
-    .metric-value {
-      font-size: 15px;
-      font-weight: 700;
-      color: #F1F5F9;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .metric-sub {
-      font-size: 11px;
-      color: #10B981;
-      margin-top: 2px;
-      font-weight: 500;
-    }
-    .links-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748B;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .metric {
       margin-bottom: 12px;
     }
-    .endpoints {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
+    .metric-name {
+      font-weight: 700;
     }
-    .btn-endpoint {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1F2937;
-      border: 1px solid #374151;
-      color: #F8FAFC;
-      text-decoration: none;
+    .metric-val {
+      margin-left: 12px;
+    }
+    .metric-sub {
+      margin-left: 12px;
+      color: #888888;
       font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
     }
-    .btn-endpoint:hover {
-      background: #1D4ED8;
-      border-color: #3B82F6;
-      color: #FFFFFF;
-      transform: translateY(-1px);
+    .links a {
+      color: #ffffff;
+      text-decoration: underline;
+      display: inline-block;
+      margin-right: 16px;
+      margin-bottom: 8px;
+    }
+    .links a:hover {
+      background: #ffffff;
+      color: #000000;
+      text-decoration: none;
     }
     .footer {
-      border-top: 1px solid #1E293B;
-      padding-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: #64748B;
-    }
-    .footer a {
-      color: #38BDF8;
-      text-decoration: none;
+      margin-top: 24px;
+      color: #888888;
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="glow-line"></div>
-    <div class="header">
-      <div class="logo-badge">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-      </div>
-      <div class="title">
-        <h1>NIRIKSHAN API Gateway</h1>
-        <p>Ministry of Social Justice & Empowerment (MoSJE)</p>
-      </div>
-    </div>
+  <h1>NIRIKSHAN API Gateway</h1>
+  <div class="sub">Ministry of Social Justice &amp; Empowerment (MoSJE)</div>
 
-    <div class="status-banner">
-      <div class="status-left">
-        <div class="pulse-dot"></div>
-        <span class="status-text">API Working & Operational</span>
-      </div>
-      <span class="status-code">HTTP 200 SUCCESS</span>
-    </div>
+  <hr>
 
-    <div class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-label">Server Uptime</div>
-        <div class="metric-value">${uptime}</div>
-        <div class="metric-sub">Continuous Active Process</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Database Connection</div>
-        <div class="metric-value">${dbConnected ? 'CONNECTED' : 'STANDBY'}</div>
-        <div class="metric-sub">${dbConnected ? 'MongoDB Atlas Cloud' : 'Local Fallback'}</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">High-Throughput Core</div>
-        <div class="metric-value">Fastify 4.x</div>
-        <div class="metric-sub">Radix Router • Sub-15ms Latency</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">System Memory</div>
-        <div class="metric-value">${memUsage} MB</div>
-        <div class="metric-sub">Node ${process.version}</div>
-      </div>
-    </div>
+  <div class="status-badge">API Working &amp; Operational • HTTP 200 SUCCESS</div>
 
-    <div class="links-title">Public Endpoints & Telemetry</div>
-    <div class="endpoints">
-      <a class="btn-endpoint" href="/api/v1/health" target="_blank">
-        <span>GET</span> /api/v1/health
-      </a>
-      <a class="btn-endpoint" href="/api/v1/facilities" target="_blank">
-        <span>GET</span> /api/v1/facilities
-      </a>
-      <a class="btn-endpoint" href="/ws/v1" target="_blank">
-        <span>WS</span> /ws/v1
-      </a>
-    </div>
+  <div class="section-title">System Telemetry</div>
 
-    <div class="footer">
-      <span>Powered by <strong>Team Square</strong> • SIH 2026</span>
-      <span>${istTime} IST</span>
-    </div>
+  <div class="metric">
+    <div class="metric-name">Server Uptime:</div>
+    <div class="metric-val">${uptime}</div>
+    <div class="metric-sub">Continuous Active Process</div>
+  </div>
+
+  <div class="metric">
+    <div class="metric-name">Database Connection:</div>
+    <div class="metric-val">${dbConnected ? 'CONNECTED' : 'STANDBY'}</div>
+    <div class="metric-sub">${dbConnected ? 'MongoDB Atlas Cloud' : 'Local Fallback'}</div>
+  </div>
+
+  <div class="metric">
+    <div class="metric-name">High-Throughput Core:</div>
+    <div class="metric-val">Fastify 4.x</div>
+    <div class="metric-sub">Radix Router • Sub-15ms Latency</div>
+  </div>
+
+  <div class="metric">
+    <div class="metric-name">System Memory:</div>
+    <div class="metric-val">${memUsage} MB</div>
+    <div class="metric-sub">Node ${process.version}</div>
+  </div>
+
+  <div class="metric">
+    <div class="metric-name">Server Time:</div>
+    <div class="metric-val">${istTime} IST</div>
+  </div>
+
+  <hr>
+
+  <div class="section-title">Public Endpoints &amp; Telemetry</div>
+  <div class="links">
+    <a href="/api/v1/health">[GET /api/v1/health]</a>
+    <a href="/api/v1/facilities">[GET /api/v1/facilities]</a>
+    <a href="/ws/v1">[WS /ws/v1]</a>
+  </div>
+
+  <hr>
+
+  <div class="footer">
+    Powered by Team Square • SIH 2026
   </div>
 </body>
 </html>`;
