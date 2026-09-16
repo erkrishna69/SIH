@@ -51,46 +51,29 @@ function TechLogo({ type }: { type: TechnologyCardItem['logo'] }) {
       );
 
     case 'mongodb':
-      // MongoDB leaf outline & center spine
+      // Authentic MongoDB logo provided by user
       return (
-        <svg
-          viewBox="0 0 32 32"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M16 3C16 3 8 10 8 18C8 23 12 28 16 29C20 28 24 23 24 18C24 10 16 3 16 3Z" />
-          <path d="M16 3V29" strokeWidth="1.5" />
-        </svg>
+        <img
+          src="/mongodb.png"
+          alt="MongoDB"
+          width="26"
+          height="26"
+          className="tech-logo-img"
+          style={{ objectFit: 'contain', display: 'block' }}
+        />
       );
 
     case 'webrtc':
-      // WebSockets / WebRTC network signaling node mesh
+      // Authentic WebRTC animation provided by user
       return (
-        <svg
-          viewBox="0 0 32 32"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="8" cy="16" r="3.5" />
-          <circle cx="24" cy="16" r="3.5" />
-          <circle cx="16" cy="7" r="2.5" />
-          <circle cx="16" cy="25" r="2.5" />
-          <path d="M11.5 16H20.5" />
-          <path d="M10.2 13.8L14 9M18 9L21.8 13.8" />
-          <path d="M10.2 18.2L14 23M18 23L21.8 18.2" />
-        </svg>
+        <img
+          src="/WebRTC.gif"
+          alt="WebRTC"
+          width="28"
+          height="28"
+          className="tech-logo-img"
+          style={{ objectFit: 'contain', display: 'block', borderRadius: '4px' }}
+        />
       );
   }
 }
