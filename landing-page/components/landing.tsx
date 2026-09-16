@@ -6,6 +6,7 @@ import { Icon } from './icon';
 import FAQ from './faq';
 import WorkflowStepper from './workflow-stepper';
 import TechnologySection from './technology';
+import AppWalkthrough from './app-walkthrough';
 import {
   LINKS,
   problems,
@@ -40,6 +41,9 @@ export default function Landing() {
             </a>
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
               How it works
+            </a>
+            <a href="#app-walkthrough" onClick={() => setMobileMenuOpen(false)}>
+              Officer App
             </a>
             <a href="#technology" onClick={() => setMobileMenuOpen(false)}>
               Technology
@@ -222,7 +226,10 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 5. Technology */}
+        {/* 5. Mobile App Walkthrough */}
+        <AppWalkthrough />
+
+        {/* 6. Technology */}
         <TechnologySection />
 
         {/* 6. Impact */}
@@ -332,6 +339,9 @@ export default function Landing() {
                   </li>
                   <li>
                     <a href="#how-it-works">How it works</a>
+                  </li>
+                  <li>
+                    <a href="#app-walkthrough">Officer App</a>
                   </li>
                   <li>
                     <a href="#technology">Technology</a>
