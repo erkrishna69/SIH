@@ -128,13 +128,6 @@ export default function Landing() {
             >
               <div className="hero-glow" />
               <div className="device-frame device-floating">
-                <div className="terminal-status-bar">
-                  <div className="terminal-status-badge">
-                    <span className="terminal-status-dot" />
-                    <span className="terminal-status-text">LIVE</span>
-                    <span className="terminal-status-sub">Terminal Online</span>
-                  </div>
-                </div>
                 <div className="device-screen">
                   <img
                     src="/app-screen.png"

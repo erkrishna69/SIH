@@ -304,59 +304,6 @@ h1, h2, h3, h4 {
   animation: heroFloat 6s ease-in-out infinite;
 }
 
-/* Live Terminal Status Header inside phone frame */
-.terminal-status-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 10px 10px;
-}
-
-.terminal-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  letter-spacing: 0.03em;
-}
-
-.terminal-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10B981;
-  position: relative;
-  display: inline-block;
-}
-
-.terminal-status-dot::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  background: rgba(16, 185, 129, 0.35);
-  animation: radarPing 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes radarPing {
-  75%, 100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-.terminal-status-text {
-  color: #047857;
-  font-weight: 700;
-  font-size: 11px;
-}
-
-.terminal-status-sub {
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 11px;
-}
-
 .device-screen {
   border-radius: 16px;
   overflow: hidden;
@@ -1136,10 +1083,6 @@ footer {
   }
 
   .device-floating {
-    animation: none !important;
-  }
-
-  .terminal-status-dot::after {
     animation: none !important;
   }
 
