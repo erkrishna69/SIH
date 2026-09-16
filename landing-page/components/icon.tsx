@@ -20,6 +20,7 @@ export function Icon({ name, size = 20, ...rest }: Props & { name: string }) {
     case 'check': return <svg {...common}><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
     case 'menu': return <svg {...common}><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     case 'close': return <svg {...common}><path d="m6 6 12 12M18 6 6 18"/></svg>
+    case 'chevronDown': return <svg {...common}><path d="m6 9 6 6 6-6"/></svg>
     case 'github': return <svg {...common}><path d="M9 19c-4 .8-4-2-5-2m10 4v-3.1c0-1 .1-1.4-.5-2 2.6-.3 5.3-1.3 5.3-5.7 0-1.3-.5-2.4-1.3-3.3.1-.3.6-1.6-.1-3.2 0 0-1-.3-3.3 1.3a11.3 11.3 0 0 0-6 0C5.8 2.4 4.8 2.7 4.8 2.7c-.7 1.6-.2 2.9-.1 3.2A4.8 4.8 0 0 0 3.4 9c0 4.4 2.7 5.4 5.3 5.7-.5.5-.5 1.1-.5 2v3.1"/></svg>
     default: return <svg {...common}><circle cx="12" cy="12" r="9"/></svg>
   }

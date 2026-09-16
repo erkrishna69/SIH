@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Icon } from './icon';
+import FAQ from './faq';
 import {
   LINKS,
   problems,
@@ -36,6 +37,9 @@ export default function Landing() {
             </a>
             <a href="#impact" onClick={() => setMobileMenuOpen(false)}>
               Impact
+            </a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)}>
+              FAQ
             </a>
           </nav>
 
@@ -180,7 +184,10 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 7. Try NIRIKSHAN */}
+        {/* 7. FAQ */}
+        <FAQ />
+
+        {/* 8. Try NIRIKSHAN */}
         <section id="try" className="section-pad section-subtle">
           <div className="container">
             <div className="section-header">
@@ -231,7 +238,7 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* 8. Footer */}
+      {/* 9. Footer */}
       <footer>
         <div className="container">
           <div className="footer-grid">
@@ -256,6 +263,9 @@ export default function Landing() {
                   </li>
                   <li>
                     <a href="#impact">Impact</a>
+                  </li>
+                  <li>
+                    <a href="#faq">FAQ</a>
                   </li>
                 </ul>
               </div>

@@ -101,3 +101,42 @@ export const impactCards = [
     desc: 'Actions and inspection events remain available in an audit trail.',
   },
 ] as const;
+
+export const faqItems = [
+  {
+    id: '01',
+    question: 'How does NIRIKSHAN prevent proxy inspections?',
+    answer:
+      'The officer must scan the facility-specific QR code while physically inside the 150-meter GPS geofence. The inspection cannot start if location verification fails.',
+  },
+  {
+    id: '02',
+    question: 'Can inspections be performed during poor network connectivity?',
+    answer:
+      'The platform is built with an offline-first workflow, allowing officers to capture inspection data locally and sync once network connectivity is restored.',
+  },
+  {
+    id: '03',
+    question: 'How are inspection duties assigned to officers?',
+    answer:
+      'Supervisors assign duties directly through the admin portal by selecting registered officers and facilities, enabling unannounced or scheduled visits.',
+  },
+  {
+    id: '04',
+    question: 'How does live CCTV monitoring work?',
+    answer:
+      'Enrolled facility cameras connect through the NIRIKSHAN media gateway, providing authorized supervisors with live camera feeds directly on the admin dashboard.',
+  },
+  {
+    id: '05',
+    question: 'How does NIRIKSHAN maintain compliance records?',
+    answer:
+      'Every operational event—from duty assignment to violation resolution—is logged with officer IDs, timestamps, and locations for administrative review.',
+  },
+  {
+    id: '06',
+    question: 'Who has access to the monitoring portal?',
+    answer:
+      'Access is restricted to authorized administrators and zonal supervisors, who can assign duties, view live feeds, and review reported issues.',
+  },
+] as const;
