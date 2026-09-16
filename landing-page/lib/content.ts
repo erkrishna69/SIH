@@ -4,26 +4,100 @@ export const LINKS = {
   github: 'https://github.com/erkrishna69/SIH',
   report: 'https://nirikshan.kxoproduction.in/report.pdf',
   demo: 'https://youtu.be/nirikshan-sih-demo',
-} as const
+} as const;
 
-export const gaps = [
-  ['01', 'Ghost inspections', 'A visit can be marked complete without verified physical presence.'],
-  ['02', 'Proxy beneficiaries', 'Reported support is harder to trust when the beneficiary is not physically verified.'],
-  ['03', 'Pre-planned collusion', 'Advance notice can allow conditions to be staged before inspection.'],
-  ['04', 'Paper / WhatsApp delay', 'Field reports may sit offline for 3–7 days before reaching decision-makers.'],
-] as const
+export const problems = [
+  {
+    num: '01',
+    title: 'Unverified presence',
+    desc: 'Inspections may be reported without reliable proof of physical presence.',
+  },
+  {
+    num: '02',
+    title: 'Proxy verification',
+    desc: 'Beneficiary and facility records may be difficult to verify on site.',
+  },
+  {
+    num: '03',
+    title: 'Advance notice',
+    desc: 'Planned inspections can allow conditions to be prepared before a visit.',
+  },
+  {
+    num: '04',
+    title: 'Delayed reporting',
+    desc: 'Paper-based and offline reporting can delay supervisory action.',
+  },
+] as const;
 
-export const workflow = [
-  ['01', 'AI assignment', 'Surprise duty assignment, 1–2h before inspection', 'bot'],
-  ['02', 'Dual-lock', 'Encrypted QR + 150m Haversine GPS geofence', 'qr'],
-  ['03', 'Digital audit', 'Checklist + geotagged evidence capture', 'camera'],
-  ['04', 'Live alert', 'WebSocket events designed for sub-second alerts', 'bolt'],
-  ['05', 'Resolution', 'Triage + proof-of-fix log', 'check'],
-] as const
+export const workflowSteps = [
+  {
+    step: '01',
+    name: 'Assign',
+    desc: 'Inspection duty is assigned to an officer.',
+  },
+  {
+    step: '02',
+    name: 'Verify',
+    desc: 'QR and GPS verify field presence.',
+  },
+  {
+    step: '03',
+    name: 'Inspect',
+    desc: 'Officer completes the digital checklist.',
+  },
+  {
+    step: '04',
+    name: 'Report',
+    desc: 'Evidence is uploaded with location data.',
+  },
+  {
+    step: '05',
+    name: 'Resolve',
+    desc: 'Supervisor reviews issues and records action.',
+  },
+] as const;
 
-export const stack = [
-  ['FIELD', 'Inspector mobile app', 'React Native / Expo • SQLite • Camera • Location • QR'],
-  ['API', 'Fastify gateway', 'Node.js REST API • JWT • Socket.io WebSockets'],
-  ['DATA', 'Cloud datastore', 'MongoDB Atlas • Cloudinary media CDN'],
-  ['MEDIA', 'Streaming layer', 'RTSP / HLS gateway • in-app WebRTC'],
-] as const
+export const techStack = [
+  {
+    layer: 'Mobile',
+    framework: 'React Native / Expo',
+    details: 'Camera • GPS • QR • SQLite',
+  },
+  {
+    layer: 'Backend',
+    framework: 'Node.js / Fastify',
+    details: 'REST API • Authentication • WebSockets',
+  },
+  {
+    layer: 'Data',
+    framework: 'MongoDB Atlas',
+    details: 'Cloudinary media storage',
+  },
+  {
+    layer: 'Communication',
+    framework: 'WebSockets • WebRTC',
+    details: 'Real-time alerts • Voice/Video',
+  },
+] as const;
+
+export const techSpecs = [
+  { label: 'Authentication', value: 'JWT' },
+  { label: 'Presence', value: 'QR + GPS' },
+  { label: 'Offline capture', value: 'SQLite' },
+  { label: 'Media', value: 'Cloudinary' },
+] as const;
+
+export const impactCards = [
+  {
+    title: 'Accountability',
+    desc: 'Better evidence for inspection records.',
+  },
+  {
+    title: 'Faster Response',
+    desc: 'Supervisors can receive inspection issues without waiting for paper reports.',
+  },
+  {
+    title: 'Traceability',
+    desc: 'Actions and inspection events remain available in an audit trail.',
+  },
+] as const;

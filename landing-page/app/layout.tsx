@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'NIRIKSHAN — Inspect. Verify. Create real impact.',
-  description: 'NIRIKSHAN is a smart real-time monitoring and inspection platform for SIH 2026, built by Team SquareX.',
+  title: 'NIRIKSHAN — Inspect. Verify. Act.',
+  description: 'NIRIKSHAN is a digital inspection platform that verifies field presence, captures evidence, and helps supervisors respond to inspection issues in real time.',
   keywords: ['NIRIKSHAN', 'SIH 2026', 'Smart India Hackathon', 'inspection', 'real-time monitoring', 'Team SquareX'],
 }
 
