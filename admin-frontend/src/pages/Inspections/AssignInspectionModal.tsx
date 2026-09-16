@@ -79,7 +79,7 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
       });
 
       if (res.success) {
-        setSuccessMsg('Inspection duty assigned and dispatched via WebSocket!');
+        setSuccessMsg('Inspection duty assigned.');
         setTimeout(() => {
           onAssignedSuccess();
           onClose();
@@ -109,12 +109,9 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white tracking-wide">
-              Assign Inspection Duty
+            <h3 className="text-base font-semibold text-white">
+              Assign Inspection
             </h3>
-            <p className="text-xs text-slate-400">
-              Select a facility and assign a field officer for on-site audit
-            </p>
           </div>
         </div>
 
@@ -127,7 +124,7 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
 
         {successMsg && (
           <div className="mb-4 p-3 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 flex items-start space-x-2.5 text-xs">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-300" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -135,8 +132,8 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Target Facility */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Select Facility / Center *
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              Facility *
             </label>
             <select
               value={selectedFacilityId}
@@ -224,9 +221,9 @@ export const AssignInspectionModal: React.FC<AssignInspectionModalProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="px-5 py-2 text-sm font-bold rounded-lg bg-white hover:bg-slate-200 text-slate-950 shadow-sm transition-colors disabled:opacity-60"
+              className="px-5 py-2 text-sm font-semibold rounded-lg bg-blue-700 hover:bg-blue-600 text-white shadow-sm transition-colors disabled:opacity-60"
             >
-              {isLoading ? 'Assigning...' : 'Assign Duty'}
+              {isLoading ? 'Assigning...' : 'Assign Inspection'}
             </button>
           </div>
         </form>

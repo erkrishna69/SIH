@@ -272,7 +272,7 @@ export const FacilityModal: React.FC<FacilityModalProps> = ({
       });
 
       if (res.success) {
-        setSuccessMsg('Facility registered and cryptographic QR token generated!');
+        setSuccessMsg('Facility registered successfully.');
         setTimeout(() => {
           onSuccess();
           onClose();
@@ -302,12 +302,9 @@ export const FacilityModal: React.FC<FacilityModalProps> = ({
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white tracking-wide">
-              Register New Facility
+            <h3 className="text-base font-semibold text-white">
+              Register Facility
             </h3>
-            <p className="text-xs text-slate-400">
-              Enroll premises into the master registry with 150m GPS geofencing
-            </p>
           </div>
         </div>
 
@@ -634,7 +631,7 @@ export const FacilityModal: React.FC<FacilityModalProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="px-5 py-2 text-sm font-bold rounded-lg bg-white hover:bg-slate-200 text-slate-950 shadow-sm transition-colors disabled:opacity-60"
+              className="px-5 py-2 text-sm font-semibold rounded-lg bg-blue-700 hover:bg-blue-600 text-white shadow-sm transition-colors disabled:opacity-60"
             >
               {isLoading ? 'Registering...' : 'Register Facility'}
             </button>

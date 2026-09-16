@@ -12,14 +12,13 @@ interface OfficerFormModalProps {
   onSuccess: () => void;
 }
 
-const JURISDICTION_OPTIONS = [
-  'North Regional Division',
-  'Central Inspection Division',
-  'South Zonal Command',
-  'East Regional Division',
-  'West Regional Division',
-  'HQ Zonal Command',
-  'CENTRAL_HQ',
+const REGION_OPTIONS = [
+  { value: 'North Regional Division', label: 'North' },
+  { value: 'Central Inspection Division', label: 'Central' },
+  { value: 'South Zonal Command', label: 'South' },
+  { value: 'East Regional Division', label: 'East' },
+  { value: 'West Regional Division', label: 'West' },
+  { value: 'HQ Zonal Command', label: 'HQ' },
 ];
 
 export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
@@ -100,25 +99,20 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
       return;
     }
 
-    // Size check (max 5MB)
+    // Size check: 5 MB
     if (file.size > 5 * 1024 * 1024) {
-      setErrorMessage('Image size exceeds 5 MB limit.');
+      setErrorMessage('Image exceeds maximum allowed size of 5 MB.');
       return;
     }
 
     setErrorMessage(null);
     setSelectedFile(file);
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPreviewUrl(reader.result as string);
-    };
-    reader.readAsDataURL(file);
+    setPreviewUrl(URL.createObjectURL(file));
   };
 
   const handleRemovePhoto = () => {
     setSelectedFile(null);
-    setPreviewUrl(mode === 'edit' && officer?.avatar?.url ? officer.avatar.url : null);
+    setPreviewUrl(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -128,7 +122,7 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
+      reader.onerror = (err) => reject(err);
       reader.readAsDataURL(file);
     });
   };
@@ -136,27 +130,6 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
-
-    // Basic validation
-    if (!name.trim()) {
-      setErrorMessage('Full name is required.');
-      return;
-    }
-    if (!badgeNumber.trim()) {
-      setErrorMessage('Badge number is required.');
-      return;
-    }
-    if (!email.trim() || !email.includes('@')) {
-      setErrorMessage('A valid email address is required.');
-      return;
-    }
-    if (mode === 'create') {
-      if (!pin || pin.length < 4) {
-        setErrorMessage('Temporary PIN must be at least 4 digits (6 recommended).');
-        return;
-      }
-    }
-
     setIsSubmitting(true);
 
     try {
@@ -167,7 +140,7 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
           badgeNumber: badgeNumber.trim().toUpperCase(),
           jurisdictionZone,
           role,
-          pin,
+          pin: pin.trim(),
         });
 
         if (!createRes.success || !createRes.data) {
@@ -176,7 +149,7 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
 
         const newOfficer = createRes.data;
 
-        // If a photo was selected, upload it to Cloudinary
+        // If a photo was selected, upload it
         if (selectedFile) {
           try {
             const base64Data = await readFileAsDataUrl(selectedFile);
@@ -224,16 +197,9 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
       <div className="bg-[#111827] border border-slate-800 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#0E1522]">
-          <div>
-            <h3 className="text-base font-bold text-white tracking-wide">
-              {mode === 'create' ? 'Register Field Officer' : 'Edit Officer Profile'}
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              {mode === 'create'
-                ? 'Provision officer credentials, regional deployment, and photo profile'
-                : `Updating credentials for ${officer?.officerId || officer?.name}`}
-            </p>
-          </div>
+          <h3 className="text-base font-semibold text-white">
+            {mode === 'create' ? 'Register Field Officer' : 'Edit Officer'}
+          </h3>
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
@@ -251,11 +217,11 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
             </div>
           )}
 
-          {/* Profile Photo Upload Section */}
+          {/* Profile Photo Section */}
           <div className="p-4 rounded-xl bg-[#0E1522] border border-slate-800/90 flex items-center gap-5">
             <div className="relative group shrink-0">
               {previewUrl ? (
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-indigo-500/60 shadow-md">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-slate-700 shadow-md">
                   <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
                 </div>
               ) : (
@@ -265,10 +231,10 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
 
             <div className="flex-1 min-w-0">
               <div className="text-xs font-semibold text-slate-200">
-                Official Profile Photograph
+                Profile Photo
               </div>
-              <p className="text-2xs text-slate-400 mt-0.5">
-                JPEG, PNG, or WebP up to 5 MB. Stored securely on Cloudinary CDN.
+              <p className="text-xs text-slate-400 mt-0.5">
+                JPG, PNG or WebP · Max 5 MB
               </p>
 
               <div className="mt-2.5 flex items-center gap-2">
@@ -285,16 +251,16 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
                   className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition-colors flex items-center gap-1.5"
                 >
                   <Upload className="w-3.5 h-3.5" />
-                  {selectedFile ? 'Change photo' : 'Upload photo'}
+                  <span>{selectedFile ? 'Change Photo' : 'Upload Photo'}</span>
                 </button>
 
                 {selectedFile && (
                   <button
                     type="button"
                     onClick={handleRemovePhoto}
-                    className="px-2.5 py-1.5 rounded-lg text-2xs text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition-colors"
+                    className="px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition-colors"
                   >
-                    Remove selection
+                    Remove
                   </button>
                 )}
               </div>
@@ -314,7 +280,7 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Priya Patel"
                 required
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 placeholder-slate-600 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-blue-500 placeholder-slate-600 transition-colors"
               />
             </div>
 
@@ -324,8 +290,8 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
               <input
                 type="text"
                 disabled
-                value={mode === 'edit' ? officer?.officerId || '' : 'Auto-generated by Gateway'}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/60 border border-slate-800/80 text-slate-400 text-sm font-mono cursor-not-allowed"
+                value={mode === 'edit' ? officer?.officerId || '' : 'Auto-generated'}
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/60 border border-slate-800/80 text-slate-500 text-sm font-mono cursor-not-allowed"
               />
             </div>
 
@@ -340,7 +306,7 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
                 onChange={(e) => setBadgeNumber(e.target.value)}
                 placeholder="e.g. DL-IND-9012"
                 required
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-indigo-500 placeholder-slate-600 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-blue-500 placeholder-slate-600 transition-colors"
               />
             </div>
 
@@ -355,61 +321,59 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. priya@nirikshan.gov.in"
                 required
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 placeholder-slate-600 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-blue-500 placeholder-slate-600 transition-colors"
               />
             </div>
 
-            {/* Jurisdiction Zone */}
+            {/* Region */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-300">Jurisdiction Division</label>
+              <label className="text-xs font-medium text-slate-300">
+                Region <span className="text-rose-400">*</span>
+              </label>
               <select
                 value={jurisdictionZone}
                 onChange={(e) => setJurisdictionZone(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
               >
-                {JURISDICTION_OPTIONS.map((zone) => (
-                  <option key={zone} value={zone} className="bg-slate-900 text-slate-200">
-                    {zone}
+                {REGION_OPTIONS.map((r) => (
+                  <option key={r.value} value={r.value} className="bg-slate-900 text-slate-200">
+                    {r.label}
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Authorized Role */}
+            {/* Role */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-300">Authorized Role</label>
+              <label className="text-xs font-medium text-slate-300">
+                Role <span className="text-rose-400">*</span>
+              </label>
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as Role)}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
               >
-                <option value="OFFICER" className="bg-slate-900 text-slate-200">
-                  OFFICER (Field Inspector)
-                </option>
-                <option value="SUPERVISOR" className="bg-slate-900 text-slate-200">
-                  SUPERVISOR (Zonal Supervisor)
-                </option>
-                <option value="ADMIN" className="bg-slate-900 text-slate-200">
-                  ADMIN (System Administrator)
-                </option>
+                <option value="OFFICER" className="bg-slate-900 text-slate-200">Officer</option>
+                <option value="SUPERVISOR" className="bg-slate-900 text-slate-200">Supervisor</option>
+                <option value="ADMIN" className="bg-slate-900 text-slate-200">Admin</option>
               </select>
             </div>
           </div>
 
-          {/* Temporary PIN Section (Create Mode Only) */}
+          {/* Temporary Access PIN (Create Mode Only) */}
           {mode === 'create' && (
-            <div className="p-4 rounded-xl bg-indigo-950/20 border border-indigo-900/40 space-y-2.5">
+            <div className="p-4 rounded-xl bg-[#0E1522] border border-slate-800 space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-indigo-200">
-                  Temporary 6-Digit Access PIN <span className="text-rose-400">*</span>
+                <label className="text-xs font-semibold text-slate-200">
+                  Temporary Access PIN <span className="text-rose-400">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={generateRandomPin}
-                  className="text-2xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-medium transition-colors"
+                  className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1 font-medium transition-colors"
                 >
                   <Shuffle className="w-3 h-3" />
-                  Generate Random
+                  <span>Generate</span>
                 </button>
               </div>
 
@@ -421,7 +385,7 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
                   placeholder="6-digit numeric PIN"
                   required
-                  className="w-full px-3.5 py-2 pr-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-mono tracking-widest focus:outline-none focus:border-indigo-500 placeholder-slate-600 transition-colors"
+                  className="w-full px-3.5 py-2 pr-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-mono tracking-widest focus:outline-none focus:border-blue-500 placeholder-slate-600 transition-colors"
                 />
                 <button
                   type="button"
@@ -432,8 +396,8 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
                 </button>
               </div>
 
-              <p className="text-2xs text-slate-400">
-                A temporary credential will be hashed. The officer will be prompted to replace this PIN immediately upon their first login.
+              <p className="text-xs text-slate-400">
+                The officer must change this PIN after first login.
               </p>
             </div>
           )}
@@ -451,19 +415,15 @@ export const OfficerFormModal: React.FC<OfficerFormModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-2"
+              className="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
             >
-              {isSubmitting ? (
-                <>
-                  <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  {mode === 'create' ? 'Registering...' : 'Saving...'}
-                </>
-              ) : (
-                <>
-                  <Check className="w-4 h-4" />
-                  {mode === 'create' ? 'Register Officer' : 'Save Changes'}
-                </>
-              )}
+              {isSubmitting
+                ? mode === 'create'
+                  ? 'Registering...'
+                  : 'Saving...'
+                : mode === 'create'
+                ? 'Register Officer'
+                : 'Save Changes'}
             </button>
           </div>
         </form>

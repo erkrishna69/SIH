@@ -81,7 +81,7 @@ export const AuditPage: React.FC = () => {
               {logs.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-5 py-8 text-center text-sm text-slate-500">
-                    No security audit logs recorded yet.
+                    No audit logs recorded.
                   </td>
                 </tr>
               ) : (

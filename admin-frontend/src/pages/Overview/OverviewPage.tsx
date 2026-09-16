@@ -75,7 +75,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
           </button>
           <button
             onClick={() => setIsAssignModalOpen(true)}
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 text-xs font-semibold shadow-sm transition-colors"
+            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold shadow-sm transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Assign Inspection</span>
@@ -98,13 +98,13 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
           icon={ClipboardList}
         />
         <KpiCard
-          title="Completed Audits"
+          title="Completed Inspections"
           value={kpis.completedTotalCount}
           subtitle="Verified on site"
           icon={CheckCircle2}
         />
         <KpiCard
-          title="Critical Hazards"
+          title="Active Violations"
           value={kpis.criticalHazardsCount}
           subtitle="Remediation pending"
           icon={AlertTriangle}
@@ -127,13 +127,13 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed mb-4">
-              Active mobile terminals currently connected to the live gateway.
+              Field officers currently active and available for duty.
             </p>
             <button
               onClick={() => setActiveTab('officers')}
               className="w-full flex items-center justify-between px-3.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors"
             >
-              <span>View Officer Roster</span>
+              <span>View Field Officers</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -141,17 +141,17 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
           {/* Quick Assign Banner */}
           <div className="bg-[#161F30] border border-slate-700/60 text-white rounded-xl p-5 shadow-sm">
             <h3 className="text-sm font-semibold mb-1 text-white">
-              Surprise Inspection Dispatch
+              Assign Inspection Duty
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed mb-4">
-              Directly assign an inspection duty. Geofencing ensures officer presence within 150m.
+              Schedule or dispatch an inspection duty to registered field officers.
             </p>
             <button
               onClick={() => setIsAssignModalOpen(true)}
-              className="w-full flex items-center justify-center space-x-1.5 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-950 text-xs font-semibold transition-colors shadow-sm"
+              className="w-full flex items-center justify-center space-x-1.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>Assign New Duty</span>
+              <span>Assign Inspection</span>
             </button>
           </div>
         </div>
@@ -161,10 +161,10 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ setActiveTab }) => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold text-white">
-                Audit Stream
+                Recent Activity
               </h3>
               <p className="text-xs text-slate-400">
-                Recent security logs, duty assignments, and hazard reports
+                System logs, duty assignments, and violation reports
               </p>
             </div>
             <button

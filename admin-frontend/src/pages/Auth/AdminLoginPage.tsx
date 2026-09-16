@@ -52,14 +52,14 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
       <div className="w-full max-w-sm bg-[#111827] border border-slate-800 rounded-xl p-8 shadow-2xl">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 text-white mb-3">
-            <Shield className="w-6 h-6" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#0B0F17] border border-slate-800 p-2 mb-3 shadow-inner">
+            <img src="/favicon.png" alt="NIRIKSHAN" className="w-8 h-8 rounded-lg object-contain" />
           </div>
           <h1 className="text-xl font-bold text-white">
             Nirikshan Admin
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Director General Command Portal
+            Sign in to access admin portal
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
                 value={officerId}
                 onChange={(e) => setOfficerId(e.target.value)}
                 placeholder="ADMIN-2026-001"
-                className="w-full pl-9 pr-3 py-2 bg-[#0B0F17] border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-slate-500 placeholder-slate-500"
+                className="w-full pl-9 pr-3 py-2 bg-[#0B0F17] border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-blue-500 placeholder-slate-500"
                 required
               />
             </div>
@@ -106,7 +106,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
                 onChange={(e) => setPin(e.target.value)}
                 placeholder="123456"
                 maxLength={8}
-                className="w-full pl-9 pr-3 py-2 bg-[#0B0F17] border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-slate-500 placeholder-slate-500"
+                className="w-full pl-9 pr-3 py-2 bg-[#0B0F17] border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-blue-500 placeholder-slate-500"
                 required
               />
             </div>
@@ -115,7 +115,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-semibold text-sm shadow-sm transition-colors duration-150 disabled:opacity-60"
+            className="w-full py-2.5 px-4 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-medium text-sm shadow-sm transition-colors duration-150 disabled:opacity-60"
           >
             {isLoading ? 'Signing in...' : 'Sign In'}
           </button>

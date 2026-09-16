@@ -153,17 +153,24 @@ export const CctvPage: React.FC = () => {
   const unstableCount = cameras.filter((c) => c.status === 'UNSTABLE').length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-      {/* Top Header & Facility Bar */}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fadeIn">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-bold text-white">
+          Live CCTV
+        </h2>
+      </div>
+
+      {/* Facility Selector Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         {/* Left: Facility Selector */}
         <div>
-          <span className="text-xs font-medium text-slate-400 block mb-1">Facility</span>
+          <span className="text-xs font-medium text-slate-400 block mb-1">Facility:</span>
           <div className="relative inline-block">
             <select
               value={selectedFacilityCode}
               onChange={(e) => setSelectedFacilityCode(e.target.value)}
-              className="appearance-none bg-slate-900 border border-slate-700 hover:border-slate-600 text-white font-medium text-base rounded-lg pl-3.5 pr-10 py-2 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+              className="appearance-none bg-slate-900 border border-slate-700 hover:border-slate-600 text-white font-medium text-sm rounded-lg pl-3.5 pr-10 py-2 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
             >
               {facilities.map((fac) => (
                 <option key={fac.code} value={fac.code}>

@@ -26,6 +26,7 @@ export const OfficersPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL'); // 'ALL' | 'ACTIVE' | 'DEACTIVATED'
+  const [regionFilter, setRegionFilter] = useState<string>('ALL');
 
   // Modal states
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
@@ -61,6 +62,18 @@ export const OfficersPage: React.FC = () => {
     fetchOfficers();
   }, []);
 
+  const formatRegion = (zone?: string): string => {
+    if (!zone) return '—';
+    const z = zone.toLowerCase();
+    if (z.includes('north')) return 'North';
+    if (z.includes('central') && !z.includes('hq')) return 'Central';
+    if (z.includes('south')) return 'South';
+    if (z.includes('east')) return 'East';
+    if (z.includes('west')) return 'West';
+    if (z.includes('hq')) return 'HQ';
+    return zone;
+  };
+
   // Filtered officers list
   const filteredOfficers = useMemo(() => {
     return officers.filter((officer) => {
@@ -91,9 +104,17 @@ export const OfficersPage: React.FC = () => {
         return false;
       }
 
+      // Region filter
+      if (regionFilter !== 'ALL') {
+        const regionFormatted = formatRegion(officer.jurisdictionZone).toLowerCase();
+        if (regionFormatted !== regionFilter.toLowerCase()) {
+          return false;
+        }
+      }
+
       return true;
     });
-  }, [officers, searchQuery, roleFilter, statusFilter]);
+  }, [officers, searchQuery, roleFilter, statusFilter, regionFilter]);
 
   // Handlers for modal actions
   const handleOpenCreateModal = () => {
@@ -220,7 +241,7 @@ export const OfficersPage: React.FC = () => {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 cursor-pointer"
+              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
             >
               <option value="ALL">All</option>
               <option value="OFFICER">Officer</option>
@@ -235,11 +256,29 @@ export const OfficersPage: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 cursor-pointer"
+              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
             >
               <option value="ALL">All</option>
               <option value="ACTIVE">Active</option>
               <option value="DEACTIVATED">Deactivated</option>
+            </select>
+          </div>
+
+          {/* Region Filter */}
+          <div className="flex items-center space-x-2">
+            <span className="text-xs font-medium text-slate-400">Region:</span>
+            <select
+              value={regionFilter}
+              onChange={(e) => setRegionFilter(e.target.value)}
+              className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
+            >
+              <option value="ALL">All</option>
+              <option value="North">North</option>
+              <option value="Central">Central</option>
+              <option value="South">South</option>
+              <option value="East">East</option>
+              <option value="West">West</option>
+              <option value="HQ">HQ</option>
             </select>
           </div>
         </div>
@@ -264,7 +303,7 @@ export const OfficersPage: React.FC = () => {
               {filteredOfficers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-5 py-12 text-center text-sm text-slate-500">
-                    {searchQuery || roleFilter !== 'ALL' || statusFilter !== 'ALL'
+                    {searchQuery || roleFilter !== 'ALL' || statusFilter !== 'ALL' || regionFilter !== 'ALL'
                       ? 'No officers match your search.'
                       : 'No officers found.'}
                   </td>
@@ -304,9 +343,9 @@ export const OfficersPage: React.FC = () => {
                         {officer.officerId}
                       </td>
 
-                      {/* Region (formerly Jurisdiction Zone) */}
+                      {/* Region */}
                       <td className="px-5 py-3.5 text-xs text-slate-300">
-                        {officer.jurisdictionZone || '—'}
+                        {formatRegion(officer.jurisdictionZone)}
                       </td>
 
                       {/* Role */}

@@ -28,15 +28,15 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
         </button>
 
         {/* Header */}
-        <div className="w-12 h-12 mx-auto rounded-xl bg-indigo-600/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-3">
+        <div className="w-12 h-12 mx-auto rounded-xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-3">
           <QrCode className="w-6 h-6" />
         </div>
 
         <h3 className="text-base font-bold text-white tracking-wide">
-          Official Premises QR Token
+          Facility QR Code
         </h3>
         <p className="text-xs text-slate-400 mt-0.5">
-          Scan this on-site to verify physical officer presence
+          Scan on-site to verify officer presence
         </p>
 
         {/* QR Code Container */}
@@ -59,7 +59,7 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
             <span>{facility.address}</span>
           </p>
           <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-800/80">
-            <span>Category: <strong className="text-indigo-400">{facility.category}</strong></span>
+            <span>Category: <strong className="text-blue-400">{facility.category}</strong></span>
             <span>Geofence: <strong className="text-emerald-400">{facility.radiusMeters}m</strong></span>
           </div>
         </div>
@@ -67,7 +67,7 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
         {/* Verification Info */}
         <div className="mb-4 flex items-center justify-center space-x-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 py-1.5 px-3 rounded-lg">
           <ShieldCheck className="w-4 h-4 flex-shrink-0" />
-          <span>Cryptographically signed by MoSJE Central Registry</span>
+          <span>Official Facility Token</span>
         </div>
 
         {/* Actions */}
@@ -77,7 +77,7 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
             download={`QR_${facility.facilityCode}.png`}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors"
+            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download</span>
@@ -85,7 +85,7 @@ export const FacilityQrModal: React.FC<FacilityQrModalProps> = ({ facility, onCl
           <button
             type="button"
             onClick={handlePrint}
-            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors shadow-sm"
+            className="flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors shadow-sm"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Sticker</span>

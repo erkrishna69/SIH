@@ -95,7 +95,7 @@ export const FacilitiesPage: React.FC = () => {
           <Search className="w-4 h-4 text-slate-500" />
           <input
             type="text"
-            placeholder="Search facility name, code, or address..."
+            placeholder="Search facilities..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
@@ -109,7 +109,7 @@ export const FacilitiesPage: React.FC = () => {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500"
+            className="bg-[#0B0F17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
           >
             <option value="ALL">All Categories</option>
             {categories.map((cat) => (
@@ -127,20 +127,19 @@ export const FacilitiesPage: React.FC = () => {
           <table className="w-full text-left text-sm">
             <thead className="bg-[#0E1522] text-xs text-slate-400 font-medium border-b border-slate-800">
               <tr>
-                <th className="px-5 py-3">Facility Code</th>
-                <th className="px-5 py-3">Premises Name</th>
+                <th className="px-5 py-3">Code</th>
+                <th className="px-5 py-3">Facility</th>
                 <th className="px-5 py-3">Category</th>
-                <th className="px-5 py-3">Zone</th>
+                <th className="px-5 py-3">Region</th>
                 <th className="px-5 py-3">Coordinates</th>
-                <th className="px-5 py-3">Radius</th>
                 <th className="px-5 py-3">Status</th>
-                <th className="px-5 py-3">QR Token</th>
+                <th className="px-5 py-3">QR Code</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/80">
               {facilities.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-5 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={7} className="px-5 py-8 text-center text-sm text-slate-500">
                     No facilities found.
                   </td>
                 </tr>
@@ -161,19 +160,16 @@ export const FacilitiesPage: React.FC = () => {
                           {fac.category}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-400">
-                        {fac.jurisdictionZone}
+                      <td className="px-5 py-3.5 text-xs text-slate-300">
+                        {fac.jurisdictionZone || '—'}
                       </td>
                       <td className="px-5 py-3.5 text-xs text-slate-400">
-                        <div className="flex items-center space-x-1">
+                        <div className="flex items-center space-x-1 font-mono">
                           <MapPin className="w-3.5 h-3.5 text-slate-500 flex-shrink-0" />
                           <span>
                             {coords[1].toFixed(4)}, {coords[0].toFixed(4)}
                           </span>
                         </div>
-                      </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-400">
-                        {fac.radiusMeters}m
                       </td>
                       <td className="px-5 py-3.5">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">

@@ -57,11 +57,8 @@ export const ViolationsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-white">
-            Safety Violations
+            Violations
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Reported field infractions requiring remediation and tracking
-          </p>
         </div>
 
         <button
@@ -116,7 +113,7 @@ export const ViolationsPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {violations.length === 0 ? (
           <div className="col-span-full bg-[#111827] border border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
-            No safety violations found.
+            No violations recorded.
           </div>
         ) : (
           violations.map((violation) => {
@@ -135,7 +132,7 @@ export const ViolationsPage: React.FC = () => {
                           : 'bg-slate-800 text-slate-300 border border-slate-700'
                       }`}
                     >
-                      {violation.severity} Severity
+                      {violation.severity}
                     </span>
                     <StatusBadge status={violation.status} />
                   </div>
@@ -165,7 +162,7 @@ export const ViolationsPage: React.FC = () => {
                         setSelectedViolation(violation);
                         setNewStatus('RESOLVED');
                       }}
-                      className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white hover:bg-slate-200 text-slate-950 transition-colors flex items-center space-x-1"
+                      className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors flex items-center space-x-1"
                     >
                       <Wrench className="w-3.5 h-3.5" />
                       <span>Update</span>
@@ -197,12 +194,12 @@ export const ViolationsPage: React.FC = () => {
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value as ViolationStatus)}
-                  className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2 text-sm text-slate-100 focus:outline-none focus:border-slate-500"
+                  className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 >
-                  <option value="ASSIGNED">Assigned to Technician</option>
-                  <option value="IN_PROGRESS">In Progress / Under Repair</option>
-                  <option value="RESOLVED">Resolved / Remediated</option>
-                  <option value="CLOSED">Closed & Verified</option>
+                  <option value="ASSIGNED">Assigned</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="RESOLVED">Resolved</option>
+                  <option value="CLOSED">Closed</option>
                 </select>
               </div>
 
@@ -215,7 +212,7 @@ export const ViolationsPage: React.FC = () => {
                   onChange={(e) => setRepairNotes(e.target.value)}
                   placeholder="e.g. Defective wiring replaced with certified conduit."
                   rows={3}
-                  className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2 text-sm text-slate-100 focus:outline-none focus:border-slate-500 placeholder-slate-500"
+                  className="w-full bg-[#0B0F17] border border-slate-700 rounded-lg p-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500 placeholder-slate-500"
                 />
               </div>
 
@@ -230,7 +227,7 @@ export const ViolationsPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-4 py-1.5 text-xs font-bold rounded-lg bg-white hover:bg-slate-200 text-slate-950 shadow-sm transition-colors"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-blue-700 hover:bg-blue-600 text-white shadow-sm transition-colors"
                 >
                   {isUpdating ? 'Updating...' : 'Save Status'}
                 </button>

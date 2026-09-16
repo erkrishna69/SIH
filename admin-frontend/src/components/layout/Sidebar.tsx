@@ -40,7 +40,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: AlertTriangle,
       count: urgentAlertsCount > 0 ? urgentAlertsCount : undefined,
     },
-    { id: 'officers', label: 'Officers', icon: Users },
+    { id: 'officers', label: 'Field Officers', icon: Users },
     { id: 'audit', label: 'Audit Trail', icon: ShieldCheck },
   ];
 
@@ -71,18 +71,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => setActiveTab(item.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-white text-slate-950 font-semibold shadow-sm'
+                    ? 'bg-blue-700 text-white font-semibold shadow-sm'
                     : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
                 }`}
               >
                 <div className="flex items-center space-x-3">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </div>
                 {item.count !== undefined && (
                   <span
                     className={`px-1.5 py-0.5 text-xs font-semibold rounded-full ${
-                      isActive ? 'bg-slate-950 text-white' : 'bg-slate-800 text-slate-200 border border-slate-700'
+                      isActive ? 'bg-white text-blue-900' : 'bg-slate-800 text-slate-200 border border-slate-700'
                     }`}
                   >
                     {item.count}
