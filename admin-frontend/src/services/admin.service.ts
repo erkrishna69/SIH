@@ -157,7 +157,8 @@ export class AdminService {
   static async assignInspection(data: {
     facilityId: string;
     inspectorId: string;
-    scheduledDate: string;
+    scheduledDate?: string;
+    autoAssignSlot?: boolean;
     priority: Priority;
     notes?: string;
   }) {
