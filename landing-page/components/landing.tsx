@@ -6,6 +6,9 @@ import InteractiveJourney from './InteractiveJourney';
 import OperationalComparison from './OperationalComparison';
 import TechnologySection from './technology';
 import FAQ from './faq';
+import { DotPattern } from '@/components/ui/dot-pattern';
+import { cn } from '@/lib/utils';
+import Link from 'next/link';
 import {
   LINKS,
   problems,
@@ -60,6 +63,13 @@ export default function Landing() {
             <a href="#faq" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               FAQ
             </a>
+            <Link
+              href="/demo"
+              className="nav-item text-blue-600 font-semibold"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              UI Demo
+            </Link>
           </nav>
 
           {/* Header Action Buttons */}
@@ -105,8 +115,18 @@ export default function Landing() {
 
       <main>
         {/* 2. Hero Section */}
-        <section className="hero-section">
-          <div className="container hero-layout-grid">
+        <section className="hero-section relative overflow-hidden">
+          <DotPattern
+            width={24}
+            height={24}
+            cx={2}
+            cy={2}
+            cr={1.5}
+            className={cn(
+              "absolute inset-0 h-full w-full fill-slate-400/40 [mask-image:radial-gradient(750px_circle_at_center,white,transparent)] pointer-events-none",
+            )}
+          />
+          <div className="container hero-layout-grid relative z-10">
             {/* Left Column: Mission Statement & Actions */}
             <div className="hero-copy-col">
               <div className="eyebrow-label">
@@ -228,8 +248,16 @@ export default function Landing() {
         <FAQ />
 
         {/* 11. Final Call to Action & Distribution */}
-        <section className="section-pad section-cta">
-          <div className="container cta-container">
+        <section className="section-pad section-cta relative overflow-hidden">
+          <DotPattern
+            width={20}
+            height={20}
+            cx={2}
+            cy={2}
+            cr={1.2}
+            className="absolute inset-0 h-full w-full fill-white/10 [mask-image:radial-gradient(600px_circle_at_center,white,transparent)] pointer-events-none"
+          />
+          <div className="container cta-container relative z-10">
             <div className="cta-content-grid">
               <div className="cta-left">
                 <div className="eyebrow-label text-slate-400">READY TO UPGRADE</div>

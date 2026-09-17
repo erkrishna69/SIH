@@ -346,6 +346,8 @@ button {
   padding: 72px 0 88px;
   background-color: var(--bg);
   border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
 }
 
 @media (max-width: 1024px) {
@@ -1463,6 +1465,8 @@ button {
 .section-cta {
   background-color: var(--bg-dark);
   color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
 }
 
 .cta-content-grid {
