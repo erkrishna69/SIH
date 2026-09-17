@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import LiveTelemetryTicker from './LiveTelemetryTicker';
 import HeroPreview from './HeroPreview';
 import WorkflowStepper from './workflow-stepper';
-import AppWalkthrough from './app-walkthrough';
+import InteractiveJourney from './InteractiveJourney';
+import OperationalComparison from './OperationalComparison';
 import TechnologySection from './technology';
 import FAQ from './faq';
 import {
@@ -40,16 +42,16 @@ export default function Landing() {
             </div>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Navigation Links */}
           <nav className={`nav-menu ${mobileMenuOpen ? 'nav-mobile-active' : ''}`}>
             <a href="#problem" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               Problem
             </a>
             <a href="#how-it-works" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              How it works
+              How It Works
             </a>
-            <a href="#capabilities" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              Capabilities
+            <a href="#journey" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
+              Field Journey
             </a>
             <a href="#technology" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               Technology
@@ -103,11 +105,14 @@ export default function Landing() {
         </div>
       </header>
 
+      {/* 2. Live Technical Telemetry Bar */}
+      <LiveTelemetryTicker />
+
       <main>
-        {/* 2. Authoritative Hero Section */}
+        {/* 3. Authoritative Hero Section */}
         <section className="hero-section">
           <div className="container hero-layout-grid">
-            {/* Left Hero Column */}
+            {/* Left Column: Mission Statement & Actions */}
             <div className="hero-copy-col">
               <div className="eyebrow-label">
                 <span className="eyebrow-dot" />
@@ -119,7 +124,7 @@ export default function Landing() {
               </h1>
 
               <p className="hero-lead">
-                NIRIKSHAN provides field inspectors, administrators, and state oversight teams with a standardized, evidence-backed inspection system featuring dual-factor geo-presence verification and real-time statutory scoring.
+                NIRIKSHAN provides field inspectors, administrators, and state oversight teams with a standardized, evidence-backed inspection platform featuring dual-factor geo-presence verification and real-time statutory scoring.
               </p>
 
               <div className="hero-cta-group">
@@ -135,12 +140,12 @@ export default function Landing() {
                   </svg>
                 </a>
 
-                <a href="#how-it-works" className="btn btn-secondary">
-                  Explore how it works →
+                <a href="#journey" className="btn btn-secondary">
+                  Experience Field Journey →
                 </a>
               </div>
 
-              {/* Technical Feature Badges */}
+              {/* Technical Badges */}
               <div className="hero-specs-strip">
                 <div className="spec-pill">
                   <span className="spec-dot" />
@@ -157,14 +162,14 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Right Hero Column: Real-World Operational Preview */}
+            {/* Right Column: Interactive Multi-Tab Operational Console */}
             <div className="hero-visual-col">
               <HeroPreview />
             </div>
           </div>
         </section>
 
-        {/* 3. The Problem — Editorial / Enterprise Analysis */}
+        {/* 4. The Problem — Editorial / Enterprise Analysis */}
         <section id="problem" className="section-pad section-problem">
           <div className="container">
             <div className="problem-editorial-header">
@@ -189,7 +194,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 4. How NIRIKSHAN Works — Process Timeline */}
+        {/* 5. How NIRIKSHAN Works — Process Timeline */}
         <section id="how-it-works" className="section-pad section-how">
           <div className="container">
             <div className="section-header text-center">
@@ -204,13 +209,16 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 5. Capabilities / Product Features */}
-        <AppWalkthrough />
+        {/* 6. Living Field Journey Simulator */}
+        <InteractiveJourney />
 
-        {/* 6. Trust, Security & Technology Architecture */}
+        {/* 7. Operational Transformation Comparison */}
+        <OperationalComparison />
+
+        {/* 8. Trust, Security & Technology Architecture */}
         <TechnologySection />
 
-        {/* 7. Measurable Outcomes / Impact */}
+        {/* 9. Measurable Outcomes / Impact */}
         <section id="outcomes" className="section-pad section-outcomes">
           <div className="container">
             <div className="section-header">
@@ -233,10 +241,10 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 8. Frequently Asked Questions */}
+        {/* 10. Frequently Asked Questions */}
         <FAQ />
 
-        {/* 9. Final Call to Action & Deployment */}
+        {/* 11. Final Call to Action & Distribution */}
         <section className="section-pad section-cta">
           <div className="container cta-container">
             <div className="cta-content-grid">
@@ -292,7 +300,7 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* 10. Enterprise Footer */}
+      {/* 12. Enterprise Footer */}
       <footer className="site-footer">
         <div className="container">
           <div className="footer-top-grid">
@@ -311,7 +319,7 @@ export default function Landing() {
               <ul className="footer-links-list">
                 <li><a href="#problem">Problem Analysis</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#capabilities">Platform Capabilities</a></li>
+                <li><a href="#journey">Operational Journey</a></li>
                 <li><a href="#technology">Security Architecture</a></li>
                 <li><a href="#outcomes">Operational Outcomes</a></li>
               </ul>

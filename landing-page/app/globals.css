@@ -1649,3 +1649,1122 @@ button {
   font-size: 11px;
   color: #10B981;
 }
+
+/* --------------------------------------------------------------------------
+   12. LIVE TECHNICAL TELEMETRY TICKER
+   -------------------------------------------------------------------------- */
+.telemetry-bar-shell {
+  background-color: #090D16;
+  color: #E2E8F0;
+  border-bottom: 1px solid #1E293B;
+  font-size: 12px;
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.telemetry-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.telemetry-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background-color: #1E293B;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #334155;
+}
+
+.telemetry-ping {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10B981;
+  animation: pingPulse 2s infinite;
+}
+
+.telemetry-badge-text {
+  font-size: 10px;
+  font-weight: 700;
+  color: #10B981;
+  letter-spacing: 0.06em;
+}
+
+.telemetry-time {
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+.telemetry-marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.telemetry-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  animation: tickerScroll 38s linear infinite;
+}
+
+.telemetry-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.telemetry-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.telemetry-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: #60A5FA;
+  background-color: rgba(37, 99, 235, 0.18);
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+.telemetry-val {
+  color: #CBD5E1;
+  font-family: var(--font-sans);
+}
+
+.telemetry-divider {
+  color: #475569;
+  margin-left: 12px;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes pingPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+/* --------------------------------------------------------------------------
+   13. HERO PREVIEW CONSOLE: MULTI-TAB, CCTV OSD & GEO-RADAR
+   -------------------------------------------------------------------------- */
+.console-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #E2E8F0;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.console-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #475569;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.console-tab-btn:hover {
+  color: #0F172A;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.console-tab-btn.active {
+  color: #1D4ED8;
+  background-color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* CCTV Tab View */
+.cctv-tab-view {
+  padding: 0;
+}
+
+.cctv-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-color: #050811;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #1E293B;
+}
+
+.cctv-video-stream {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cctv-osd-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(11, 15, 25, 0.82);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 5;
+}
+
+.cctv-rec-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rec-dot-blinking {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #EF4444;
+  animation: blinkRec 1s step-end infinite;
+}
+
+@keyframes blinkRec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cctv-cam-title {
+  letter-spacing: 0.04em;
+}
+
+.cctv-osd-bottom {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(11, 15, 25, 0.82);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 5;
+}
+
+.cctv-cam-selector-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.cam-switch-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cam-switch-btn:hover {
+  border-color: #94A3B8;
+  background-color: #F8FAFC;
+}
+
+.cam-switch-btn.active {
+  border-color: #1D4ED8;
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  font-weight: 600;
+}
+
+/* Geo-Radar Tab View */
+.radar-tab-view {
+  padding: 0;
+}
+
+.radar-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .radar-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.radar-display-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  min-height: 270px;
+  background-color: #060B18;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px, 40px 40px, 40px 40px;
+}
+
+.radar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  pointer-events: none;
+}
+
+.radar-ring-1 {
+  width: 30%;
+  height: 30%;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.radar-ring-2 {
+  width: 60%;
+  height: 60%;
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.radar-ring-3 {
+  width: 90%;
+  height: 90%;
+  border-color: rgba(16, 185, 129, 0.45);
+  border-style: dashed;
+}
+
+.radar-sweep-beam {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 0;
+  left: 0;
+  transform-origin: 100% 100%;
+  background: conic-gradient(from 0deg at 100% 100%, rgba(59, 130, 246, 0.35) 0deg, rgba(59, 130, 246, 0) 55deg);
+  animation: radarSweep 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.radar-target-marker {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+}
+
+.target-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #3B82F6;
+  box-shadow: 0 0 10px #3B82F6;
+}
+
+.target-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: #93C5FD;
+  background: rgba(15, 23, 42, 0.85);
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.radar-officer-marker {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  top: 46%;
+  left: 55%;
+}
+
+.officer-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.officer-beacon-pulse {
+  position: absolute;
+  top: -5px;
+  left: 0px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #10B981;
+  animation: officerPulse 1.6s infinite;
+}
+
+@keyframes officerPulse {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.officer-tag {
+  font-size: 9px;
+  font-weight: 600;
+  color: #A7F3D0;
+  background: rgba(15, 23, 42, 0.85);
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.radar-boundary-label {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-size: 9px;
+  color: #10B981;
+  background: rgba(6, 11, 24, 0.85);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.radar-telemetry-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.telemetry-block-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 6px;
+}
+
+.telemetry-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 3px 0;
+}
+
+.t-lbl {
+  color: #64748B;
+}
+
+.t-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.radar-status-box {
+  margin-top: auto;
+  padding: 8px 10px;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #065F46;
+}
+
+/* --------------------------------------------------------------------------
+   14. INTERACTIVE OPERATIONAL JOURNEY (5 STAGES)
+   -------------------------------------------------------------------------- */
+.section-journey {
+  background-color: #FFFFFF;
+}
+
+.journey-stepper-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .journey-stepper-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .journey-stepper-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.journey-tab-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #E2E8F0;
+  background-color: #F8FAFC;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.journey-tab-btn:hover {
+  border-color: #CBD5E1;
+  background-color: #F1F5F9;
+}
+
+.journey-tab-btn.active {
+  border-color: #1D4ED8;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 6px -1px rgba(29, 78, 216, 0.08), 0 2px 4px -2px rgba(29, 78, 216, 0.08);
+}
+
+.journey-tab-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: #94A3B8;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.journey-tab-btn.active .journey-tab-num {
+  color: #1D4ED8;
+}
+
+.journey-tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.journey-tab-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.3;
+}
+
+.journey-tab-badge {
+  font-size: 9px;
+  font-weight: 600;
+  color: #64748B;
+  letter-spacing: 0.04em;
+}
+
+.journey-stage-display {
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  padding: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+  .journey-stage-display {
+    padding: 18px;
+  }
+}
+
+.journey-panel-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .journey-panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.journey-phase-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1D4ED8;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.journey-phase-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.journey-phase-desc {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.interactive-card {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-top-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 6px;
+}
+
+.officer-id-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.officer-avatar-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #1E293B;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hardware-binding-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.binding-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.feature-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.f-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bullet-check {
+  color: #059669;
+  font-weight: 700;
+}
+
+.journey-phone-frame {
+  width: min(290px, 100%);
+  margin: 0 auto;
+  background-color: #0B0F19;
+  border: 4px solid #1E293B;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.journey-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1E293B;
+  padding: 6px 12px;
+  color: #CBD5E1;
+}
+
+.journey-phone-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Stage 2 Radar Monitor */
+.radar-mini-monitor {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background-color: #060B18;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-concentric-circles {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 1px dashed rgba(59, 130, 246, 0.4);
+}
+
+.radar-sweep-mini {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(59, 130, 246, 0.3) 0deg, transparent 60deg);
+  animation: radarSweep 3s linear infinite;
+  pointer-events: none;
+}
+
+.radar-facility-center {
+  position: absolute;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.radar-officer-ping {
+  position: absolute;
+  top: 38%;
+  left: 58%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #10B981;
+  z-index: 5;
+}
+
+.ping-beacon {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid #10B981;
+  animation: officerPulse 1.5s infinite;
+}
+
+.radar-readout-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+/* Stage 3 Interactive Checklist Sandbox */
+.live-score-display {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.score-big-dial {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  color: #1D4ED8;
+}
+
+.score-val {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.score-base {
+  font-size: 13px;
+  color: #64748B;
+}
+
+.score-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.score-eval {
+  font-size: 12px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.score-note {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.interactive-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.interactive-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+}
+
+.item-cat {
+  font-size: 9px;
+  font-weight: 600;
+  color: #94A3B8;
+  letter-spacing: 0.04em;
+}
+
+.item-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.item-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.eval-pill-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.eval-pill-btn:hover {
+  border-color: #94A3B8;
+}
+
+.eval-pill-btn.pass.active {
+  background-color: #ECFDF5;
+  border-color: #059669;
+  color: #059669;
+  box-shadow: 0 1px 2px rgba(5, 150, 105, 0.15);
+}
+
+.eval-pill-btn.warn.active {
+  background-color: #FFFBEB;
+  border-color: #D97706;
+  color: #D97706;
+  box-shadow: 0 1px 2px rgba(217, 119, 6, 0.15);
+}
+
+.eval-pill-btn.fail.active {
+  background-color: #FEF2F2;
+  border-color: #DC2626;
+  color: #DC2626;
+  box-shadow: 0 1px 2px rgba(220, 38, 38, 0.15);
+}
+
+/* Stage 4 Cryptographic Seal */
+.manifest-seal-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  padding: 12px;
+  border-radius: 6px;
+  color: #065F46;
+}
+
+.seal-icon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.manifest-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+/* Stage 5 HQ Video & Stream */
+.hq-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hq-metric {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.realtime-alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.alert-ping-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #DC2626;
+  animation: pingPulse 1s infinite;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.journey-cctv-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-color: #0B0F19;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1E293B;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.journey-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.journey-video-overlay {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(11, 15, 25, 0.82);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   15. OPERATIONAL COMPARISON TABLE (Legacy Paper vs. NIRIKSHAN Platform)
+   -------------------------------------------------------------------------- */
+.section-comparison {
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.comparison-table-wrapper {
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.comparison-table-header {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.5fr;
+  gap: 16px;
+  padding: 14px 20px;
+  background-color: #0B0F19;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .comparison-table-header {
+    display: none;
+  }
+}
+
+.comparison-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.5fr;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #E2E8F0;
+  align-items: center;
+  font-size: 13px;
+  transition: background-color 0.15s ease;
+}
+
+.comparison-row:last-child {
+  border-bottom: none;
+}
+
+.comparison-row:hover {
+  background-color: #F8FAFC;
+}
+
+@media (max-width: 768px) {
+  .comparison-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+}
+
+.legacy-cross-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #64748B;
+  background-color: #FEF2F2;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #FEE2E2;
+  font-size: 12px;
+}
+
+.cross-icon {
+  color: #DC2626;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.nirikshan-check-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #0F172A;
+  background-color: #F0FDF4;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #DCFCE7;
+  font-size: 12px;
+}
+
+.check-icon {
+  color: #059669;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.comp-status-pill {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #059669;
+  background-color: #DCFCE7;
+  padding: 1px 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
