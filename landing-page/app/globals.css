@@ -344,10 +344,9 @@ button {
    -------------------------------------------------------------------------- */
 .hero-section {
   padding: 72px 0 88px;
-  background-color: var(--bg);
+  background-color: transparent;
   border-bottom: 1px solid var(--border-subtle);
   position: relative;
-  overflow: hidden;
 }
 
 @media (max-width: 1024px) {
@@ -841,7 +840,7 @@ button {
    4. THE PROBLEM SECTION (Editorial Presentation)
    -------------------------------------------------------------------------- */
 .section-problem {
-  background-color: var(--bg-subtle);
+  background-color: transparent;
 }
 
 .problem-editorial-header {
@@ -1222,7 +1221,7 @@ button {
    7. SECURITY & ARCHITECTURE SECTION
    -------------------------------------------------------------------------- */
 .section-tech-arch {
-  background-color: var(--bg-subtle);
+  background-color: transparent;
 }
 
 .security-grid {
@@ -2135,7 +2134,7 @@ button {
    14. INTERACTIVE OPERATIONAL JOURNEY (5 STAGES)
    -------------------------------------------------------------------------- */
 .section-journey {
-  background-color: #FFFFFF;
+  background-color: transparent;
 }
 
 .journey-stepper-tabs {
@@ -2661,7 +2660,7 @@ button {
    15. OPERATIONAL COMPARISON TABLE (Legacy Paper vs. NIRIKSHAN Platform)
    -------------------------------------------------------------------------- */
 .section-comparison {
-  background-color: #F8FAFC;
+  background-color: transparent;
   border-bottom: 1px solid #E2E8F0;
 }
 

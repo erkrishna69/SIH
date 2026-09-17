@@ -115,18 +115,8 @@ export default function Landing() {
 
       <main>
         {/* 2. Hero Section */}
-        <section className="hero-section relative overflow-hidden">
-          <DotPattern
-            width={24}
-            height={24}
-            cx={2}
-            cy={2}
-            cr={1.5}
-            className={cn(
-              "absolute inset-0 h-full w-full fill-slate-400/40 [mask-image:radial-gradient(750px_circle_at_center,white,transparent)] pointer-events-none",
-            )}
-          />
-          <div className="container hero-layout-grid relative z-10">
+        <section className="hero-section">
+          <div className="container hero-layout-grid">
             {/* Left Column: Mission Statement & Actions */}
             <div className="hero-copy-col">
               <div className="eyebrow-label">
