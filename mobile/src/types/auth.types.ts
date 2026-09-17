@@ -8,6 +8,11 @@ export interface OfficerProfile {
   badgeNumber: string;
   jurisdictionZone: string;
   role: OfficerRole;
+  // Optional fields from backend Login model
+  department?: string;
+  district?: string;
+  state?: string;
+  isActive?: boolean;
 }
 
 export interface LoginCredentials {

@@ -15,6 +15,7 @@ import { QuickAction } from './components/quick-action/quick-action';
 import { getDashboardMetrics, DashboardMetrics } from '../services/inspection.service';
 import { InspectionTaskData } from '../types/inspection.types';
 import { realtimeService } from '../services/realtime.service';
+import { ProfileScreen } from '../profile/ProfileScreen';
 
 export const DashboardScreen = ({
   officer,
@@ -126,6 +127,46 @@ export const DashboardScreen = ({
       onOpenScanner();
     }
   };
+
+  // Show the Profile screen overlay when the Profile bottom tab is active
+  if (bottomNavTab === 'profile') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+        {/* Bottom nav still visible on profile screen so user can switch back */}
+        <ProfileScreen officer={officer} />
+        <View style={styles.bottomNavBar}>
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => setBottomNavTab('dashboard')}
+            activeOpacity={0.7}
+          >
+            <AppIcon name="grid" size={17} color="#64748B" style={styles.navIcon} />
+            <Text style={styles.navLabel}>Dashboard</Text>
+          </TouchableOpacity>
+          <View style={styles.navDivider} />
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => setBottomNavTab('profile')}
+            activeOpacity={0.7}
+          >
+            <AppIcon name="user" size={17} color="#1D4ED8" style={styles.navIcon} />
+            <Text style={[styles.navLabel, styles.navLabelActive]}>Profile</Text>
+          </TouchableOpacity>
+        </View>
+        <LogoutConfirmationModal
+          visible={showLogoutModal}
+          officerName={officer.name}
+          officerId={officer.officerId}
+          onConfirmLogout={() => {
+            setShowLogoutModal(false);
+            if (onLogout) onLogout();
+          }}
+          onCancel={() => setShowLogoutModal(false)}
+        />
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>

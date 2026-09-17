@@ -100,7 +100,8 @@ class FastLocationService {
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000);
-      const res = await fetch('http://ip-api.com/json', { signal: controller.signal });
+      // NOTE: Using HTTPS — Android blocks cleartext http:// by default (Network Security Policy).
+      const res = await fetch('https://ip-api.com/json', { signal: controller.signal });
       clearTimeout(timeoutId);
       const data = await res.json();
       if (data && data.status === 'success' && data.lat && data.lon) {
@@ -117,14 +118,16 @@ class FastLocationService {
       }
     } catch (_) {}
 
-    // Default registered facility anchor if completely offline
+    // OFFLINE STATIC FALLBACK — only reached when GPS AND IP geolocation both fail.
+    // Backend MUST treat accuracy=9999 as "offline static fallback" and reject geofence
+    // calculations rather than silently using this coordinate for proximity checks.
     return {
       latitude: 28.55775,
       longitude: 77.37453,
-      accuracy: 25,
+      accuracy: 9999, // Sentinel value: indicates this is NOT a live GPS reading
       timestamp,
-      area: 'Okhla Phase III, South East Delhi',
-      source: 'DEVICE_BALANCED',
+      area: 'Offline — Location Unavailable',
+      source: 'DEVICE_BALANCED', // kept as DEVICE_BALANCED for API compatibility
     };
   }
 

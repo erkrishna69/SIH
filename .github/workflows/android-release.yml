@@ -108,8 +108,13 @@ jobs:
             echo "tag=$TAG_NAME" >> $GITHUB_OUTPUT
             echo "title=NIRIKSHAN Field Officer App $TAG_NAME" >> $GITHUB_OUTPUT
           else
-            echo "tag=v1.0.0" >> $GITHUB_OUTPUT
-            echo "title=NIRIKSHAN Field Officer App v1.0.0" >> $GITHUB_OUTPUT
+            # Branch push: generate a unique tag using run number + short SHA
+            # This prevents "Release already exists" errors on repeated branch pushes.
+            SHORT_SHA="${GITHUB_SHA::7}"
+            UNIQUE_TAG="v1.0.0-build.${{ github.run_number }}-${SHORT_SHA}"
+            BRANCH_NAME="${GITHUB_REF_NAME}"
+            echo "tag=${UNIQUE_TAG}" >> $GITHUB_OUTPUT
+            echo "title=NIRIKSHAN Field Officer App ${UNIQUE_TAG} (${BRANCH_NAME})" >> $GITHUB_OUTPUT
           fi
 
       - name: 🚀 Publish GitHub Release
