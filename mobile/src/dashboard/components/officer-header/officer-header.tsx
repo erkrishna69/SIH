@@ -6,7 +6,7 @@ import { OfficerHeaderProps } from './officer-header.types';
 
 const LOGO_IMAGE = require('../../../assets/logo.png');
 
-export const OfficerHeader = ({ officer, onEndDuty }: OfficerHeaderProps) => {
+export const OfficerHeader = ({ officer, onEndDuty, onPressProfile }: OfficerHeaderProps) => {
   const [imgError, setImgError] = React.useState(false);
 
   const getInitials = (fullName?: string): string => {
@@ -47,7 +47,11 @@ export const OfficerHeader = ({ officer, onEndDuty }: OfficerHeaderProps) => {
       </View>
 
       {/* 2. Officer Profile Floating Card */}
-      <View style={styles.profileCard}>
+      <TouchableOpacity
+        style={styles.profileCard}
+        onPress={onPressProfile}
+        activeOpacity={onPressProfile ? 0.75 : 1}
+      >
         <View style={styles.avatarCircle}>
           {avatarUrl && !imgError ? (
             <Image
@@ -72,7 +76,7 @@ export const OfficerHeader = ({ officer, onEndDuty }: OfficerHeaderProps) => {
             </Text>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };

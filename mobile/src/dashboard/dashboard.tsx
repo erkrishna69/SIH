@@ -12,6 +12,7 @@ import { TasksScreen } from '../tasks/tasks';
 import { CompletedScreen } from '../completed/completed';
 import { ViolationsScreen } from '../violations/violations';
 import { QuickAction } from './components/quick-action/quick-action';
+import { ProfileScreen } from '../profile/profile';
 import { getDashboardMetrics, DashboardMetrics } from '../services/inspection.service';
 import { InspectionTaskData } from '../types/inspection.types';
 import { realtimeService } from '../services/realtime.service';
@@ -131,61 +132,73 @@ export const DashboardScreen = ({
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
       <View style={styles.mainContainer}>
-        {/* 1. TOP BRANDING & OFFICER PROFILE CARD */}
-        <Animated.View style={getSectionAnimStyle(headerAnim)}>
-          <OfficerHeader
-            officer={officer}
-            onEndDuty={() => setShowLogoutModal(true)}
-          />
-        </Animated.View>
-
-        {/* 2. KPI METRICS ROW (3-Column Unified Card) */}
-        <Animated.View style={getSectionAnimStyle(statsAnim)}>
-          <MetricRow metrics={metrics} onSelectMetricTab={setActiveTab} />
-        </Animated.View>
-
-        {/* 3. SEGMENTED UNDERLINE TAB SWITCHER */}
-        <Animated.View style={getSectionAnimStyle(tabsAnim)}>
-          <TabSwitcher activeTab={activeTab} tabs={tabs} onTabChange={setActiveTab} />
-        </Animated.View>
-
-        {/* 4. PRESERVED TAB VIEW PANES */}
-        <Animated.View style={[{ flex: 1 }, getSectionAnimStyle(contentAnim)]}>
-          <View style={styles.tabContentWrapper}>
-            <View
-              style={[
-                styles.viewPane,
-                { display: activeTab === 'assigned' ? 'flex' : 'none' },
-              ]}
-            >
-              <TasksScreen
-                refreshTrigger={refreshTrigger}
-                onStartInspection={handleStartInspection}
+        {bottomNavTab === 'dashboard' ? (
+          <>
+            {/* 1. TOP BRANDING & OFFICER PROFILE CARD */}
+            <Animated.View style={getSectionAnimStyle(headerAnim)}>
+              <OfficerHeader
+                officer={officer}
+                onEndDuty={() => setShowLogoutModal(true)}
+                onPressProfile={() => setBottomNavTab('profile')}
               />
-            </View>
+            </Animated.View>
 
-            <View
-              style={[
-                styles.viewPane,
-                { display: activeTab === 'completed' ? 'flex' : 'none' },
-              ]}
-            >
-              <CompletedScreen />
-            </View>
+            {/* 2. KPI METRICS ROW (3-Column Unified Card) */}
+            <Animated.View style={getSectionAnimStyle(statsAnim)}>
+              <MetricRow metrics={metrics} onSelectMetricTab={setActiveTab} />
+            </Animated.View>
 
-            <View
-              style={[
-                styles.viewPane,
-                { display: activeTab === 'violations' ? 'flex' : 'none' },
-              ]}
-            >
-              <ViolationsScreen />
-            </View>
-          </View>
-        </Animated.View>
+            {/* 3. SEGMENTED UNDERLINE TAB SWITCHER */}
+            <Animated.View style={getSectionAnimStyle(tabsAnim)}>
+              <TabSwitcher activeTab={activeTab} tabs={tabs} onTabChange={setActiveTab} />
+            </Animated.View>
 
-        {/* 5. QUICK ON-SITE SCAN LAUNCHER */}
-        <QuickAction onScanOnSite={onOpenScanner || (() => {})} />
+            {/* 4. PRESERVED TAB VIEW PANES */}
+            <Animated.View style={[{ flex: 1 }, getSectionAnimStyle(contentAnim)]}>
+              <View style={styles.tabContentWrapper}>
+                <View
+                  style={[
+                    styles.viewPane,
+                    { display: activeTab === 'assigned' ? 'flex' : 'none' },
+                  ]}
+                >
+                  <TasksScreen
+                    refreshTrigger={refreshTrigger}
+                    onStartInspection={handleStartInspection}
+                  />
+                </View>
+
+                <View
+                  style={[
+                    styles.viewPane,
+                    { display: activeTab === 'completed' ? 'flex' : 'none' },
+                  ]}
+                >
+                  <CompletedScreen />
+                </View>
+
+                <View
+                  style={[
+                    styles.viewPane,
+                    { display: activeTab === 'violations' ? 'flex' : 'none' },
+                  ]}
+                >
+                  <ViolationsScreen />
+                </View>
+              </View>
+            </Animated.View>
+
+            {/* 5. QUICK ON-SITE SCAN LAUNCHER */}
+            <QuickAction onScanOnSite={onOpenScanner || (() => {})} />
+          </>
+        ) : (
+          <ProfileScreen
+            officer={officer}
+            metrics={metrics}
+            onLogout={() => setShowLogoutModal(true)}
+            onBackToDashboard={() => setBottomNavTab('dashboard')}
+          />
+        )}
 
         {/* 6. BOTTOM NAVIGATION BAR */}
         <View style={styles.bottomNavBar}>

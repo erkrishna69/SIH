@@ -185,6 +185,10 @@ OfficerSchema.pre('save', async function (next) {
   if (!this.isModified('pinHash')) {
     return next();
   }
+  // Defensive guard: if pinHash is already a bcrypt hash (e.g. $2a$, $2b$, $2y$), do not re-hash!
+  if (typeof this.pinHash === 'string' && /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(this.pinHash)) {
+    return next();
+  }
   const salt = await bcrypt.genSalt(10);
   this.pinHash = await bcrypt.hash(this.pinHash, salt);
   next();

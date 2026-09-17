@@ -7,7 +7,14 @@ export interface OfficerProfile {
   email: string;
   badgeNumber: string;
   jurisdictionZone: string;
+  allowedJurisdictions?: string[];
   role: OfficerRole;
+  dutyStatus?: string;
+  connectionStatus?: string;
+  lastSeenAt?: string;
+  lastLoginAt?: string;
+  mustChangePin?: boolean;
+  isActive?: boolean;
   avatar?: {
     url?: string | null;
     publicId?: string | null;

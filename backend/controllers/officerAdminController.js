@@ -591,9 +591,10 @@ exports.resetOfficerPin = async (request, reply) => {
       });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    officer.pinHash = await bcrypt.hash(newPin, salt);
+    // Set plaintext temporary PIN; Mongoose pre-save hook handles bcrypt hashing
+    officer.pinHash = String(newPin).trim();
     officer.mustChangePin = true;
+    officer.loginAttempts = 0; // Clear any failed login attempt lockouts
 
     await officer.save();
 
