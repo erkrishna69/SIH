@@ -1,12 +1,13 @@
 const adminController = require('../controllers/adminController');
 const officerAdminController = require('../controllers/officerAdminController');
-const { authenticate } = require('../middleware/auth.middleware');
-const { requireRole } = require('../middleware/requireRole.middleware');
+const { authenticateAdmin } = require('../middleware/authenticateAdmin.middleware');
 
 async function adminRoutes(fastify, options) {
-  // All administrative routes require JWT Authentication and ADMIN/SUPERVISOR role
-  fastify.addHook('preHandler', authenticate);
-  fastify.addHook('preHandler', requireRole(['ADMIN', 'SUPERVISOR']));
+  // All administrative routes require dedicated Admin JWT Authentication with MFA verification.
+  // IMPORTANT: Do NOT use the officer authenticate middleware here — admin tokens are signed
+  // with a separate ADMIN_JWT_SECRET and carry type: 'ADMIN_ACCESS'. Using officer middleware
+  // would cause signature verification failures and wrong model lookups.
+  fastify.addHook('preHandler', authenticateAdmin);
 
   fastify.get('/overview', adminController.getAdminOverview);
   fastify.get('/audit-logs', adminController.getAuditLogs);

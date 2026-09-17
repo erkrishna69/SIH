@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, StatusBar } from 'react-native';
 let LocationModule: any = null;
 try {
@@ -17,6 +17,8 @@ import { InspectionTaskData } from './src/types/inspection.types';
 import { verifyPresenceOnServer } from './src/services/inspection.service';
 import { showToast } from './src/utils/toast';
 import { fastLocationService } from './src/services/fastLocationService';
+import { getAuthToken, setAuthToken } from './src/config/api.config';
+import { apiFetch } from './src/services/api.client';
 
 export default function App() {
   const [officer, setOfficer] = useState<OfficerProfile | null>(null);
@@ -28,6 +30,8 @@ export default function App() {
     task: InspectionTaskData;
     verifiedData?: any;
   } | null>(null);
+  // true during the initial token restore check so we don't flash the login screen
+  const [isRestoringSession, setIsRestoringSession] = useState<boolean>(true);
 
   // Animated Verification Modal State
   const [verificationResult, setVerificationResult] = useState<{
@@ -36,6 +40,33 @@ export default function App() {
     facilityName: string;
     distanceMeters: number;
   } | null>(null);
+
+  // -----------------------------------------------------------------
+  // Restore officer session from AsyncStorage on app launch.
+  // Prevents officers from being forced to re-login after backgrounding.
+  // -----------------------------------------------------------------
+  useEffect(() => {
+    const restoreSession = async () => {
+      try {
+        const storedToken = await getAuthToken();
+        if (storedToken) {
+          // Validate the token by fetching the officer's own profile
+          const res = await apiFetch<any>('/auth/me');
+          if (res.success && res.officer) {
+            setOfficer(res.officer);
+          } else {
+            // Token is invalid/expired — clear it
+            await setAuthToken(null);
+          }
+        }
+      } catch (_) {
+        // Restoration failed — just show login screen
+      } finally {
+        setIsRestoringSession(false);
+      }
+    };
+    restoreSession();
+  }, []);
 
   const handleLoginSuccess = (profile: OfficerProfile) => {
     setPendingOfficer(profile);
@@ -47,7 +78,9 @@ export default function App() {
     setIsSecuringSession(false);
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    // Clear persisted token so the session is not restored on next launch
+    await setAuthToken(null);
     setOfficer(null);
     setPendingOfficer(null);
     setIsSecuringSession(false);
@@ -161,6 +194,13 @@ export default function App() {
       verifiedData,
     });
   };
+
+  // Show a blank white screen while the session restore check is running.
+  // This prevents the login screen from flashing before we know if the user
+  // has a valid persisted session.
+  if (isRestoringSession) {
+    return <View style={styles.container}><StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" /></View>;
+  }
 
   return (
     <View style={styles.container}>

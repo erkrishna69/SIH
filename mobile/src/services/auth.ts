@@ -25,7 +25,7 @@ export async function loginWithCredentials(credentials: LoginCredentials): Promi
     });
 
     if (res.success && res.token && res.officer) {
-      setAuthToken(res.token);
+      await setAuthToken(res.token);
       return {
         success: true,
         officer: res.officer,
@@ -60,7 +60,7 @@ export async function loginWithGoogle(emailToVerify?: string, idToken?: string):
     });
 
     if (res.success && res.token && res.officer) {
-      setAuthToken(res.token);
+      await setAuthToken(res.token);
       return {
         success: true,
         officer: res.officer,
