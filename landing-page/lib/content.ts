@@ -340,3 +340,27 @@ export const techStackData: TechItem[] = [
     specs: 'Geospatial indexing (2dsphere), encrypted audit logging, high-availability replication.',
   },
 ];
+
+// Backward compatibility exports for legacy imports
+export const impactCards = impactMetrics.map((m) => ({
+  title: m.label,
+  desc: m.description,
+}));
+
+export const technologyCards = techStackData.map((t, idx) => ({
+  id: String(idx),
+  category: t.layer,
+  primaryTech: t.tech,
+  capabilities: t.specs,
+  logo: 'react' as const,
+}));
+
+export const verificationItems = securityArchitecture.map((s) => ({
+  label: s.category,
+  value: s.standard,
+  icon: 'jwt' as const,
+}));
+
+export const techStack = techStackData;
+export const techSpecs = verificationItems;
+
