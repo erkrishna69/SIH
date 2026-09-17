@@ -1,16 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { Icon } from './icon';
-import FAQ from './faq';
+import React, { useState, useEffect } from 'react';
+import HeroPreview from './HeroPreview';
 import WorkflowStepper from './workflow-stepper';
-import TechnologySection from './technology';
 import AppWalkthrough from './app-walkthrough';
+import TechnologySection from './technology';
+import FAQ from './faq';
 import {
   LINKS,
   problems,
-  impactCards,
+  impactMetrics,
 } from '@/lib/content';
 
 export default function Landing() {
@@ -26,293 +25,266 @@ export default function Landing() {
   }, []);
 
   return (
-    <div>
-      {/* 1. Navbar */}
-      <header className={`nav-shell ${scrolled ? 'nav-scrolled' : ''}`}>
-        <div className="container nav">
-          <a href="#" className="nav-brand">
-            <img src="/favicon.png" alt="NIRIKSHAN" />
-            <span>NIRIKSHAN</span>
+    <div className="platform-shell">
+      {/* 1. Government-Grade Minimal Header */}
+      <header className={`site-header ${scrolled ? 'header-scrolled' : ''}`}>
+        <div className="container header-container">
+          {/* Brand / Emblem */}
+          <a href="#" className="brand-group" aria-label="NIRIKSHAN Home">
+            <div className="brand-badge-icon">
+              <img src="/favicon.png" alt="NIRIKSHAN Emblem" width="22" height="22" />
+            </div>
+            <div className="brand-labels">
+              <span className="brand-name">NIRIKSHAN</span>
+              <span className="brand-sub font-mono">DIGITAL INSPECTION INFRASTRUCTURE</span>
+            </div>
           </a>
 
-          <nav className={`nav-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-            <a href="#problem" onClick={() => setMobileMenuOpen(false)}>
+          {/* Desktop Navigation */}
+          <nav className={`nav-menu ${mobileMenuOpen ? 'nav-mobile-active' : ''}`}>
+            <a href="#problem" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               Problem
             </a>
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
+            <a href="#how-it-works" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               How it works
             </a>
-            <a href="#app-walkthrough" onClick={() => setMobileMenuOpen(false)}>
-              Officer App
+            <a href="#capabilities" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
+              Capabilities
             </a>
-            <a href="#technology" onClick={() => setMobileMenuOpen(false)}>
+            <a href="#technology" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               Technology
             </a>
-            <a href="#impact" onClick={() => setMobileMenuOpen(false)}>
-              Impact
+            <a href="#outcomes" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
+              Outcomes
             </a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)}>
+            <a href="#faq" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               FAQ
             </a>
           </nav>
 
-          <button
-            className="menu-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-          >
-            <Icon name={mobileMenuOpen ? 'close' : 'menu'} size={18} />
-          </button>
+          {/* Header Action Buttons */}
+          <div className="header-actions">
+            <a
+              href={LINKS.login}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost"
+            >
+              Admin Login
+            </a>
+            <a
+              href={LINKS.app}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary btn-sm"
+            >
+              <span>Download App</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M8 2v9m0 0l-3-3m3 3l3-3M3 14h10" />
+              </svg>
+            </a>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              className="mobile-toggle-btn"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Navigation Menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                {mobileMenuOpen ? (
+                  <path d="M18 6L6 18M6 6l12 12" />
+                ) : (
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
       <main>
-        {/* 2. Hero Section */}
-        <section className="hero">
-          <div className="container hero-grid">
-            <div className="hero-content">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                Inspect. <span className="hero-highlight">Verify.</span> Act.
-              </motion.h1>
+        {/* 2. Authoritative Hero Section */}
+        <section className="hero-section">
+          <div className="container hero-layout-grid">
+            {/* Left Hero Column */}
+            <div className="hero-copy-col">
+              <div className="eyebrow-label">
+                <span className="eyebrow-dot" />
+                DIGITAL INSPECTION & VERIFICATION PLATFORM
+              </div>
 
-              <motion.p
-                className="hero-desc"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              >
-                NIRIKSHAN verifies officer field presence, secures geo-tagged inspection evidence,
-                and provides supervisors with live oversight to resolve violations without delay.
-              </motion.p>
+              <h1 className="hero-heading">
+                Inspect. Verify. Act.
+              </h1>
 
-              <motion.div
-                className="hero-actions"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              >
+              <p className="hero-lead">
+                NIRIKSHAN provides field inspectors, administrators, and state oversight teams with a standardized, evidence-backed inspection system featuring dual-factor geo-presence verification and real-time statutory scoring.
+              </p>
+
+              <div className="hero-cta-group">
                 <a
                   href={LINKS.login}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-primary hero-btn-primary"
+                  className="btn btn-primary"
                 >
-                  <span>Go to Login</span>
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 11L11 5M11 5H6M11 5V10" />
+                  <span>Launch NIRIKSHAN</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
                   </svg>
                 </a>
-              </motion.div>
 
-              <motion.div
-                className="hero-highlights"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="hero-highlight-item">
-                  <svg
-                    className="check-svg"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
-                  </svg>
-                  <span>GPS + QR Verification</span>
-                </div>
-                <div className="hero-highlight-item">
-                  <svg
-                    className="check-svg"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
-                  </svg>
-                  <span>Geo-Tagged Evidence</span>
-                </div>
-                <div className="hero-highlight-item">
-                  <svg
-                    className="check-svg"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
-                  </svg>
-                  <span>Live Supervisor Oversight</span>
-                </div>
-              </motion.div>
-            </div>
+                <a href="#how-it-works" className="btn btn-secondary">
+                  Explore how it works →
+                </a>
+              </div>
 
-            <motion.div
-              className="hero-device-wrapper"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="hero-glow" />
-              <div className="hero-artwork-frame device-floating">
-                <div className="hero-artwork-screen">
-                  <img
-                    src="/hero-inspection.jpg"
-                    alt="NIRIKSHAN Field Presence & Premises QR Verification"
-                  />
+              {/* Technical Feature Badges */}
+              <div className="hero-specs-strip">
+                <div className="spec-pill">
+                  <span className="spec-dot" />
+                  <span>150m GPS Geofence Gate</span>
+                </div>
+                <div className="spec-pill">
+                  <span className="spec-dot" />
+                  <span>Dual-Factor Premises QR</span>
+                </div>
+                <div className="spec-pill">
+                  <span className="spec-dot" />
+                  <span>Sub-Second Telemetry Stream</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
+
+            {/* Right Hero Column: Real-World Operational Preview */}
+            <div className="hero-visual-col">
+              <HeroPreview />
+            </div>
           </div>
         </section>
 
-        {/* 3. The Problem */}
-        <section id="problem" className="section-pad section-subtle">
+        {/* 3. The Problem — Editorial / Enterprise Analysis */}
+        <section id="problem" className="section-pad section-problem">
           <div className="container">
-            <div className="section-header">
-              <h2>The Problem</h2>
+            <div className="problem-editorial-header">
+              <div className="eyebrow-label">THE PROBLEM</div>
+              <h2 className="editorial-title">
+                Field inspections are still fragmented.
+              </h2>
+              <p className="editorial-subtitle">
+                Current administrative audits rely on vulnerable manual records, unverifiable presence claims, and offline paperwork that delays corrective enforcement.
+              </p>
             </div>
-            <div className="problem-grid">
-              {problems.map((p, idx) => (
-                <motion.div
-                  key={p.num}
-                  className="problem-card"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                >
-                  <span className="card-num">{p.num}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.desc}</p>
-                </motion.div>
+
+            <div className="problem-editorial-grid">
+              {problems.map((p) => (
+                <div key={p.num} className="problem-item">
+                  <div className="problem-num font-mono">{p.num}</div>
+                  <h3 className="problem-title">{p.title}</h3>
+                  <p className="problem-desc">{p.desc}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 4. How NIRIKSHAN Works */}
-        <section id="how-it-works" className="section-pad">
+        {/* 4. How NIRIKSHAN Works — Process Timeline */}
+        <section id="how-it-works" className="section-pad section-how">
           <div className="container">
-            <div className="section-header">
-              <h2>How NIRIKSHAN Works</h2>
+            <div className="section-header text-center">
+              <div className="eyebrow-label">OPERATIONAL PROTOCOL</div>
+              <h2 className="section-title">Standardized Verification Pipeline</h2>
+              <p className="section-subtitle mx-auto">
+                A closed-loop statutory procedure ensuring every facility evaluation is physically proven, scored on-site, and archived without delay.
+              </p>
             </div>
+
             <WorkflowStepper />
           </div>
         </section>
 
-        {/* 5. Mobile App Walkthrough */}
+        {/* 5. Capabilities / Product Features */}
         <AppWalkthrough />
 
-        {/* 6. Technology */}
+        {/* 6. Trust, Security & Technology Architecture */}
         <TechnologySection />
 
-        {/* 6. Impact */}
-        <section id="impact" className="section-pad">
+        {/* 7. Measurable Outcomes / Impact */}
+        <section id="outcomes" className="section-pad section-outcomes">
           <div className="container">
             <div className="section-header">
-              <h2>Impact</h2>
+              <div className="eyebrow-label">MEASURABLE OUTCOMES</div>
+              <h2 className="section-title">Built for Accountable Public Administration</h2>
+              <p className="section-subtitle">
+                Quantifiable outcomes replacing paper ambiguity with cryptographic certainty and instant supervisory visibility.
+              </p>
             </div>
-            <div className="impact-grid">
-              {impactCards.map((c, idx) => (
-                <motion.div
-                  key={c.title}
-                  className="impact-card"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.1,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                >
-                  <h3>{c.title}</h3>
-                  <p>{c.desc}</p>
-                </motion.div>
+
+            <div className="outcomes-grid">
+              {impactMetrics.map((item) => (
+                <div key={item.label} className="outcome-card">
+                  <div className="outcome-metric font-mono">{item.metric}</div>
+                  <div className="outcome-label">{item.label}</div>
+                  <p className="outcome-desc">{item.description}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 7. FAQ */}
+        {/* 8. Frequently Asked Questions */}
         <FAQ />
 
-        {/* 8. Try NIRIKSHAN */}
-        <section id="try" className="section-pad section-subtle">
-          <div className="container">
-            <div className="section-header">
-              <h2>Try NIRIKSHAN</h2>
-            </div>
-            <div className="try-grid">
-              <div className="try-card">
-                <div>
-                  <h3>Officer App</h3>
-                  <p>Download the Android application for field inspections.</p>
+        {/* 9. Final Call to Action & Deployment */}
+        <section className="section-pad section-cta">
+          <div className="container cta-container">
+            <div className="cta-content-grid">
+              <div className="cta-left">
+                <div className="eyebrow-label text-slate-400">INSTANT ACCESS & DEPLOYMENT</div>
+                <h2 className="cta-heading">Bring accountability to every inspection.</h2>
+                <p className="cta-sub">
+                  Equip field inspection officers with an immutable, evidence-backed workflow and provide zonal supervisors with immediate operational transparency.
+                </p>
+
+                <div className="cta-buttons">
+                  <a
+                    href={LINKS.login}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary"
+                  >
+                    View Admin Portal
+                  </a>
+                  <a
+                    href={LINKS.app}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    Download Officer APK
+                  </a>
                 </div>
-                <a
-                  href={LINKS.app}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-primary"
-                  style={{ alignSelf: 'flex-start' }}
-                >
-                  Download Officer App
-                </a>
               </div>
 
-              <div className="try-card">
-                <div>
-                  <h3>Admin Portal</h3>
-                  <p>Open the monitoring portal.</p>
-                </div>
-                <a
-                  href={LINKS.login}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary"
-                  style={{ alignSelf: 'flex-start' }}
-                >
-                  Go to Login
-                </a>
-              </div>
-            </div>
-
-            <div className="qr-box">
-              <h4>Scan to Install Officer App</h4>
-              <p>Open camera on an Android phone to download directly.</p>
-              <div className="qr-container-relative">
-                <span className="qr-reticle-corner qr-reticle-tl" />
-                <span className="qr-reticle-corner qr-reticle-tr" />
-                <span className="qr-reticle-corner qr-reticle-bl" />
-                <span className="qr-reticle-corner qr-reticle-br" />
-                <div className="qr-image-wrapper">
-                  <img src="/nirikshan-app-qr.svg" alt="NIRIKSHAN Officer App QR Code" />
+              <div className="cta-right">
+                <div className="qr-terminal-card">
+                  <div className="qr-terminal-header">
+                    <span className="font-mono text-xs">OFFICER APP DISTRIBUTION</span>
+                    <span className="font-mono text-xs text-emerald-600">v1.0.0 RELEASE</span>
+                  </div>
+                  <div className="qr-display-box">
+                    <img
+                      src="/nirikshan-app-qr.svg"
+                      alt="Scan to Install NIRIKSHAN APK"
+                      width="160"
+                      height="160"
+                      className="qr-vector"
+                    />
+                  </div>
+                  <div className="qr-caption font-mono">
+                    Scan via Android camera for direct installation
+                  </div>
                 </div>
               </div>
             </div>
@@ -320,72 +292,61 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* 9. Footer */}
-      <footer>
+      {/* 10. Enterprise Footer */}
+      <footer className="site-footer">
         <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <h3>NIRIKSHAN</h3>
-              <p>Smart Real-Time Monitoring & Inspection Platform</p>
-              <div className="footer-meta">Team SquareX · SIH 2026 · SIH26095</div>
+          <div className="footer-top-grid">
+            <div className="footer-identity-col">
+              <div className="footer-brand-title">NIRIKSHAN</div>
+              <p className="footer-brand-desc">
+                Digital inspection and verification platform for statutory audits, physical presence gating, and real-time administrative oversight.
+              </p>
+              <div className="footer-credential-pill font-mono">
+                Team SquareX · Smart India Hackathon 2026 · PS: SIH26095
+              </div>
             </div>
 
-            <div className="footer-nav-grid">
-              <div className="footer-col">
-                <h4>Explore</h4>
-                <ul>
-                  <li>
-                    <a href="#problem">Problem</a>
-                  </li>
-                  <li>
-                    <a href="#how-it-works">How it works</a>
-                  </li>
-                  <li>
-                    <a href="#app-walkthrough">Officer App</a>
-                  </li>
-                  <li>
-                    <a href="#technology">Technology</a>
-                  </li>
-                  <li>
-                    <a href="#impact">Impact</a>
-                  </li>
-                  <li>
-                    <a href="#faq">FAQ</a>
-                  </li>
-                </ul>
-              </div>
+            <div className="footer-links-col">
+              <span className="footer-col-title">Platform</span>
+              <ul className="footer-links-list">
+                <li><a href="#problem">Problem Analysis</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#capabilities">Platform Capabilities</a></li>
+                <li><a href="#technology">Security Architecture</a></li>
+                <li><a href="#outcomes">Operational Outcomes</a></li>
+              </ul>
+            </div>
 
-              <div className="footer-col">
-                <h4>Resources</h4>
-                <ul>
-                  <li>
-                    <a href={LINKS.login} target="_blank" rel="noreferrer">
-                      Admin Login
-                    </a>
-                  </li>
-                  <li>
-                    <a href={LINKS.report} target="_blank" rel="noreferrer">
-                      Project Report
-                    </a>
-                  </li>
-                  <li>
-                    <a href={LINKS.github} target="_blank" rel="noreferrer">
-                      GitHub
-                    </a>
-                  </li>
-                  <li>
-                    <a href={LINKS.demo} target="_blank" rel="noreferrer">
-                      Demo Video
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            <div className="footer-links-col">
+              <span className="footer-col-title">Resources</span>
+              <ul className="footer-links-list">
+                <li><a href={LINKS.login} target="_blank" rel="noreferrer">Admin Command Center</a></li>
+                <li><a href={LINKS.app} target="_blank" rel="noreferrer">Field Officer APK</a></li>
+                <li><a href={LINKS.report} target="_blank" rel="noreferrer">Technical Architecture Report</a></li>
+                <li><a href={LINKS.github} target="_blank" rel="noreferrer">GitHub Repository</a></li>
+                <li><a href={LINKS.demo} target="_blank" rel="noreferrer">System Demonstration Video</a></li>
+              </ul>
+            </div>
+
+            <div className="footer-links-col">
+              <span className="footer-col-title">Governance</span>
+              <ul className="footer-links-list">
+                <li><span className="text-slate-400">Statutory Guidelines</span></li>
+                <li><span className="text-slate-400">Zero-Trust Presence Policy</span></li>
+                <li><span className="text-slate-400">SHA-256 Audit Verification</span></li>
+                <li><span className="text-slate-400">Data Protection Standards</span></li>
+              </ul>
             </div>
           </div>
 
-          <div className="footer-bottom">
-            <span>© 2026 NIRIKSHAN</span>
-            <span>Team SquareX</span>
+          <div className="footer-bottom-bar">
+            <div className="footer-copy font-mono">
+              © 2026 NIRIKSHAN. Open Digital Public Infrastructure Architecture.
+            </div>
+            <div className="footer-status-pill font-mono">
+              <span className="status-dot-emerald" />
+              <span>GATEWAY ACTIVE · ALL ZONES MONITORED</span>
+            </div>
           </div>
         </div>
       </footer>

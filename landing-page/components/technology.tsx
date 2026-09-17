@@ -1,277 +1,64 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
-import {
-  technologyCards,
-  verificationItems,
-  TechnologyCardItem,
-  VerificationPillar,
-} from '@/lib/content';
+import { securityArchitecture, techStackData } from '@/lib/content';
 
 /**
- * Authentic, monochrome vector logos for technology stack.
- * Default: monochrome dark slate (#334155 / currentColor).
- * On card hover: turns Royal Blue (#1D4ED8) with subtle 1.04 scale.
+ * Trust, Security & Technology Architecture Section.
+ * Designed with restrained Swiss modernism and high technical credibility.
  */
-function TechLogo({ type }: { type: TechnologyCardItem['logo'] }) {
-  switch (type) {
-    case 'react':
-      // React Native atom & orbital ellipses
-      return (
-        <svg
-          viewBox="0 0 32 32"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="16" cy="16" r="2.5" fill="currentColor" />
-          <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(30 16 16)" />
-          <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(90 16 16)" />
-          <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(150 16 16)" />
-        </svg>
-      );
-
-    case 'node':
-      // Authentic Node.js logo provided by user
-      return (
-        <img
-          src="/nodejs.png"
-          alt="Node.js"
-          width="26"
-          height="26"
-          className="tech-logo-img"
-          style={{ objectFit: 'contain', display: 'block' }}
-        />
-      );
-
-    case 'mongodb':
-      // Authentic MongoDB logo provided by user
-      return (
-        <img
-          src="/mongodb.png"
-          alt="MongoDB"
-          width="26"
-          height="26"
-          className="tech-logo-img"
-          style={{ objectFit: 'contain', display: 'block' }}
-        />
-      );
-
-    case 'webrtc':
-      // Authentic WebRTC animation provided by user
-      return (
-        <img
-          src="/WebRTC.gif"
-          alt="WebRTC"
-          width="28"
-          height="28"
-          className="tech-logo-img"
-          style={{ objectFit: 'contain', display: 'block', borderRadius: '4px' }}
-        />
-      );
-
-    case 'vercel':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M12 2L24 22H0L12 2Z" />
-        </svg>
-      );
-  }
-}
-
-/**
- * Clean capability icons for the compact Verification Strip
- */
-function VerificationIcon({ icon }: { icon: VerificationPillar['icon'] }) {
-  switch (icon) {
-    case 'jwt':
-      return (
-        <svg
-          viewBox="0 0 20 20"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 2L3 5V9.5C3 14 6 17.5 10 18.5C14 17.5 17 14 17 9.5V5L10 2Z" />
-          <path d="M8 10L9.5 11.5L12.5 8.5" />
-        </svg>
-      );
-
-    case 'presence':
-      return (
-        <svg
-          viewBox="0 0 20 20"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="3" width="5" height="5" rx="1" />
-          <rect x="12" y="3" width="5" height="5" rx="1" />
-          <rect x="3" y="12" width="5" height="5" rx="1" />
-          <path d="M12 12H14V14H12V12ZM14 14H17V17H14V14ZM12 15V17" />
-        </svg>
-      );
-
-    case 'geofence':
-      return (
-        <svg
-          viewBox="0 0 20 20"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 2C7.2 2 5 4.2 5 7C5 11 10 17 10 17C10 17 15 11 15 7C15 4.2 12.8 2 10 2Z" />
-          <circle cx="10" cy="7" r="2" />
-        </svg>
-      );
-
-    case 'evidence':
-      return (
-        <svg
-          viewBox="0 0 20 20"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 6.5C3 5.7 3.7 5 4.5 5H6.2L7.5 3.5H12.5L13.8 5H15.5C16.3 5 17 5.7 17 6.5V15C17 15.8 16.3 16.5 15.5 16.5H4.5C3.7 16.5 3 15.8 3 15V6.5Z" />
-          <circle cx="10" cy="10.8" r="3" />
-        </svg>
-      );
-
-    case 'storage':
-      return (
-        <svg
-          viewBox="0 0 20 20"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 14.5C3.3 14.5 2 13.2 2 11.5C2 10 3.1 8.7 4.6 8.5C5.1 5.9 7.3 4 10 4C13 4 15.5 6.2 15.9 9.1C17.1 9.4 18 10.4 18 11.7C18 13.2 16.8 14.5 15.3 14.5H5Z" />
-        </svg>
-      );
-
-    case 'vercel':
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          width="16"
-          height="16"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M12 2L24 22H0L12 2Z" />
-        </svg>
-      );
-  }
-}
-
 export default function TechnologySection() {
   return (
-    <section id="technology" className="section-pad section-subtle">
+    <section id="technology" className="section-pad section-tech-arch">
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Technology
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          >
-            A connected architecture for field inspection, verification and real-time monitoring.
-          </motion.p>
+          <div className="eyebrow-label">SYSTEM ARCHITECTURE & INTEGRITY</div>
+          <h2 className="section-title">Built for the Field. Engineered for Integrity.</h2>
+          <p className="section-subtitle">
+            A zero-trust inspection architecture engineered to eliminate evidence tampering, verify physical presence, and maintain statutory audit trails.
+          </p>
         </div>
 
-        {/* 2x2 Desktop Architecture Grid */}
-        <div className="tech-architecture-grid">
-          {technologyCards.map((tech, idx) => (
-            <motion.div
-              key={tech.id}
-              className="tech-arch-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{
-                duration: 0.45,
-                delay: idx * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
-              <div className="tech-logo-bubble">
-                <TechLogo type={tech.logo} />
+        {/* Security Architecture 2x3 Grid */}
+        <div className="security-grid">
+          {securityArchitecture.map((sec) => (
+            <div key={sec.title} className="security-card">
+              <div className="sec-card-header">
+                <span className="sec-category font-mono">{sec.category}</span>
+                <span className="sec-standard font-mono">{sec.standard}</span>
               </div>
-
-              <span className="tech-arch-category">{tech.category}</span>
-              <h3 className="tech-arch-primary">{tech.primaryTech}</h3>
-              <p className="tech-arch-capabilities">{tech.capabilities}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Compact Technical Verification Strip */}
-        <motion.div
-          className="tech-verification-strip"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {verificationItems.map((item) => (
-            <div key={item.label} className="tech-verification-pillar">
-              <div className="tech-verification-icon-wrap">
-                <VerificationIcon icon={item.icon} />
-              </div>
-              <div className="tech-verification-meta">
-                <span className="tech-verification-label">{item.label}</span>
-                <span className="tech-verification-val">{item.value}</span>
-              </div>
+              <h3 className="sec-title">{sec.title}</h3>
+              <p className="sec-desc">{sec.description}</p>
             </div>
           ))}
-        </motion.div>
+        </div>
+
+        {/* Technical Infrastructure Ledger */}
+        <div className="infra-ledger-block">
+          <div className="ledger-header">
+            <span className="ledger-title">Core Technology Infrastructure</span>
+            <span className="font-mono text-xs text-slate-500">PRODUCTION DEPLOYMENT MATRIX</span>
+          </div>
+
+          <div className="ledger-table">
+            <div className="ledger-row ledger-head">
+              <span className="col-layer">LAYER</span>
+              <span className="col-tech">TECHNOLOGY</span>
+              <span className="col-role">OPERATIONAL ROLE</span>
+              <span className="col-specs">SYSTEM SPECIFICATION</span>
+            </div>
+
+            {techStackData.map((tech) => (
+              <div key={tech.layer} className="ledger-row">
+                <span className="col-layer font-mono font-medium text-slate-900">{tech.layer}</span>
+                <span className="col-tech font-semibold text-slate-900">{tech.tech}</span>
+                <span className="col-role text-slate-600">{tech.role}</span>
+                <span className="col-specs text-slate-500">{tech.specs}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
