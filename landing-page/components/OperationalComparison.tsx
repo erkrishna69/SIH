@@ -9,55 +9,55 @@ import React from 'react';
 export default function OperationalComparison() {
   const comparisonRows = [
     {
-      parameter: 'Field Presence Verification',
-      legacy: 'Unverified paper registers; susceptible to off-site proxy claims.',
-      nirikshan: 'Dual-Factor 150m GPS geofence + premises QR challenge verification.',
-      status: 'VERIFIED',
+      parameter: 'Showing Up in Person (No Ghost Visits)',
+      legacy: 'Paper registers; officers can fill reports from home or a tea stall with no proof they visited.',
+      nirikshan: 'Phone locks to live GPS within 150 meters and scans on-site QR code before unlocking.',
+      status: 'VERIFIED ON SITE',
     },
     {
-      parameter: 'Evidence Integrity',
-      legacy: 'Detached photographs without verifiable GPS or timecode stamps.',
-      nirikshan: 'Hard-stamped EXIF watermarks with SHA-256 cryptographic seal.',
-      status: 'IMMUTABLE',
+      parameter: 'Photo & Video Proof',
+      legacy: 'Old photos from WhatsApp or phone gallery can be reused or sent weeks later.',
+      nirikshan: 'Live camera only; time, date, and exact GPS coordinates are stamped permanently on the photo.',
+      status: 'TAMPER-PROOF',
     },
     {
-      parameter: 'Reporting Velocity',
-      legacy: '7 to 14 days delay while paper dossiers are compiled and mailed.',
-      nirikshan: 'Instantaneous on-site scoring with sub-second WebSocket HQ sync.',
-      status: 'SUB-SECOND',
+      parameter: 'Report Delivery Speed',
+      legacy: 'Takes 1 to 2 weeks for paper documents to travel by mail and be entered into computers.',
+      nirikshan: 'Delivered in seconds over cellular data; headquarters can read the report instantly.',
+      status: 'INSTANT DELIVERY',
     },
     {
-      parameter: 'Compliance Standardization',
-      legacy: 'Subjective officer opinions and variable handwritten notes.',
-      nirikshan: 'Ministry-standardized deterministic digital checklist scoring.',
-      status: 'STANDARDIZED',
+      parameter: 'Fair & Unbiased Grading',
+      legacy: 'Vague handwritten notes; grading depends on individual officer mood or personal bias.',
+      nirikshan: 'Computerized checklist with clear yes/no rules; grades are calculated automatically.',
+      status: 'FAIR & OBJECTIVE',
     },
     {
-      parameter: 'Supervisory Surveillance',
-      legacy: 'Zero remote visibility into on-site conditions during audits.',
-      nirikshan: 'Integrated WebRTC/RTSP live CCTV camera gateway with motion alerts.',
-      status: 'LIVE STREAM',
+      parameter: 'Supervisor Oversight',
+      legacy: 'Senior directors have zero visibility into what is actually happening on the ground.',
+      nirikshan: 'Headquarters can view live facility cameras and review real-time alerts as visits happen.',
+      status: 'LIVE VISIBILITY',
     },
   ];
 
   return (
-    <section className="section-pad section-comparison">
+    <section id="comparison" className="section-pad section-comparison">
       <div className="container">
         {/* Section Header */}
         <div className="section-header text-center">
-          <div className="eyebrow-label">OPERATIONAL TRANSFORMATION</div>
-          <h2 className="section-title">Manual Inspections vs. NIRIKSHAN Infrastructure</h2>
+          <div className="eyebrow-label">THE DIFFERENCE IN PLAIN WORDS</div>
+          <h2 className="section-title">Old Paper Audits vs. NIRIKSHAN</h2>
           <p className="section-subtitle mx-auto">
-            A systemic shift from vulnerable manual paper reporting to cryptographically certified, real-time public administration.
+            See how moving from vulnerable manual paper files to verified digital inspections protects public safety, citizen trust, and government funds.
           </p>
         </div>
 
         {/* Comparison Table Grid */}
         <div className="comparison-table-wrapper">
           <div className="comparison-table-header">
-            <div className="comp-col-param font-mono">INSPECTION PARAMETER</div>
-            <div className="comp-col-legacy font-mono text-red-600">LEGACY PAPER AUDITS</div>
-            <div className="comp-col-nirikshan font-mono text-blue-600">NIRIKSHAN DIGITAL PLATFORM</div>
+            <div className="comp-col-param font-mono">INSPECTION STEP</div>
+            <div className="comp-col-legacy font-mono text-red-600">OLD PAPER WAY</div>
+            <div className="comp-col-nirikshan font-mono text-blue-600">THE NIRIKSHAN WAY</div>
           </div>
 
           <div className="comparison-table-body">

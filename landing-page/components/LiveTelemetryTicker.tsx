@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 
 /**
- * Live Technical Telemetry Ticker
- * Gives an immediate sense of active, living digital infrastructure.
+ * Live Telemetry Ticker
+ * Real-time updates showing what is happening across the inspection network in plain English.
  */
 export default function LiveTelemetryTicker() {
   const [currentTime, setCurrentTime] = useState<string>('');
@@ -29,12 +29,13 @@ export default function LiveTelemetryTicker() {
   }, []);
 
   const telemetryFeeds = [
-    { tag: 'DISPATCH', text: 'INSP-2026-089 ACTIVE AT FACILITY MOSJE-001 (OKHLA III)' },
-    { tag: 'GEOFENCE', text: 'GPS LOCK: 28.5577° N, 77.3745° E (ACC: 3.2m · 14m FROM CENTER)' },
-    { tag: 'PREMISES QR', text: 'TOKEN NIRIKSHAN:MOSJE-001:v1 VERIFIED ON-SITE' },
-    { tag: 'AUDIT SEAL', text: 'SHA-256 HASH GENERATED · 10/10 STATUTORY CRITERIA PASS' },
-    { tag: 'CENTRAL HQ', text: '142 FIELD AUDITS ACTIVE ACROSS 18 STATE ZONES' },
-    { tag: 'WEBRTC FEED', text: 'CCTV GATEWAY SECURE · FPS: 30 · BANDWIDTH: 1.8 Mbps' },
+    { tag: '📍 OFFICER ON SITE', text: 'Insp. V. Malhotra arrived at South-East Delhi Center (14m from entrance)' },
+    { tag: '✅ LOCATION VERIFIED', text: 'Satellite GPS confirmed inside 150m boundary · Zero fake GPS apps detected' },
+    { tag: '📷 REAL PHOTOS ONLY', text: '4 Photos stamped with live GPS coordinates, date & time' },
+    { tag: '📊 SCORE CALCULATED', text: 'Facility scored 94/100 · Fire safety & cleanliness approved' },
+    { tag: '⚡ ZERO DELAY', text: 'Full audit report delivered to State Ministry in 38 milliseconds' },
+    { tag: '📹 LIVE CAMERAS', text: 'Entrance & corridor security cameras streaming to supervisor console' },
+    { tag: '🌐 ACTIVE TODAY', text: '142 field inspections underway across 18 districts' },
   ];
 
   return (
@@ -42,8 +43,8 @@ export default function LiveTelemetryTicker() {
       <div className="container telemetry-container">
         <div className="telemetry-badge">
           <span className="telemetry-ping" />
-          <span className="telemetry-badge-text font-mono">LIVE TELEMETRY STREAM</span>
-          <span className="telemetry-time font-mono">{currentTime || '14:07:45 IST'}</span>
+          <span className="telemetry-badge-text font-mono">LIVE NETWORK UPDATES</span>
+          <span className="telemetry-time font-mono">{currentTime || '14:15:00 IST'}</span>
         </div>
 
         <div className="telemetry-marquee-wrapper">
@@ -61,3 +62,4 @@ export default function LiveTelemetryTicker() {
     </div>
   );
 }
+

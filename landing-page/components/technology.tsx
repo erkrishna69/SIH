@@ -13,10 +13,10 @@ export default function TechnologySection() {
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
-          <div className="eyebrow-label">SYSTEM ARCHITECTURE & INTEGRITY</div>
-          <h2 className="section-title">Built for the Field. Engineered for Integrity.</h2>
+          <div className="eyebrow-label">SECURITY & TRUST</div>
+          <h2 className="section-title">Built for the Field. Impossible to Cheat.</h2>
           <p className="section-subtitle">
-            A zero-trust inspection architecture engineered to eliminate evidence tampering, verify physical presence, and maintain statutory audit trails.
+            How NIRIKSHAN uses smart technology to ensure physical presence, prevent fake photos, and protect public trust.
           </p>
         </div>
 
@@ -37,16 +37,16 @@ export default function TechnologySection() {
         {/* Technical Infrastructure Ledger */}
         <div className="infra-ledger-block">
           <div className="ledger-header">
-            <span className="ledger-title">Core Technology Infrastructure</span>
-            <span className="font-mono text-xs text-slate-500">PRODUCTION DEPLOYMENT MATRIX</span>
+            <span className="ledger-title">How The System Fits Together</span>
+            <span className="font-mono text-xs text-slate-500">SYSTEM ARCHITECTURE</span>
           </div>
 
           <div className="ledger-table">
             <div className="ledger-row ledger-head">
-              <span className="col-layer">LAYER</span>
+              <span className="col-layer">SYSTEM PART</span>
               <span className="col-tech">TECHNOLOGY</span>
-              <span className="col-role">OPERATIONAL ROLE</span>
-              <span className="col-specs">SYSTEM SPECIFICATION</span>
+              <span className="col-role">WHAT IT DOES</span>
+              <span className="col-specs">KEY ADVANTAGES</span>
             </div>
 
             {techStackData.map((tech) => (

@@ -45,19 +45,22 @@ export default function Landing() {
           {/* Navigation Links */}
           <nav className={`nav-menu ${mobileMenuOpen ? 'nav-mobile-active' : ''}`}>
             <a href="#problem" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              Problem
+              The Problem
             </a>
             <a href="#how-it-works" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               How It Works
             </a>
             <a href="#journey" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              Field Journey
+              Live Simulator
+            </a>
+            <a href="#comparison" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
+              Old vs New
             </a>
             <a href="#technology" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              Technology
+              Security
             </a>
             <a href="#outcomes" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              Outcomes
+              Real Impact
             </a>
             <a href="#faq" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               FAQ
@@ -116,15 +119,15 @@ export default function Landing() {
             <div className="hero-copy-col">
               <div className="eyebrow-label">
                 <span className="eyebrow-dot" />
-                DIGITAL INSPECTION & VERIFICATION PLATFORM
+                VERIFIED GOVERNMENT INSPECTION PLATFORM
               </div>
 
               <h1 className="hero-heading">
-                Inspect. Verify. Act.
+                Making Public Inspections Honest, Verified & Paperless.
               </h1>
 
               <p className="hero-lead">
-                NIRIKSHAN provides field inspectors, administrators, and state oversight teams with a standardized, evidence-backed inspection platform featuring dual-factor geo-presence verification and real-time statutory scoring.
+                NIRIKSHAN ensures government officers actually visit hospitals, schools, and public facilities in person, captures tamper-proof live photos with GPS timestamps, and delivers instant inspection reports to headquarters in seconds—stopping fake check-ins and lost paperwork forever.
               </p>
 
               <div className="hero-cta-group">
@@ -134,14 +137,14 @@ export default function Landing() {
                   rel="noreferrer"
                   className="btn btn-primary"
                 >
-                  <span>Launch NIRIKSHAN</span>
+                  <span>Launch Admin Portal</span>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M3 8h10M9 4l4 4-4 4" />
                   </svg>
                 </a>
 
                 <a href="#journey" className="btn btn-secondary">
-                  Experience Field Journey →
+                  Try Interactive Simulator →
                 </a>
               </div>
 
@@ -149,15 +152,15 @@ export default function Landing() {
               <div className="hero-specs-strip">
                 <div className="spec-pill">
                   <span className="spec-dot" />
-                  <span>150m GPS Geofence Gate</span>
+                  <span>📍 Must Be On Site (150m GPS)</span>
                 </div>
                 <div className="spec-pill">
                   <span className="spec-dot" />
-                  <span>Dual-Factor Premises QR</span>
+                  <span>📷 Tamper-Proof Live Photos</span>
                 </div>
                 <div className="spec-pill">
                   <span className="spec-dot" />
-                  <span>Sub-Second Telemetry Stream</span>
+                  <span>⚡ Instant Head Office Reports</span>
                 </div>
               </div>
             </div>
@@ -173,12 +176,12 @@ export default function Landing() {
         <section id="problem" className="section-pad section-problem">
           <div className="container">
             <div className="problem-editorial-header">
-              <div className="eyebrow-label">THE PROBLEM</div>
+              <div className="eyebrow-label">THE PROBLEM WITH OLD PAPER AUDITS</div>
               <h2 className="editorial-title">
-                Field inspections are still fragmented.
+                Paper inspections are easy to fake and slow to fix.
               </h2>
               <p className="editorial-subtitle">
-                Current administrative audits rely on vulnerable manual records, unverifiable presence claims, and offline paperwork that delays corrective enforcement.
+                When government audits rely on paper registers and unverified gallery photos, supervisors cannot prove if an officer actually visited, and reports take weeks to reach decision-makers.
               </p>
             </div>
 
@@ -198,10 +201,10 @@ export default function Landing() {
         <section id="how-it-works" className="section-pad section-how">
           <div className="container">
             <div className="section-header text-center">
-              <div className="eyebrow-label">OPERATIONAL PROTOCOL</div>
-              <h2 className="section-title">Standardized Verification Pipeline</h2>
+              <div className="eyebrow-label">HOW NIRIKSHAN WORKS</div>
+              <h2 className="section-title">5 Simple Steps From Start to Finish</h2>
               <p className="section-subtitle mx-auto">
-                A closed-loop statutory procedure ensuring every facility evaluation is physically proven, scored on-site, and archived without delay.
+                Every step from assigning an officer to delivering the final score to headquarters is automatic, physically verified, and impossible to cheat.
               </p>
             </div>
 
@@ -222,10 +225,10 @@ export default function Landing() {
         <section id="outcomes" className="section-pad section-outcomes">
           <div className="container">
             <div className="section-header">
-              <div className="eyebrow-label">MEASURABLE OUTCOMES</div>
-              <h2 className="section-title">Built for Accountable Public Administration</h2>
+              <div className="eyebrow-label">PROVEN REAL-WORLD IMPACT</div>
+              <h2 className="section-title">Real Results for Citizens and Government</h2>
               <p className="section-subtitle">
-                Quantifiable outcomes replacing paper ambiguity with cryptographic certainty and instant supervisory visibility.
+                Replacing paper delays with honest digital proof and real-time safety alerts across all public facilities.
               </p>
             </div>
 
@@ -249,10 +252,10 @@ export default function Landing() {
           <div className="container cta-container">
             <div className="cta-content-grid">
               <div className="cta-left">
-                <div className="eyebrow-label text-slate-400">INSTANT ACCESS & DEPLOYMENT</div>
-                <h2 className="cta-heading">Bring accountability to every inspection.</h2>
+                <div className="eyebrow-label text-slate-400">READY TO UPGRADE</div>
+                <h2 className="cta-heading">Make every public inspection honest and verifiable.</h2>
                 <p className="cta-sub">
-                  Equip field inspection officers with an immutable, evidence-backed workflow and provide zonal supervisors with immediate operational transparency.
+                  Equip field officers with a simple mobile app and give state directors real-time visibility into every public facility.
                 </p>
 
                 <div className="cta-buttons">

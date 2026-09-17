@@ -15,11 +15,11 @@ export default function InteractiveJourney() {
 
   // Interactive Checklist State for Stage 3
   const [checklistItems, setChecklistItems] = useState<ChecklistItemState[]>([
-    { id: 'c1', title: 'Fire & Emergency Exit Clearance', category: 'FIRE SAFETY', status: 'pass', weight: 10 },
-    { id: 'c2', title: 'Perimeter Boundary Lighting & CCTV Angles', category: 'SECURITY', status: 'pass', weight: 10 },
-    { id: 'c3', title: 'Clean Drinking Water & Sanitation Filtration', category: 'HEALTH', status: 'pass', weight: 10 },
-    { id: 'c4', title: 'First Aid & Medical Isolation Bay Supplies', category: 'MEDICAL', status: 'attention', weight: 10 },
-    { id: 'c5', title: 'Physical Presence & Beneficiary Register', category: 'RECORDS', status: 'pass', weight: 10 },
+    { id: 'c1', title: 'Emergency fire exit clear & unlocked', category: 'FIRE SAFETY', status: 'pass', weight: 10 },
+    { id: 'c2', title: 'Perimeter boundary lights & security cameras', category: 'SECURITY', status: 'pass', weight: 10 },
+    { id: 'c3', title: 'Clean drinking water & working toilets', category: 'HEALTH & HYGIENE', status: 'pass', weight: 10 },
+    { id: 'c4', title: 'First aid medical supplies fully stocked', category: 'MEDICAL CARE', status: 'attention', weight: 10 },
+    { id: 'c5', title: 'Daily attendance register physically verified', category: 'RECORDS', status: 'pass', weight: 10 },
   ]);
 
   const updateItemStatus = (id: string, newStatus: 'pass' | 'attention' | 'fail') => {
@@ -38,33 +38,33 @@ export default function InteractiveJourney() {
   const steps = [
     {
       num: '01',
-      title: 'Zero-Trust Authentication',
-      subtitle: 'Hardware UUID Binding & Inspector Credentials',
-      badge: 'DEVICE SECURITY',
+      title: 'Verified Officer Login',
+      subtitle: 'Only the assigned officer on their verified phone can log in',
+      badge: 'NO FAKE ACCOUNTS',
     },
     {
       num: '02',
-      title: '150m Geo-Presence Gate',
-      subtitle: 'Satellite GPS Radar + Physical QR Verification',
-      badge: 'PRESENCE VERIFICATION',
+      title: '150m Location Lock & QR',
+      subtitle: 'Proving physical presence on site before opening the checklist',
+      badge: 'MUST BE ON SITE',
     },
     {
       num: '03',
-      title: 'Statutory Inspection Audit',
-      subtitle: 'Interactive Standardized Checklist & Dynamic Scoring',
-      badge: 'COMPLIANCE AUDIT',
+      title: 'One-Tap Checklist',
+      subtitle: 'Tap Pass, Attention, or Fail — try clicking below!',
+      badge: 'TRY IT YOURSELF',
     },
     {
       num: '04',
-      title: 'Cryptographic Evidence Package',
-      subtitle: 'EXIF Watermark & Immutable SHA-256 Seal',
-      badge: 'DATA INTEGRITY',
+      title: 'Tamper-Proof Photos',
+      subtitle: 'Photos stamped with real-time GPS coordinates and time',
+      badge: 'NO FAKE PHOTOS',
     },
     {
       num: '05',
-      title: 'Central Command & CCTV Oversight',
-      subtitle: 'Sub-Second WebSocket Alerts & Live Video Gateway',
-      badge: 'REAL-TIME SUPERVISION',
+      title: 'Instant HQ Report',
+      subtitle: 'Headquarters gets results in seconds with live safety alerts',
+      badge: 'ZERO DELAY',
     },
   ];
 
@@ -73,10 +73,10 @@ export default function InteractiveJourney() {
       <div className="container">
         {/* Section Header */}
         <div className="section-header text-center">
-          <div className="eyebrow-label">OPERATIONAL JOURNEY SIMULATOR</div>
-          <h2 className="section-title">Experience the Field Inspection Journey</h2>
+          <div className="eyebrow-label">INTERACTIVE FIELD SIMULATOR</div>
+          <h2 className="section-title">See How an Inspection Works in Real Life</h2>
           <p className="section-subtitle mx-auto">
-            Interact with each phase of the NIRIKSHAN pipeline to experience how hardware security, dual-factor presence gates, and live audit telemetry operate in the field.
+            Click through the 5 steps below to experience how NIRIKSHAN prevents fake inspections and keeps facilities safe.
           </p>
         </div>
 
@@ -104,11 +104,13 @@ export default function InteractiveJourney() {
           {activeStep === 0 && (
             <div className="journey-panel-grid">
               <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">PHASE 01 // IDENTITY ACCESS CONTROL</div>
-                <h3 className="journey-phase-title">Zero-Trust Officer Login & Device Binding</h3>
-                <p className="journey-phase-desc">
-                  Prior to accessing any statutory facility audit, field officers authenticate through dual-tier credentials bound directly to their physical device’s hardware fingerprint.
-                </p>
+                <div className="journey-phase-tag font-mono">STEP 01 // IDENTITY VERIFICATION</div>
+                <h3 className="journey-phase-title">Only the Real Officer Can Log In</h3>
+                
+                {/* Plain English Box */}
+                <div className="plain-english-callout">
+                  <strong>💡 In Plain English:</strong> No password sharing or sending an assistant. The NIRIKSHAN app is locked to the officer’s specific government phone. If anyone tries to log in on another phone, access is permanently blocked.
+                </div>
 
                 {/* Interactive Credential Card */}
                 <div className="interactive-card">
@@ -117,33 +119,33 @@ export default function InteractiveJourney() {
                     <div className="officer-avatar-box">VM</div>
                     <div>
                       <div className="font-semibold text-slate-900 text-sm">Insp. Vikram Malhotra</div>
-                      <div className="font-mono text-xs text-slate-500">BADGE: DL-IND-9012 · ZONE: SOUTH-EAST DELHI</div>
+                      <div className="font-mono text-xs text-slate-500">GOVT. ID: DL-IND-9012 · ZONE: SOUTH-EAST DELHI</div>
                     </div>
                   </div>
 
                   <div className="hardware-binding-box">
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Hardware UUID:</span>
-                      <span className="font-mono text-xs text-slate-900 font-semibold">SM-A546E-09b3-44ac</span>
+                      <span className="font-mono text-xs text-slate-500">Registered Phone:</span>
+                      <span className="font-mono text-xs text-slate-900 font-semibold">Samsung Galaxy A54 (#09B3)</span>
                     </div>
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Security State:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-semibold">HARDWARE BOUND & VERIFIED</span>
+                      <span className="font-mono text-xs text-slate-500">Device Security Status:</span>
+                      <span className="font-mono text-xs text-emerald-600 font-semibold">VERIFIED GOVERNMENT PHONE</span>
                     </div>
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Root & Emulator Check:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-semibold">PASS (ZERO SPOOFING)</span>
+                      <span className="font-mono text-xs text-slate-500">Fake GPS / Emulator Check:</span>
+                      <span className="font-mono text-xs text-emerald-600 font-semibold">PASSED (ZERO CHEATING DETECTED)</span>
                     </div>
                   </div>
 
                   <div className="feature-bullet-list">
                     <div className="f-bullet">
                       <span className="bullet-check">✓</span>
-                      <span>Prevents proxy logins and off-site account sharing.</span>
+                      <span>Stops inspectors from sharing passwords with friends or proxies.</span>
                     </div>
                     <div className="f-bullet">
                       <span className="bullet-check">✓</span>
-                      <span>Short-lived JWT bearer tokens rotated upon each dispatch cycle.</span>
+                      <span>Every login records the exact time, device serial, and satellite position.</span>
                     </div>
                   </div>
                 </div>
@@ -153,8 +155,8 @@ export default function InteractiveJourney() {
               <div className="journey-visual-col">
                 <div className="journey-phone-frame">
                   <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-CLIENT://AUTH</span>
-                    <span className="text-emerald-500">SECURE 256-BIT</span>
+                    <span>NIRIKSHAN-APP://LOGIN</span>
+                    <span className="text-emerald-500">SECURE LOGIN</span>
                   </div>
                   <img
                     src="/app-screen-1-login.png"
@@ -170,21 +172,23 @@ export default function InteractiveJourney() {
           {activeStep === 1 && (
             <div className="journey-panel-grid">
               <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">PHASE 02 // PHYSICAL PRESENCE GATE</div>
-                <h3 className="journey-phase-title">Dual-Factor Geo-Presence & QR Lock</h3>
-                <p className="journey-phase-desc">
-                  Checklist data cannot be unlocked remotely. The officer must enter the 150m Euclidean boundary and physically scan the facility-mounted QR challenge token.
-                </p>
+                <div className="journey-phase-tag font-mono">STEP 02 // LOCATION VERIFICATION</div>
+                <h3 className="journey-phase-title">Proving You Are Really on Site</h3>
+
+                {/* Plain English Box */}
+                <div className="plain-english-callout">
+                  <strong>💡 In Plain English:</strong> You cannot submit an inspection from your home or a coffee shop. The app requires being within 150 meters of the building via satellite GPS, AND physically scanning the unique QR code printed on the facility wall.
+                </div>
 
                 {/* Radar Simulation Card */}
                 <div className="interactive-card">
-                  <div className="card-top-label font-mono">LIVE PROXIMITY TELEMETRY</div>
+                  <div className="card-top-label font-mono">LIVE ON-SITE DISTANCE MONITOR</div>
 
                   <div className="radar-mini-monitor">
                     <div className="radar-concentric-circles" />
                     <div className="radar-sweep-mini" />
                     <div className="radar-facility-center">
-                      <span className="font-mono text-xs font-bold text-blue-600">MOSJE-001</span>
+                      <span className="font-mono text-xs font-bold text-blue-600">DELHI FACILITY</span>
                     </div>
                     <div className="radar-officer-ping">
                       <span className="ping-beacon" />
@@ -193,16 +197,16 @@ export default function InteractiveJourney() {
 
                   <div className="radar-readout-rows">
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Euclidean Distance:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-bold">14.2 meters (Within 150m)</span>
+                      <span className="font-mono text-xs text-slate-500">Distance from building:</span>
+                      <span className="font-mono text-xs text-emerald-600 font-bold">14.2 meters (Inside 150m boundary)</span>
                     </div>
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Premises QR Verification:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-bold">NIRIKSHAN:MOSJE-001 [MATCH]</span>
+                      <span className="font-mono text-xs text-slate-500">Wall QR Code Scan:</span>
+                      <span className="font-mono text-xs text-emerald-600 font-bold">MATCH CONFIRMED ON-SITE</span>
                     </div>
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Gate Unlock Status:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-bold">AUDIT UNLOCKED</span>
+                      <span className="font-mono text-xs text-slate-500">Inspection Status:</span>
+                      <span className="font-mono text-xs text-emerald-600 font-bold">UNLOCKED FOR AUDIT</span>
                     </div>
                   </div>
                 </div>
@@ -212,8 +216,8 @@ export default function InteractiveJourney() {
               <div className="journey-visual-col">
                 <div className="journey-phone-frame">
                   <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-CLIENT://DISPATCH</span>
-                    <span className="text-emerald-500">GEOFENCE LOCKED</span>
+                    <span>NIRIKSHAN-APP://LOCATION</span>
+                    <span className="text-emerald-500">14M FROM SITE</span>
                   </div>
                   <img
                     src="/app-screen-2-dashboard.png"
@@ -229,16 +233,18 @@ export default function InteractiveJourney() {
           {activeStep === 2 && (
             <div className="journey-panel-grid">
               <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">PHASE 03 // STATUTORY AUDIT</div>
-                <h3 className="journey-phase-title">Standardized Inspection & Real-Time Scoring</h3>
-                <p className="journey-phase-desc">
-                  Try it yourself: click the status buttons below to simulate on-site compliance scoring. The compliance score dial recalculates deterministically on-device!
-                </p>
+                <div className="journey-phase-tag font-mono">STEP 03 // DIGITAL CHECKLIST</div>
+                <h3 className="journey-phase-title">Easy One-Tap Evaluation & Instant Scoring</h3>
+
+                {/* Plain English Box */}
+                <div className="plain-english-callout">
+                  <strong>💡 In Plain English:</strong> No more lost papers or messy handwriting. The officer simply taps Pass, Needs Attention, or Fail. The compliance score calculates automatically on the phone, even with zero internet!
+                </div>
 
                 {/* Interactive Checklist Sandbox */}
                 <div className="interactive-card">
                   <div className="card-top-label font-mono">
-                    INTERACTIVE STATUTORY CHECKLIST (CLICK TO EVALUATE)
+                    👇 TRY IT YOURSELF: CLICK PASS / ATTN / FAIL TO CHANGE THE SCORE
                   </div>
 
                   <div className="live-score-display">
@@ -249,13 +255,13 @@ export default function InteractiveJourney() {
                     <div className="score-label-group">
                       <div className="score-eval font-semibold text-slate-900">
                         {totalScore >= 90
-                          ? 'STATUTORY COMPLIANT PASS'
+                          ? '✅ OFFICIAL PASS (FACILITY APPROVED)'
                           : totalScore >= 70
-                          ? 'CONDITIONAL PASS (REMARKS)'
-                          : 'STATUTORY NON-COMPLIANCE'}
+                          ? '⚠️ CONDITIONAL PASS (NEEDS MINOR REPAIRS)'
+                          : '❌ FAILED (SAFETY HAZARDS FOUND)'}
                       </div>
                       <div className="score-note text-xs text-slate-500">
-                        Weighted algorithm running deterministically on-device without internet.
+                        Score updates instantly on-device without requiring internet.
                       </div>
                     </div>
                   </div>
@@ -301,7 +307,7 @@ export default function InteractiveJourney() {
               <div className="journey-visual-col">
                 <div className="journey-phone-frame">
                   <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-CLIENT://AUDIT</span>
+                    <span>NIRIKSHAN-APP://CHECKLIST</span>
                     <span className="text-emerald-500">SCORE: {totalScore}/100</span>
                   </div>
                   <img
@@ -318,15 +324,17 @@ export default function InteractiveJourney() {
           {activeStep === 3 && (
             <div className="journey-panel-grid">
               <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">PHASE 04 // EVIDENCE INTEGRITY</div>
-                <h3 className="journey-phase-title">Geo-Verified Audit Report & Cryptographic Seal</h3>
-                <p className="journey-phase-desc">
-                  Upon completion, the entire audit bundle—checklist responses, GPS telemetry, and watermarked photographs—is sealed with an immutable cryptographic hash.
-                </p>
+                <div className="journey-phase-tag font-mono">STEP 04 // EVIDENCE INTEGRITY</div>
+                <h3 className="journey-phase-title">Tamper-Proof Photos Stamped with GPS & Time</h3>
+
+                {/* Plain English Box */}
+                <div className="plain-english-callout">
+                  <strong>💡 In Plain English:</strong> Photos cannot be faked or swapped. The app does not allow selecting photos from the phone’s gallery or downloading them from WhatsApp. Photos must be taken live on site, where they are permanently stamped with the exact date, time, and coordinates.
+                </div>
 
                 {/* Cryptographic Package Card */}
                 <div className="interactive-card">
-                  <div className="card-top-label font-mono">AUDIT INTEGRITY MANIFEST</div>
+                  <div className="card-top-label font-mono">DIGITAL REPORT INTEGRITY CERTIFICATE</div>
 
                   <div className="manifest-seal-box">
                     <div className="seal-icon">
@@ -336,34 +344,34 @@ export default function InteractiveJourney() {
                       </svg>
                     </div>
                     <div>
-                      <div className="font-semibold text-slate-900 text-sm">SHA-256 DIGITAL SEAL VERIFIED</div>
-                      <div className="font-mono text-xs text-slate-500">Hash: 8f2a4b8c9d1e2f3a...c041f9e8d7c6</div>
+                      <div className="font-semibold text-slate-900 text-sm">DIGITAL TAMPER-PROOF LOCK APPLIED</div>
+                      <div className="font-mono text-xs text-slate-500">The report cannot be modified by anyone after submission.</div>
                     </div>
                   </div>
 
                   <div className="manifest-specs">
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Physical Coordinates:</span>
-                      <span className="font-mono text-xs text-slate-900 font-semibold">28.55775° N, 77.37453° E (Altitude 218m)</span>
+                      <span className="font-mono text-xs text-slate-500">Exact GPS Coordinates:</span>
+                      <span className="font-mono text-xs text-slate-900 font-semibold">28.55775° N, 77.37453° E (Delhi)</span>
                     </div>
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Network Time Synchronization:</span>
-                      <span className="font-mono text-xs text-slate-900 font-semibold">UTC 08:35:12 (NTP Confirmed)</span>
+                      <span className="font-mono text-xs text-slate-500">Official Timestamp:</span>
+                      <span className="font-mono text-xs text-slate-900 font-semibold">14:15:08 IST (Satellite Synchronized)</span>
                     </div>
                     <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Watermark Certification:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-semibold">IMMUTABLE EXIF METADATA EMBEDDED</span>
+                      <span className="font-mono text-xs text-slate-500">Photo Stamping:</span>
+                      <span className="font-mono text-xs text-emerald-600 font-semibold">HARD-STAMPED DIRECTLY ON IMAGE</span>
                     </div>
                   </div>
 
                   <div className="feature-bullet-list">
                     <div className="f-bullet">
                       <span className="bullet-check">✓</span>
-                      <span>Zero-meter presence certification hardcoded into audit document.</span>
+                      <span>Guarantees photos were taken inside the facility, not downloaded online.</span>
                     </div>
                     <div className="f-bullet">
                       <span className="bullet-check">✓</span>
-                      <span>Synced immediately to central MongoDB Atlas and encrypted cloud vault.</span>
+                      <span>Stored in secure government cloud vaults with encrypted backups.</span>
                     </div>
                   </div>
                 </div>
@@ -373,8 +381,8 @@ export default function InteractiveJourney() {
               <div className="journey-visual-col">
                 <div className="journey-phone-frame">
                   <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-CLIENT://SUMMARY</span>
-                    <span className="text-emerald-500">SEALED & SENT</span>
+                    <span>NIRIKSHAN-APP://REPORT</span>
+                    <span className="text-emerald-500">TAMPER-PROOF</span>
                   </div>
                   <img
                     src="/app-screen-4-report.png"
@@ -390,27 +398,29 @@ export default function InteractiveJourney() {
           {activeStep === 4 && (
             <div className="journey-panel-grid">
               <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">PHASE 05 // REAL-TIME SUPERVISION</div>
-                <h3 className="journey-phase-title">Central Ministry Portal & CCTV Video Stream</h3>
-                <p className="journey-phase-desc">
-                  Zonal supervisors monitor field officers across all districts via WebSockets live alerts and integrated WebRTC CCTV surveillance cameras.
-                </p>
+                <div className="journey-phase-tag font-mono">STEP 05 // INSTANT SUPERVISION</div>
+                <h3 className="journey-phase-title">Supervisors Get Results in Seconds</h3>
+
+                {/* Plain English Box */}
+                <div className="plain-english-callout">
+                  <strong>💡 In Plain English:</strong> No more waiting 2 to 3 weeks for paper dossiers. Higher officials see results instantly on their computer screens. If an inspector flags a dangerous hazard like a blocked fire exit, supervisors receive an immediate red-flag alert.
+                </div>
 
                 {/* Live Surveillance Monitor */}
                 <div className="interactive-card">
-                  <div className="card-top-label font-mono">CENTRAL OVERSIGHT TELEMETRY</div>
+                  <div className="card-top-label font-mono">HEADQUARTERS LIVE MONITOR</div>
 
                   <div className="hq-metrics-strip">
                     <div className="hq-metric">
-                      <span className="font-mono text-xs text-slate-400">ACTIVE MISSIONS</span>
+                      <span className="font-mono text-xs text-slate-400">TODAY'S VISITS</span>
                       <span className="font-mono text-lg font-bold text-slate-900">142</span>
                     </div>
                     <div className="hq-metric">
-                      <span className="font-mono text-xs text-slate-400">COMPLIANCE PASS</span>
+                      <span className="font-mono text-xs text-slate-400">PASSED SAFETY</span>
                       <span className="font-mono text-lg font-bold text-emerald-600">96.4%</span>
                     </div>
                     <div className="hq-metric">
-                      <span className="font-mono text-xs text-slate-400">FLAGGED VIOLATIONS</span>
+                      <span className="font-mono text-xs text-slate-400">SAFETY ALERTS</span>
                       <span className="font-mono text-lg font-bold text-amber-600">5</span>
                     </div>
                   </div>
@@ -419,10 +429,10 @@ export default function InteractiveJourney() {
                     <div className="alert-ping-dot" />
                     <div>
                       <div className="font-semibold text-xs text-slate-900">
-                        INSTANT NOTIFICATION DISPATCHED
+                        INSTANT RED-FLAG ALERT DISPATCHED
                       </div>
                       <div className="text-xs text-slate-600">
-                        High-risk fire exit obstruction at MOSJE-001 routed to District Supervisor for escalation.
+                        Corridor lighting issue at South-East Delhi Center automatically routed to District Officer for immediate repair.
                       </div>
                     </div>
                   </div>
@@ -433,8 +443,8 @@ export default function InteractiveJourney() {
               <div className="journey-visual-col">
                 <div className="journey-cctv-frame">
                   <div className="journey-phone-bar font-mono text-xs">
-                    <span>HQ-SURVEILLANCE://MOSJE-001</span>
-                    <span className="text-red-500 font-bold">● REC LIVE</span>
+                    <span>HEADQUARTERS-VIEW://DELHI-001</span>
+                    <span className="text-red-500 font-bold">● LIVE VIDEO</span>
                   </div>
                   <video
                     src="/videos/cam1.webm"
@@ -445,8 +455,8 @@ export default function InteractiveJourney() {
                     className="journey-video"
                   />
                   <div className="journey-video-overlay font-mono text-xs">
-                    <span>CAM 01 · FACILITY ENTRANCE</span>
-                    <span className="text-emerald-400">30 FPS · 1080p</span>
+                    <span>CAMERA 1 · MAIN ENTRANCE</span>
+                    <span className="text-emerald-400">HD 1080p · LIVE</span>
                   </div>
                 </div>
               </div>
@@ -457,3 +467,4 @@ export default function InteractiveJourney() {
     </section>
   );
 }
+

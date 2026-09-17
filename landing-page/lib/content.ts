@@ -12,61 +12,61 @@ export const LINKS = {
   demo: 'https://youtu.be/nirikshan-sih-demo',
 } as const;
 
-// 01. The Problem — Editorial / Enterprise Analysis
+// 01. The Problem — Why Old Paper Inspections Fail
 export const problems = [
   {
     num: '01',
-    title: 'Unstructured inspections',
-    desc: 'Paper-based checklists and subjective notes cause wide variance in facility evaluations across jurisdictions.',
+    title: 'Ghost visits & fake check-ins',
+    desc: 'Inspectors can fill out paper reports claiming they visited a school or hospital without ever stepping foot on site.',
   },
   {
     num: '02',
-    title: 'Weak evidence trails',
-    desc: 'Traditional reports lack cryptographic binding between physical premises, verified timestamps, and captured photos.',
+    title: 'Unverified photos & paperwork',
+    desc: 'Paper forms can be altered, lost, or backdated. Photos can be downloaded from the internet or taken days before the audit.',
   },
   {
     num: '03',
-    title: 'Delayed verification',
-    desc: 'Supervisory headquarters often receive inspection findings days or weeks after field visits, delaying corrective action.',
+    title: 'Weeks of postal delay',
+    desc: 'Paper reports take 1 to 2 weeks to reach government supervisors by mail, leaving urgent safety violations unaddressed.',
   },
   {
     num: '04',
-    title: 'Limited accountability',
-    desc: 'Without automated dual-factor geo-presence gates, physical attendance at remote facilities cannot be definitively proven.',
+    title: 'Guesswork & personal bias',
+    desc: 'Without a clear standard, different inspectors give completely different ratings based on memory or personal mood.',
   },
 ] as const;
 
-// 02. How NIRIKSHAN Works — Connected Operational Timeline
+// 02. How NIRIKSHAN Works — 5 Simple Steps From Start to Finish
 export const workflowSteps = [
   {
     step: '01',
-    name: 'Capture',
-    category: 'ASSIGNMENT',
-    desc: 'Unannounced or scheduled duty orders are cryptographically pushed to the officer’s bound device.',
+    name: 'Assign',
+    category: 'STEP 1: DUTY ORDERS',
+    desc: 'Supervisors assign facility visits directly to the inspector’s verified government smartphone.',
   },
   {
     step: '02',
-    name: 'Verify',
-    category: 'GEOFENCE GATE',
-    desc: 'Physical presence is confirmed via 150m GPS boundary check and premises QR token validation.',
+    name: 'Arrive',
+    category: 'STEP 2: LOCATION LOCK',
+    desc: 'App confirms the officer is within 150 meters and scans the wall QR code before unlocking.',
   },
   {
     step: '03',
     name: 'Inspect',
-    category: 'STATUTORY AUDIT',
-    desc: 'Officer completes standardized Ministry checklists with real-time on-device compliance scoring.',
+    category: 'STEP 3: SIMPLE CHECKLIST',
+    desc: 'Officer checks fire safety, hygiene, and facilities with easy one-tap Pass, Attention, or Fail buttons.',
   },
   {
     step: '04',
-    name: 'Review',
-    category: 'EVIDENCE SEAL',
-    desc: 'Geo-tagged media and checklist logs are compiled into an immutable SHA-256 sealed audit package.',
+    name: 'Secure',
+    category: 'STEP 4: TAMPER-PROOF STAMP',
+    desc: 'Photos are stamped with exact GPS coordinates and time, locked so they cannot be edited or faked.',
   },
   {
     step: '05',
-    name: 'Act',
-    category: 'SUPERVISION',
-    desc: 'High-risk violations trigger instantaneous WebSockets alerts on the central administrative console.',
+    name: 'Notify',
+    category: 'STEP 5: INSTANT REPORT',
+    desc: 'Supervisors receive the full report in seconds and get instant alerts if safety rules are broken.',
   },
 ] as const;
 
@@ -88,108 +88,108 @@ export const productCapabilities: CapabilityItem[] = [
   {
     id: 'auth',
     stepNumber: '01',
-    category: 'IDENTITY & ACCESS',
-    title: 'Zero-Trust Officer Login & Device Binding',
+    category: 'VERIFIED SIGN-IN',
+    title: 'Verified Officer Sign-In',
     description:
-      'Multi-tier authentication verifying field inspector credentials before granting access to sensitive statutory facility audits.',
+      'Every officer logs in using their government ID on their assigned phone. The app locks to their phone hardware so nobody else can take their place.',
     image: '/app-screen-1-login.png',
     specs: [
       {
-        label: 'DEVICE BINDING',
-        value: 'App binds to device hardware UUID to prevent proxy logins and credential sharing.',
+        label: 'PHONE LOCK',
+        value: 'App binds to the officer’s phone hardware to prevent sharing logins or faking accounts.',
       },
       {
-        label: 'BEARER TOKENS',
-        value: 'Short-lived JWT tokens with automatic rotation and cryptographic signing.',
+        label: 'SECURE SESSIONS',
+        value: 'Automatic session security protects official records even if the phone is lost.',
       },
       {
-        label: 'ANTI-SPOOFING',
-        value: 'Active root, emulator, and mock-GPS application detection blocks tampered runs.',
+        label: 'ANTI-CHEAT',
+        value: 'Detects and immediately blocks fake-location apps, mock GPS, and computer emulators.',
       },
       {
-        label: 'AUDIT TRAIL',
-        value: 'Every login attempt is timestamped and geo-recorded in the central security ledger.',
+        label: 'AUDIT LOG',
+        value: 'Every sign-in attempt is recorded with time and location in the central government ledger.',
       },
     ],
   },
   {
     id: 'presence',
     stepNumber: '02',
-    category: 'PHYSICAL PRESENCE',
-    title: 'Live Task Allocation & Geo-Presence Gate',
+    category: 'PHYSICAL ARRIVAL',
+    title: 'Arrival at Facility (150m GPS + Wall QR)',
     description:
-      'Dynamic duty dispatch calculating real-time distance from target facilities and enforcing physical premises verification.',
+      'To prevent fake check-ins from home, the officer must physically reach the building within 150 meters and scan the official QR code on site.',
     image: '/app-screen-2-dashboard.png',
     specs: [
       {
-        label: 'GEO-PRESENCE',
-        value: 'Inspection checklist unlock requires active presence within 150-meter GPS radius.',
+        label: '150m GPS LOCK',
+        value: 'The inspection form stays locked until satellite GPS confirms the officer is at the building.',
       },
       {
-        label: 'PREMISES QR',
-        value: 'Encrypted facility QR code scan prevents remote or pre-recorded audit submissions.',
+        label: 'WALL QR CODE',
+        value: 'Scanning the facility wall QR code proves the inspector is standing directly at the entrance.',
       },
       {
-        label: 'LIVE TELEMETRY',
-        value: 'Device battery, network strength, and GPS accuracy stream securely to supervisory HQ.',
+        label: 'PHONE HEALTH',
+        value: 'Phone battery, GPS signal quality, and network status are visible to supervisors.',
       },
       {
-        label: 'DUTY DISPATCH',
-        value: 'Supervisors assign unannounced visits pushed instantly without manual app reloads.',
+        label: 'DIRECT DISPATCH',
+        value: 'Supervisors can assign urgent or surprise inspections that appear on the officer’s phone instantly.',
       },
     ],
   },
   {
     id: 'checklist',
     stepNumber: '03',
-    category: 'COMPLIANCE AUDIT',
-    title: 'Standardized Checklist & Real-Time Scoring',
+    category: 'DIGITAL AUDIT',
+    title: 'One-Tap Checklist & Automatic Scoring',
     description:
-      'Interactive digital inspection framework enforcing mandatory statutory guidelines with instant compliance calculation and offline resilience.',
+      'The officer inspects fire exits, clean water, first aid, and registers using clear yes/no buttons. The safety score updates automatically without guesswork.',
     image: '/app-screen-3-audit.png',
     specs: [
       {
-        label: 'STATUTORY RULES',
-        value: 'Ministry-approved evaluation criteria covering Fire & Safety, Sanitation, and Infrastructure.',
+        label: 'STANDARD RULES',
+        value: 'Clear guidelines covering Fire Safety, Cleanliness, First Aid, and Emergency Exits.',
       },
       {
-        label: 'REAL-TIME SCORING',
-        value: 'Weighted scoring engine calculates compliance metrics deterministically on-device.',
+        label: 'INSTANT SCORE',
+        value: 'Scores are calculated automatically by computer—preventing biased grades or altered results.',
       },
       {
-        label: 'OFFLINE CACHE',
-        value: 'Encrypted local cache allows uninterrupted audits in basements and remote dead zones.',
+        label: 'WORKS OFFLINE',
+        value: 'Inspectors can complete the checklist even in underground basements with zero phone signal.',
       },
       {
-        label: 'MANDATORY MEDIA',
-        value: 'Deficiencies and violations mandate photographic evidence stamped with EXIF metadata.',
+        label: 'MANDATORY PROOF',
+        value: 'Any failed item requires snapping a live photo on the spot before the report can be submitted.',
       },
     ],
   },
   {
     id: 'report',
     stepNumber: '04',
-    category: 'VERIFICATION & HQ OVERSIGHT',
-    title: 'Geo-Verified Audit Report & Instant Oversight',
+    category: 'INSTANT DELIVERY',
+    title: 'Instant Report Delivered to Head Office',
     description:
-      'Cryptographically sealed inspection summary certifying physical presence and streaming findings immediately to the ministry portal.',
+      'The completed inspection is sealed with a digital tamper-proof lock and delivered to the central state dashboard in seconds.',
     image: '/app-screen-4-report.png',
     specs: [
       {
-        label: 'IMMUTABLE RECORD',
-        value: 'Inspection bundle sealed with SHA-256 hash and officer digital signature.',
+        label: 'PERMANENT RECORD',
+        value: 'The inspection report is sealed digitally and cannot be altered or deleted afterwards.',
       },
       {
-        label: 'ZERO-LATENCY ALERT',
-        value: 'Central dashboard alerted in sub-second latency when critical violations are flagged.',
+        label: 'INSTANT ALERT',
+        value: 'Headquarters receives an immediate red-flag alert if critical safety violations are found.',
       },
       {
-        label: 'PRESENCE LOCK',
-        value: 'Certifies verified on-site presence at the exact moment of audit submission.',
+        label: 'GPS PROOF',
+        value: 'Certifies the exact satellite location and time when the report was submitted.',
       },
       {
-        label: 'CLOUD REPLICATION',
-        value: 'Automatic synchronization to MongoDB Atlas and encrypted Cloudinary media archives.',
+        label: 'CLOUD BACKUP',
+        value: 'Safely saved to government cloud servers with encrypted photo storage.',
       },
     ],
   },
@@ -205,104 +205,104 @@ export interface SecurityFeature {
 
 export const securityArchitecture: SecurityFeature[] = [
   {
-    title: 'Device-Bound Authentication',
+    title: 'Locked to Registered Government Phones',
+    category: 'DEVICE SECURITY',
+    description: 'Each officer login is tied strictly to their assigned smartphone. It cannot be used from random laptops, personal tablets, or shared accounts.',
+    standard: 'Device Fingerprint',
+  },
+  {
+    title: 'Must Be On Site (150m GPS + QR Code)',
+    category: 'LOCATION PROOF',
+    description: 'Officers must stand within 150 meters of the building and scan the physical wall QR code before the checklist can even open.',
+    standard: '150m GPS Boundary',
+  },
+  {
+    title: 'Tamper-Proof Live Photos',
+    category: 'PHOTO EVIDENCE',
+    description: 'Photos must be snapped live inside the app. Time, date, and exact GPS coordinates are watermarked directly on the image so old gallery pictures cannot be used.',
+    standard: 'Live Watermarking',
+  },
+  {
+    title: 'Permanent Tamper-Proof Audit Trail',
+    category: 'TRANSPARENCY',
+    description: 'Every inspection report is locked with a permanent digital seal. Reports cannot be secretly altered or deleted after submission.',
+    standard: 'Tamper-Proof Seal',
+  },
+  {
+    title: 'Clear Roles for Every Level',
     category: 'ACCESS CONTROL',
-    description: 'Hardware UUID fingerprinting ensures officer credentials can only operate on authorized physical hardware.',
-    standard: 'FIPS 140-2 / PKI',
+    description: 'Field officers conduct visits, zonal directors review reports, and ministry heads oversee state-wide compliance with protected permissions.',
+    standard: 'Secure Permissions',
   },
   {
-    title: 'Dual-Factor Geo-Presence',
-    category: 'LOCATION VERIFICATION',
-    description: 'Requires synchronous validation of 150m GPS geofencing and physical facility QR code challenge.',
-    standard: 'WGS-84 / Euclidean Gate',
-  },
-  {
-    title: 'Timestamped EXIF Evidence',
-    category: 'DATA INTEGRITY',
-    description: 'All captured photographs are watermarked and cryptographically tagged with GPS coordinates and network UTC time.',
-    standard: 'EXIF 2.32 / ISO 8601',
-  },
-  {
-    title: 'Immutable Audit Trail',
-    category: 'COMPLIANCE',
-    description: 'Every operational action—from assignment to resolution—is logged in a tamper-resistant sequential ledger.',
-    standard: 'SHA-256 Hashing',
-  },
-  {
-    title: 'Role-Based Access Control',
-    category: 'GOVERNANCE',
-    description: 'Strict administrative segregation between Field Officers, Zonal Supervisors, and National Overseers.',
-    standard: 'RBAC / JWT Bearer',
-  },
-  {
-    title: 'Offline-First Encrypted Cache',
-    category: 'AVAILABILITY',
-    description: 'Local SQLite/AsyncStorage storage encrypted at rest for continuous operations without active network connectivity.',
-    standard: 'AES-256 Local Vault',
+    title: 'Works Completely Without Internet',
+    category: 'OFFLINE READY',
+    description: 'If an inspector is in a remote village or underground basement with zero signal, the app works smoothly offline and syncs safely when signal returns.',
+    standard: 'Offline Storage',
   },
 ];
 
-// 05. Measurable Outcomes / Impact
+// 05. Measurable Outcomes / Real-World Benefits
 export const impactMetrics = [
   {
     metric: 'Instant',
-    label: 'Digital Dispatch vs Paper',
-    description: 'Eliminates 7–14 day turnaround delays inherent in paper checklists and manual data entry.',
+    label: 'Immediate Delivery',
+    description: 'Inspection reports arrive at headquarters in seconds, replacing 2-week postal mail delays.',
   },
   {
     metric: '100%',
-    label: 'Standardized Compliance',
-    description: 'Rigid statutory checklists prevent subjective reporting variance across field officers.',
+    label: 'Fair & Standardized',
+    description: 'Every hospital, school, and facility is evaluated using the exact same transparent rules.',
   },
   {
     metric: 'Zero',
-    label: 'Proxy Inspection Tolerance',
-    description: 'Mandatory 150m geofence and premises QR code prevents off-site or falsified visits.',
+    label: 'No Fake Check-ins',
+    description: 'Inspectors must physically be within 150 meters of the building to unlock the checklist.',
   },
   {
     metric: '< 1s',
-    label: 'HQ Violation Notification',
-    description: 'Real-time WebSocket alerts allow immediate supervisory escalation for severe non-compliance.',
+    label: 'Instant Safety Alerts',
+    description: 'Dangerous violations trigger immediate red-flag warnings directly on the supervisor’s screen.',
   },
 ] as const;
 
-// 06. Stakeholder FAQ
+// 06. Common Questions in Plain English
 export const faqItems = [
   {
     id: '01',
-    question: 'How does NIRIKSHAN verify an inspector’s physical presence?',
+    question: 'How does NIRIKSHAN prove an inspector actually visited the building?',
     answer:
-      'NIRIKSHAN enforces a dual-factor physical presence gate. The officer must physically scan an encrypted facility QR code while their mobile device is confirmed inside a 150-meter GPS geofence. The inspection checklist cannot be opened if either verification factor fails.',
+      'NIRIKSHAN uses two foolproof checks: First, the officer’s phone must be confirmed within 150 meters of the building via satellite GPS. Second, the officer must physically scan a unique QR code mounted on the facility wall. The inspection checklist cannot open unless both checks pass.',
   },
   {
     id: '02',
-    question: 'How does the platform operate in areas with no cellular network?',
+    question: 'What happens if there is no mobile network or internet on site?',
     answer:
-      'NIRIKSHAN is designed with an offline-first architecture. Once duty orders are received, the full statutory checklist, facility parameters, and scoring logic operate entirely offline. When connection is restored, data and photos are securely synced with verified timestamps.',
+      'NIRIKSHAN works 100% offline. Once assigned, the officer can complete the entire inspection, score the facility, and snap evidence photos even in basements or remote rural areas with zero signal. Everything automatically syncs to headquarters the moment an internet connection is found.',
   },
   {
     id: '03',
-    question: 'Can an officer share or swap login credentials to fake an audit?',
+    question: 'Can someone else take the inspection on the officer’s behalf?',
     answer:
-      'No. The application binds directly to the authorized mobile device’s hardware UUID. Login attempts from unapproved or spoofed hardware are blocked, and mock-GPS / developer emulator detection actively stops location falsification.',
+      'No. The app is securely locked to the officer’s specific registered government smartphone. It cannot be opened on any other phone or computer, and built-in anti-cheat tools block fake GPS apps and emulator software.',
   },
   {
     id: '04',
-    question: 'How is photographic evidence secured against alteration or gallery uploads?',
+    question: 'Can an officer upload old photos from their phone gallery or WhatsApp?',
     answer:
-      'All inspection photographs must be taken directly through the app’s controlled camera interface. The image is immediately watermarked and tagged with GPS coordinates, elevation, timestamp, and officer ID before being cryptographically hashed.',
+      'No. All photos must be captured live inside the NIRIKSHAN app camera. Each photo is permanently stamped with the exact date, time, and GPS coordinates right on the image, making it impossible to upload old or fake photos.',
   },
   {
     id: '05',
-    question: 'Who has access to inspection data and real-time alerts?',
+    question: 'Who can see the inspection reports and scores?',
     answer:
-      'Access is strictly governed through Role-Based Access Control (RBAC). Field officers only see assigned duties, while designated Zonal Supervisors and Central Ministry Administrators monitor live progress, review flagged deficiencies, and access full audit logs.',
+      'Only authorized government officials. Field officers only see their own assigned duties, while District and State Supervisors have a secure online portal to review scores, inspect photos, and monitor city-wide compliance in real time.',
   },
   {
     id: '06',
-    question: 'How does live CCTV facility monitoring integrate with the inspection suite?',
+    question: 'Why does NIRIKSHAN include live facility cameras?',
     answer:
-      'Authorized facilities feature integrated WebRTC/RTSP video gateways. Supervisors can observe live premises feeds from the admin command center during or prior to field inspections to verify occupancy and activity.',
+      'Authorized government facilities have live video feeds connected to the supervisor’s central dashboard. Supervisors can check real-time conditions on site during or before visits to confirm activity without traveling.',
   },
 ] as const;
 
@@ -316,28 +316,28 @@ export interface TechItem {
 
 export const techStackData: TechItem[] = [
   {
-    layer: 'Field Client',
-    tech: 'React Native & Expo',
-    role: 'Mobile Inspection Engine',
-    specs: 'Hardware UUID binding, on-device geofence calculation, offline storage, camera control.',
+    layer: 'Field Officer App',
+    tech: 'React Native (Android)',
+    role: 'Mobile Inspection App',
+    specs: 'Works offline, checks 150m GPS distance, locks to phone hardware, takes watermarked photos.',
   },
   {
-    layer: 'Application Gateway',
+    layer: 'Secure Head Office API',
     tech: 'Fastify & Node.js',
-    role: 'High-Throughput API Gateway',
-    specs: 'Asynchronous event pipeline, schema validation, rate limiting, JWT authentication.',
+    role: 'Central Server',
+    specs: 'Receives reports securely, blocks unauthorized access, instantly alerts supervisors of violations.',
   },
   {
-    layer: 'Real-Time Sync',
+    layer: 'Live Communication',
     tech: 'WebSockets & WebRTC',
-    role: 'Telemetry & Media Feeds',
-    specs: 'Low-latency officer dispatch, violation event broadcast, live CCTV video streaming.',
+    role: 'Live Cameras & Radar',
+    specs: 'Streams live CCTV facility camera feeds and real-time officer check-in alerts to headquarters.',
   },
   {
-    layer: 'Database & Ledger',
-    tech: 'MongoDB Atlas',
-    role: 'Document & Audit Ledger',
-    specs: 'Geospatial indexing (2dsphere), encrypted audit logging, high-availability replication.',
+    layer: 'Central Database',
+    tech: 'MongoDB Atlas Cloud',
+    role: 'Permanent Record Ledger',
+    specs: 'Stores inspection scores, GPS history, and photo archives with high-security encryption.',
   },
 ];
 

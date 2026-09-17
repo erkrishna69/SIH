@@ -49,7 +49,7 @@ export default function HeroPreview() {
                 <line x1="16" y1="13" x2="8" y2="13" />
                 <line x1="16" y1="17" x2="8" y2="17" />
               </svg>
-              <span>Field Audit Console</span>
+              <span>📋 Live Inspection</span>
             </button>
 
             <button
@@ -67,7 +67,7 @@ export default function HeroPreview() {
                 <line x1="17" y1="17" x2="22" y2="17" />
                 <line x1="17" y1="7" x2="22" y2="7" />
               </svg>
-              <span>Live CCTV Gateway</span>
+              <span>📹 Facility Camera</span>
             </button>
 
             <button
@@ -81,13 +81,13 @@ export default function HeroPreview() {
                 <circle cx="12" cy="12" r="2" />
                 <line x1="12" y1="2" x2="12" y2="12" />
               </svg>
-              <span>150m Geo-Radar</span>
+              <span>📍 150m Location Radar</span>
             </button>
           </div>
 
           <div className="console-status-pill">
             <span className="status-ping" />
-            <span>LIVE HQ DISPATCH</span>
+            <span>LIVE PREVIEW</span>
           </div>
         </div>
 
@@ -96,20 +96,20 @@ export default function HeroPreview() {
           {/* Metadata Bar */}
           <div className="console-meta-ribbon">
             <div className="meta-cell">
-              <span className="meta-label font-mono">INSPECTION FILE</span>
+              <span className="meta-label font-mono">INSPECTION ID</span>
               <span className="meta-val font-mono">INS-2026-0942</span>
             </div>
             <div className="meta-cell">
-              <span className="meta-label font-mono">PREMISES TARGET</span>
-              <span className="meta-val font-mono">MOSJE-001 · SE-DELHI</span>
+              <span className="meta-label font-mono">FACILITY VISITED</span>
+              <span className="meta-val font-mono">South-East Delhi Center</span>
             </div>
             <div className="meta-cell">
-              <span className="meta-label font-mono">OFFICER BADGE</span>
-              <span className="meta-val">Insp. V. Malhotra (DL-9012)</span>
+              <span className="meta-label font-mono">GOVT. INSPECTOR</span>
+              <span className="meta-val">Insp. Vikram Malhotra</span>
             </div>
             <div className="meta-cell">
-              <span className="meta-label font-mono">TIME (IST)</span>
-              <span className="meta-val font-mono">{currentTime}</span>
+              <span className="meta-label font-mono">LIVE TIME</span>
+              <span className="meta-val font-mono">{currentTime} IST</span>
             </div>
           </div>
 
@@ -125,8 +125,8 @@ export default function HeroPreview() {
                     </svg>
                   </div>
                   <div>
-                    <div className="gate-title">GPS GEOFENCE VALIDATED</div>
-                    <div className="gate-desc">14.2 m from facility center (150m boundary unlocked)</div>
+                    <div className="gate-title">PHYSICAL PRESENCE PROVEN</div>
+                    <div className="gate-desc">Officer is 14.2 meters from the door (Must be within 150m)</div>
                   </div>
                 </div>
 
@@ -137,8 +137,8 @@ export default function HeroPreview() {
                     </svg>
                   </div>
                   <div>
-                    <div className="gate-title">PREMISES QR CHALLENGE</div>
-                    <div className="gate-desc">Scanned: NIRIKSHAN:MOSJE-001 · Signature Valid</div>
+                    <div className="gate-title">WALL QR CODE SCANNED</div>
+                    <div className="gate-desc">Facility token verified on-site · Cannot be scanned from home</div>
                   </div>
                 </div>
               </div>
@@ -148,8 +148,8 @@ export default function HeroPreview() {
                 {/* Statutory Checklist */}
                 <div className="console-panel">
                   <div className="panel-header">
-                    <span className="panel-title">Statutory Audit Scoring</span>
-                    <span className="panel-tag status-pass font-mono">10/10 EVALUATED</span>
+                    <span className="panel-title">Safety & Cleanliness Evaluation</span>
+                    <span className="panel-tag status-pass font-mono">10/10 CHECKED</span>
                   </div>
 
                   <div className="scoring-summary">
@@ -158,30 +158,30 @@ export default function HeroPreview() {
                       <span className="score-denom font-mono">/ 100</span>
                     </div>
                     <div className="score-text">
-                      <div className="score-grade font-semibold text-slate-900">STATUTORY PASS</div>
-                      <div className="score-sub text-slate-500 text-xs">Fire safety, sanitation, & physical occupancy validated.</div>
+                      <div className="score-grade font-semibold text-slate-900">OFFICIAL PASS</div>
+                      <div className="score-sub text-slate-500 text-xs">Fire exits, drinking water, and facilities certified.</div>
                     </div>
                   </div>
 
                   <div className="checklist-preview-list">
                     <div className="check-row">
                       <span className="check-bullet pass">✓</span>
-                      <span className="check-name">Emergency Evacuation Exit Signage & Clear Access</span>
+                      <span className="check-name">Emergency fire exit unblocked & clearly lit</span>
                       <span className="check-badge pass">PASS</span>
                     </div>
                     <div className="check-row">
                       <span className="check-bullet pass">✓</span>
-                      <span className="check-name">Dual Fire Extinguisher Refill & Inspection Seals</span>
+                      <span className="check-name">Fire extinguisher refill seals active & inspected</span>
                       <span className="check-badge pass">PASS</span>
                     </div>
                     <div className="check-row">
                       <span className="check-bullet warn">!</span>
-                      <span className="check-name">Secondary Entry CCTV Angle & Lighting Coverage</span>
+                      <span className="check-name">Corridor lighting requires maintenance</span>
                       <span className="check-badge warn">ATTN</span>
                     </div>
                     <div className="check-row">
                       <span className="check-bullet pass">✓</span>
-                      <span className="check-name">Medical Isolation Bay & First Aid Inventory</span>
+                      <span className="check-name">First aid kit & clean drinking water available</span>
                       <span className="check-badge pass">PASS</span>
                     </div>
                   </div>
@@ -190,31 +190,31 @@ export default function HeroPreview() {
                 {/* Evidence Photo */}
                 <div className="console-panel">
                   <div className="panel-header">
-                    <span className="panel-title">Geo-Tagged Evidence</span>
-                    <span className="panel-tag font-mono text-xs">EXIF CERTIFIED</span>
+                    <span className="panel-title">Tamper-Proof Photo Proof</span>
+                    <span className="panel-tag font-mono text-xs">GPS CERTIFIED</span>
                   </div>
 
                   <div className="evidence-preview-card">
                     <div className="evidence-img-container">
                       <img src="/hero-inspection.jpg" alt="Inspection photo" className="evidence-img" />
                       <div className="evidence-overlay">
-                        <span className="overlay-badge font-mono">WATERMARKED</span>
+                        <span className="overlay-badge font-mono">LIVE STAMP</span>
                         <span className="overlay-coords font-mono">28.5577° N, 77.3745° E</span>
                       </div>
                     </div>
 
                     <div className="evidence-metadata">
                       <div className="ev-row">
-                        <span className="ev-lbl font-mono">SHA-256</span>
-                        <span className="ev-val font-mono">8f2a...c041</span>
+                        <span className="ev-lbl font-mono">Tamper Lock</span>
+                        <span className="ev-val font-mono text-emerald-700 font-semibold">Verified Digital Seal</span>
                       </div>
                       <div className="ev-row">
-                        <span className="ev-lbl font-mono">Device ID</span>
-                        <span className="ev-val font-mono">SM-A546E-09b3</span>
+                        <span className="ev-lbl font-mono">Officer Phone</span>
+                        <span className="ev-val font-mono">Govt. Phone #09B3</span>
                       </div>
                       <div className="ev-row">
-                        <span className="ev-lbl font-mono">Audit State</span>
-                        <span className="ev-val font-semibold text-emerald-700">CERTIFIED ON-SITE</span>
+                        <span className="ev-lbl font-mono">Photo Source</span>
+                        <span className="ev-val font-semibold text-emerald-700">Live Camera Only (No Gallery)</span>
                       </div>
                     </div>
                   </div>
@@ -222,9 +222,9 @@ export default function HeroPreview() {
                   <div className="console-action-footer">
                     <div className="action-status-indicator">
                       <span className="status-dot-emerald" />
-                      <span className="text-xs text-slate-700 font-medium">Synced with State Ministry Gateway</span>
+                      <span className="text-xs text-slate-700 font-medium">Delivered to Ministry in 38ms</span>
                     </div>
-                    <span className="font-mono text-xs text-slate-400">LATENCY: 38ms</span>
+                    <span className="font-mono text-xs text-slate-400">NO DELAY</span>
                   </div>
                 </div>
               </div>
@@ -249,10 +249,10 @@ export default function HeroPreview() {
                 <div className="cctv-osd-top">
                   <div className="cctv-rec-indicator">
                     <span className="rec-dot-blinking" />
-                    <span className="font-mono text-xs font-bold text-red-500">LIVE REC</span>
+                    <span className="font-mono text-xs font-bold text-red-500">LIVE FEED</span>
                   </div>
                   <div className="cctv-cam-title font-mono text-xs text-white">
-                    FACILITY MOSJE-001 // SEC-CAM-{selectedCam.includes('cam1') ? '01' : selectedCam.includes('cam2') ? '02' : '03'}
+                    SOUTH-EAST DELHI FACILITY // {selectedCam.includes('cam1') ? 'MAIN ENTRANCE' : selectedCam.includes('cam2') ? 'CORRIDOR' : 'ENTRY GATE'}
                   </div>
                   <div className="cctv-clock font-mono text-xs text-emerald-400">
                     2026-09-17 {currentTime} IST
@@ -261,37 +261,37 @@ export default function HeroPreview() {
 
                 <div className="cctv-osd-bottom">
                   <div className="font-mono text-xs text-slate-300">
-                    STATUS: MOTION DETECTED · RTSP/WEBRTC STREAMING
+                    PURPOSE: SUPERVISORS CAN VERIFY ON-SITE ACTIVITY REMOTELY
                   </div>
                   <div className="font-mono text-xs text-slate-300">
-                    1080p @ 30 FPS · BITRATE: 2.1 Mbps
+                    STREAM QUALITY: HD 1080p
                   </div>
                 </div>
               </div>
 
               {/* Camera Switcher Strip */}
               <div className="cctv-cam-selector-strip">
-                <span className="font-mono text-xs text-slate-500 mr-2">SWITCH CHANNEL:</span>
+                <span className="font-mono text-xs text-slate-500 mr-2">CHOOSE CAMERA VIEW:</span>
                 <button
                   type="button"
                   className={`cam-switch-btn ${selectedCam.includes('cam1') ? 'active' : ''}`}
                   onClick={() => setSelectedCam('/videos/cam1.webm')}
                 >
-                  CAM 01: Main Facility Bay
+                  Camera 1: Main Entrance
                 </button>
                 <button
                   type="button"
                   className={`cam-switch-btn ${selectedCam.includes('cam2') ? 'active' : ''}`}
                   onClick={() => setSelectedCam('/videos/cam2.mp4')}
                 >
-                  CAM 02: Verification Corridor
+                  Camera 2: Hallway Corridor
                 </button>
                 <button
                   type="button"
                   className={`cam-switch-btn ${selectedCam.includes('cam3') ? 'active' : ''}`}
                   onClick={() => setSelectedCam('/videos/cam3.mp4')}
                 >
-                  CAM 03: Entry Gate
+                  Camera 3: Gate 1
                 </button>
               </div>
             </div>
@@ -312,49 +312,49 @@ export default function HeroPreview() {
                   {/* Target Facility Marker (Center) */}
                   <div className="radar-target-marker">
                     <div className="target-core" />
-                    <span className="target-tag font-mono">MOSJE-001 (HQ)</span>
+                    <span className="target-tag font-mono">Facility Center (Delhi)</span>
                   </div>
 
                   {/* Field Officer Marker */}
                   <div className="radar-officer-marker">
                     <div className="officer-core" />
                     <div className="officer-beacon-pulse" />
-                    <span className="officer-tag font-mono">DL-IND-9012 (14.2m)</span>
+                    <span className="officer-tag font-mono">Officer (14.2m away)</span>
                   </div>
 
                   {/* Geofence Boundary Label */}
                   <div className="radar-boundary-label font-mono">
-                    150M STATUTORY GEOFENCE PERIMETER
+                    150-METER REQUIRED PROXIMITY ZONE
                   </div>
                 </div>
 
                 {/* Telemetry Readout Side */}
                 <div className="radar-telemetry-sidebar">
-                  <div className="telemetry-block-head font-mono">GEOSPATIAL TELEMETRY</div>
+                  <div className="telemetry-block-head font-mono">HOW LOCATION PROOF WORKS</div>
 
                   <div className="telemetry-stat-row">
-                    <span className="t-lbl">Current Distance</span>
-                    <span className="t-val font-mono text-emerald-600 font-bold">14.2 meters</span>
+                    <span className="t-lbl">Distance to building</span>
+                    <span className="t-val font-mono text-emerald-600 font-bold">14.2 meters away</span>
                   </div>
                   <div className="telemetry-stat-row">
-                    <span className="t-lbl">Geofence Radius</span>
-                    <span className="t-val font-mono">150.0 meters</span>
+                    <span className="t-lbl">Required radius</span>
+                    <span className="t-val font-mono">Within 150 meters</span>
                   </div>
                   <div className="telemetry-stat-row">
-                    <span className="t-lbl">Satellite GPS Fix</span>
-                    <span className="t-val font-mono">11 SVs (Accuracy: 3.2m)</span>
+                    <span className="t-lbl">Satellite GPS accuracy</span>
+                    <span className="t-val font-mono">High Precision (11 Satellites)</span>
                   </div>
                   <div className="telemetry-stat-row">
-                    <span className="t-lbl">Euclidean Proximity</span>
-                    <span className="t-val font-mono text-emerald-600 font-semibold">INSIDE BOUNDS</span>
+                    <span className="t-lbl">Presence check</span>
+                    <span className="t-val font-mono text-emerald-600 font-semibold">INSIDE PERIMETER (OK)</span>
                   </div>
                   <div className="telemetry-stat-row">
-                    <span className="t-lbl">Mock Location Check</span>
-                    <span className="t-val font-mono text-emerald-600">ZERO SPOOFING DETECTED</span>
+                    <span className="t-lbl">Fake GPS detection</span>
+                    <span className="t-val font-mono text-emerald-600">ZERO FAKE APPS FOUND</span>
                   </div>
 
                   <div className="radar-status-box font-mono">
-                    [GATE STATUS: UNLOCKED] Officer is physically present within registered premises bounds.
+                    [CHECKLIST UNLOCKED] The officer is standing directly on site. If the officer leaves the 150-meter perimeter, the app immediately locks the inspection form.
                   </div>
                 </div>
               </div>
@@ -365,3 +365,4 @@ export default function HeroPreview() {
     </div>
   );
 }
+

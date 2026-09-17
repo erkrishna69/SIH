@@ -106,11 +106,11 @@ export default function WorkflowStepper() {
       {/* Operational Stage Highlight Box */}
       <div className="timeline-active-callout">
         <div className="callout-header">
-          <span className="callout-eyebrow font-mono">ACTIVE OPERATIONAL PHASE · STEP {workflowSteps[activeStep].step}</span>
+          <span className="callout-eyebrow font-mono">STEP {workflowSteps[activeStep].step} IN ACTION</span>
           <span className="callout-badge">{workflowSteps[activeStep].category}</span>
         </div>
         <div className="callout-body">
-          <h4 className="callout-title">{workflowSteps[activeStep].name}: Standard Operating Procedure</h4>
+          <h4 className="callout-title">{workflowSteps[activeStep].name}: What Happens Here</h4>
           <p className="callout-desc">{workflowSteps[activeStep].desc}</p>
         </div>
       </div>
