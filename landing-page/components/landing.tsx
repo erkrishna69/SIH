@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import LiveTelemetryTicker from './LiveTelemetryTicker';
 import HeroPreview from './HeroPreview';
-import WorkflowStepper from './workflow-stepper';
 import InteractiveJourney from './InteractiveJourney';
 import OperationalComparison from './OperationalComparison';
 import TechnologySection from './technology';
@@ -38,7 +36,7 @@ export default function Landing() {
             </div>
             <div className="brand-labels">
               <span className="brand-name">NIRIKSHAN</span>
-              <span className="brand-sub font-mono">DIGITAL INSPECTION INFRASTRUCTURE</span>
+              <span className="brand-sub font-mono">DIGITAL INSPECTION PLATFORM</span>
             </div>
           </a>
 
@@ -49,9 +47,6 @@ export default function Landing() {
             </a>
             <a href="#how-it-works" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               How It Works
-            </a>
-            <a href="#journey" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
-              Live Simulator
             </a>
             <a href="#comparison" className="nav-item" onClick={() => setMobileMenuOpen(false)}>
               Old vs New
@@ -108,18 +103,15 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* 2. Live Technical Telemetry Bar */}
-      <LiveTelemetryTicker />
-
       <main>
-        {/* 3. Authoritative Hero Section */}
+        {/* 2. Hero Section */}
         <section className="hero-section">
           <div className="container hero-layout-grid">
             {/* Left Column: Mission Statement & Actions */}
             <div className="hero-copy-col">
               <div className="eyebrow-label">
                 <span className="eyebrow-dot" />
-                VERIFIED GOVERNMENT INSPECTION PLATFORM
+                DIGITAL INSPECTION PLATFORM
               </div>
 
               <h1 className="hero-heading">
@@ -127,24 +119,27 @@ export default function Landing() {
               </h1>
 
               <p className="hero-lead">
-                NIRIKSHAN ensures government officers actually visit hospitals, schools, and public facilities in person, captures tamper-proof live photos with GPS timestamps, and delivers instant inspection reports to headquarters in seconds—stopping fake check-ins and lost paperwork forever.
+                NIRIKSHAN ensures government officers actually visit hospitals, schools, and public facilities in person, captures tamper-proof live photos, and delivers instant inspection reports to headquarters in seconds.
               </p>
 
               <div className="hero-cta-group">
                 <a
-                  href={LINKS.login}
-                  target="_blank"
-                  rel="noreferrer"
+                  href="#how-it-works"
                   className="btn btn-primary"
                 >
-                  <span>Launch Admin Portal</span>
+                  <span>See How It Works</span>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M3 8h10M9 4l4 4-4 4" />
                   </svg>
                 </a>
 
-                <a href="#journey" className="btn btn-secondary">
-                  Try Interactive Simulator →
+                <a
+                  href={LINKS.login}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
+                  Admin Portal
                 </a>
               </div>
 
@@ -152,36 +147,36 @@ export default function Landing() {
               <div className="hero-specs-strip">
                 <div className="spec-pill">
                   <span className="spec-dot" />
-                  <span>📍 Must Be On Site (150m GPS)</span>
+                  <span>📍 150m GPS Lock</span>
                 </div>
                 <div className="spec-pill">
                   <span className="spec-dot" />
-                  <span>📷 Tamper-Proof Live Photos</span>
+                  <span>📷 Live Photo Proof</span>
                 </div>
                 <div className="spec-pill">
                   <span className="spec-dot" />
-                  <span>⚡ Instant Head Office Reports</span>
+                  <span>⚡ Instant Reports</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive Multi-Tab Operational Console */}
+            {/* Right Column: Interactive Console */}
             <div className="hero-visual-col">
               <HeroPreview />
             </div>
           </div>
         </section>
 
-        {/* 4. The Problem — Editorial / Enterprise Analysis */}
+        {/* 3. The Problem — Clean 3-Card Grid */}
         <section id="problem" className="section-pad section-problem">
           <div className="container">
-            <div className="problem-editorial-header">
+            <div className="problem-editorial-header text-center">
               <div className="eyebrow-label">THE PROBLEM WITH OLD PAPER AUDITS</div>
               <h2 className="editorial-title">
                 Paper inspections are easy to fake and slow to fix.
               </h2>
-              <p className="editorial-subtitle">
-                When government audits rely on paper registers and unverified gallery photos, supervisors cannot prove if an officer actually visited, and reports take weeks to reach decision-makers.
+              <p className="editorial-subtitle mx-auto">
+                When government audits rely on paper registers and unverified photos, supervisors cannot prove if an officer actually visited, and reports take weeks to arrive.
               </p>
             </div>
 
@@ -197,22 +192,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 5. How NIRIKSHAN Works — Process Timeline */}
-        <section id="how-it-works" className="section-pad section-how">
-          <div className="container">
-            <div className="section-header text-center">
-              <div className="eyebrow-label">HOW NIRIKSHAN WORKS</div>
-              <h2 className="section-title">5 Simple Steps From Start to Finish</h2>
-              <p className="section-subtitle mx-auto">
-                Every step from assigning an officer to delivering the final score to headquarters is automatic, physically verified, and impossible to cheat.
-              </p>
-            </div>
-
-            <WorkflowStepper />
-          </div>
-        </section>
-
-        {/* 6. Living Field Journey Simulator */}
+        {/* 4. Living Field Journey Simulator */}
         <InteractiveJourney />
 
         {/* 7. Operational Transformation Comparison */}

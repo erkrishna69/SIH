@@ -16,23 +16,18 @@ export const LINKS = {
 export const problems = [
   {
     num: '01',
-    title: 'Ghost visits & fake check-ins',
-    desc: 'Inspectors can fill out paper reports claiming they visited a school or hospital without ever stepping foot on site.',
+    title: 'Ghost Visits & Fake Check-ins',
+    desc: 'Paper forms allow inspectors to claim they visited a facility without ever setting foot on site.',
   },
   {
     num: '02',
-    title: 'Unverified photos & paperwork',
-    desc: 'Paper forms can be altered, lost, or backdated. Photos can be downloaded from the internet or taken days before the audit.',
+    title: 'Old Photos from WhatsApp & Albums',
+    desc: 'Old or unverified photos can be reused, with no proof of when or where they were actually taken.',
   },
   {
     num: '03',
-    title: 'Weeks of postal delay',
-    desc: 'Paper reports take 1 to 2 weeks to reach government supervisors by mail, leaving urgent safety violations unaddressed.',
-  },
-  {
-    num: '04',
-    title: 'Guesswork & personal bias',
-    desc: 'Without a clear standard, different inspectors give completely different ratings based on memory or personal mood.',
+    title: 'Weeks of Postal Mail Delays',
+    desc: 'Paper dossiers take 1 to 2 weeks to reach headquarters, leaving urgent safety violations completely unaddressed.',
   },
 ] as const;
 
@@ -207,37 +202,25 @@ export const securityArchitecture: SecurityFeature[] = [
   {
     title: 'Locked to Registered Government Phones',
     category: 'DEVICE SECURITY',
-    description: 'Each officer login is tied strictly to their assigned smartphone. It cannot be used from random laptops, personal tablets, or shared accounts.',
+    description: 'Each officer login is tied strictly to their assigned phone. Credentials cannot be shared or opened on unauthorized devices.',
     standard: 'Device Fingerprint',
   },
   {
     title: 'Must Be On Site (150m GPS + QR Code)',
     category: 'LOCATION PROOF',
-    description: 'Officers must stand within 150 meters of the building and scan the physical wall QR code before the checklist can even open.',
+    description: 'The officer must stand within 150 meters of the building and scan the physical wall QR code before the checklist unlocks.',
     standard: '150m GPS Boundary',
   },
   {
     title: 'Tamper-Proof Live Photos',
     category: 'PHOTO EVIDENCE',
-    description: 'Photos must be snapped live inside the app. Time, date, and exact GPS coordinates are watermarked directly on the image so old gallery pictures cannot be used.',
-    standard: 'Live Watermarking',
-  },
-  {
-    title: 'Permanent Tamper-Proof Audit Trail',
-    category: 'TRANSPARENCY',
-    description: 'Every inspection report is locked with a permanent digital seal. Reports cannot be secretly altered or deleted after submission.',
-    standard: 'Tamper-Proof Seal',
-  },
-  {
-    title: 'Clear Roles for Every Level',
-    category: 'ACCESS CONTROL',
-    description: 'Field officers conduct visits, zonal directors review reports, and ministry heads oversee state-wide compliance with protected permissions.',
-    standard: 'Secure Permissions',
+    description: 'Photos must be snapped live inside the app with GPS coordinates and date/time stamped directly on the image.',
+    standard: 'Live Watermark',
   },
   {
     title: 'Works Completely Without Internet',
     category: 'OFFLINE READY',
-    description: 'If an inspector is in a remote village or underground basement with zero signal, the app works smoothly offline and syncs safely when signal returns.',
+    description: 'Inspectors can complete the entire inspection offline in basements or rural areas, syncing automatically when signal returns.',
     standard: 'Offline Storage',
   },
 ];

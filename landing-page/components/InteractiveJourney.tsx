@@ -7,19 +7,17 @@ interface ChecklistItemState {
   title: string;
   category: string;
   status: 'pass' | 'attention' | 'fail';
-  weight: number;
 }
 
 export default function InteractiveJourney() {
   const [activeStep, setActiveStep] = useState<number>(0);
 
-  // Interactive Checklist State for Stage 3
+  // Interactive Checklist State for Step 3
   const [checklistItems, setChecklistItems] = useState<ChecklistItemState[]>([
-    { id: 'c1', title: 'Emergency fire exit clear & unlocked', category: 'FIRE SAFETY', status: 'pass', weight: 10 },
-    { id: 'c2', title: 'Perimeter boundary lights & security cameras', category: 'SECURITY', status: 'pass', weight: 10 },
-    { id: 'c3', title: 'Clean drinking water & working toilets', category: 'HEALTH & HYGIENE', status: 'pass', weight: 10 },
-    { id: 'c4', title: 'First aid medical supplies fully stocked', category: 'MEDICAL CARE', status: 'attention', weight: 10 },
-    { id: 'c5', title: 'Daily attendance register physically verified', category: 'RECORDS', status: 'pass', weight: 10 },
+    { id: 'c1', title: 'Emergency fire exit unlocked & clear', category: 'FIRE SAFETY', status: 'pass' },
+    { id: 'c2', title: 'Clean drinking water & working toilets', category: 'HEALTH & HYGIENE', status: 'pass' },
+    { id: 'c3', title: 'First aid medical supplies fully stocked', category: 'MEDICAL CARE', status: 'attention' },
+    { id: 'c4', title: 'Daily attendance register physically verified', category: 'RECORDS', status: 'pass' },
   ]);
 
   const updateItemStatus = (id: string, newStatus: 'pass' | 'attention' | 'fail') => {
@@ -30,269 +28,171 @@ export default function InteractiveJourney() {
 
   // Calculate live compliance score
   const totalScore = checklistItems.reduce((acc, item) => {
-    if (item.status === 'pass') return acc + 20;
-    if (item.status === 'attention') return acc + 14;
+    if (item.status === 'pass') return acc + 25;
+    if (item.status === 'attention') return acc + 15;
     return acc + 0;
   }, 0);
 
   const steps = [
-    {
-      num: '01',
-      title: 'Verified Officer Login',
-      subtitle: 'Only the assigned officer on their verified phone can log in',
-      badge: 'NO FAKE ACCOUNTS',
-    },
-    {
-      num: '02',
-      title: '150m Location Lock & QR',
-      subtitle: 'Proving physical presence on site before opening the checklist',
-      badge: 'MUST BE ON SITE',
-    },
-    {
-      num: '03',
-      title: 'One-Tap Checklist',
-      subtitle: 'Tap Pass, Attention, or Fail — try clicking below!',
-      badge: 'TRY IT YOURSELF',
-    },
-    {
-      num: '04',
-      title: 'Tamper-Proof Photos',
-      subtitle: 'Photos stamped with real-time GPS coordinates and time',
-      badge: 'NO FAKE PHOTOS',
-    },
-    {
-      num: '05',
-      title: 'Instant HQ Report',
-      subtitle: 'Headquarters gets results in seconds with live safety alerts',
-      badge: 'ZERO DELAY',
-    },
+    { num: '01', title: 'Sign In', badge: 'PHONE LOCK' },
+    { num: '02', title: 'Location Lock', badge: '150m GPS' },
+    { num: '03', title: 'Checklist', badge: 'INTERACTIVE' },
+    { num: '04', title: 'Photo Proof', badge: 'LIVE CAMERA' },
+    { num: '05', title: 'Instant Report', badge: 'ZERO DELAY' },
   ];
 
   return (
-    <section id="journey" className="section-pad section-journey">
+    <section id="how-it-works" className="section-pad section-journey">
       <div className="container">
         {/* Section Header */}
         <div className="section-header text-center">
-          <div className="eyebrow-label">INTERACTIVE FIELD SIMULATOR</div>
+          <div className="eyebrow-label">HOW NIRIKSHAN WORKS</div>
           <h2 className="section-title">See How an Inspection Works in Real Life</h2>
           <p className="section-subtitle mx-auto">
-            Click through the 5 steps below to experience how NIRIKSHAN prevents fake inspections and keeps facilities safe.
+            Click through the 5 steps below to experience how NIRIKSHAN prevents ghost visits, eliminates fake photos, and speeds up public reporting.
           </p>
         </div>
 
-        {/* Step Tabs Navigation */}
-        <div className="journey-stepper-tabs">
+        {/* Clean Step Tabs */}
+        <div className="flex items-center justify-center gap-2 mb-8 overflow-x-auto pb-2">
           {steps.map((s, idx) => (
             <button
               key={s.num}
               type="button"
-              className={`journey-tab-btn ${activeStep === idx ? 'active' : ''}`}
               onClick={() => setActiveStep(idx)}
+              className={`px-4 py-2 rounded-lg text-xs font-medium border transition-all flex items-center gap-2 whitespace-nowrap ${
+                activeStep === idx
+                  ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              }`}
             >
-              <span className="journey-tab-num font-mono">{s.num}</span>
-              <div className="journey-tab-text">
-                <span className="journey-tab-title">{s.title}</span>
-                <span className="journey-tab-badge font-mono">{s.badge}</span>
-              </div>
+              <span className={`font-mono text-[11px] px-1.5 py-0.5 rounded ${activeStep === idx ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                {s.num}
+              </span>
+              <span>{s.title}</span>
             </button>
           ))}
         </div>
 
-        {/* Interactive Stage Canvas */}
-        <div className="journey-stage-display">
-          {/* STAGE 01: ZERO-TRUST AUTHENTICATION */}
-          {activeStep === 0 && (
-            <div className="journey-panel-grid">
-              <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">STEP 01 // IDENTITY VERIFICATION</div>
-                <h3 className="journey-phase-title">Only the Real Officer Can Log In</h3>
-                
-                {/* Plain English Box */}
-                <div className="plain-english-callout">
-                  <strong>💡 In Plain English:</strong> No password sharing or sending an assistant. The NIRIKSHAN app is locked to the officer’s specific government phone. If anyone tries to log in on another phone, access is permanently blocked.
-                </div>
-
-                {/* Interactive Credential Card */}
-                <div className="interactive-card">
-                  <div className="card-top-label font-mono">OFFICER CREDENTIAL PROFILE</div>
-                  <div className="officer-id-badge">
-                    <div className="officer-avatar-box">VM</div>
+        {/* Main Clean Interactive Card */}
+        <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-6 md:p-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            {/* LEFT COLUMN: INTERACTIVE VISUAL */}
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
+              {/* STEP 01: SIGN IN */}
+              {activeStep === 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200">
+                    <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">
+                      VM
+                    </div>
                     <div>
                       <div className="font-semibold text-slate-900 text-sm">Insp. Vikram Malhotra</div>
-                      <div className="font-mono text-xs text-slate-500">GOVT. ID: DL-IND-9012 · ZONE: SOUTH-EAST DELHI</div>
+                      <div className="text-xs text-slate-500 font-mono">GOVT. ID: DL-IND-9012</div>
                     </div>
                   </div>
 
-                  <div className="hardware-binding-box">
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Registered Phone:</span>
-                      <span className="font-mono text-xs text-slate-900 font-semibold">Samsung Galaxy A54 (#09B3)</span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2.5 bg-white border border-slate-200 rounded-lg">
+                      <span className="text-slate-600">Registered Phone</span>
+                      <span className="font-semibold text-slate-900">Samsung A54 (#09B3)</span>
                     </div>
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Device Security Status:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-semibold">VERIFIED GOVERNMENT PHONE</span>
+                    <div className="flex items-center justify-between p-2.5 bg-white border border-slate-200 rounded-lg">
+                      <span className="text-slate-600">Device Lock</span>
+                      <span className="font-semibold text-emerald-600">✓ VERIFIED OFFICIAL PHONE</span>
                     </div>
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Fake GPS / Emulator Check:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-semibold">PASSED (ZERO CHEATING DETECTED)</span>
-                    </div>
-                  </div>
-
-                  <div className="feature-bullet-list">
-                    <div className="f-bullet">
-                      <span className="bullet-check">✓</span>
-                      <span>Stops inspectors from sharing passwords with friends or proxies.</span>
-                    </div>
-                    <div className="f-bullet">
-                      <span className="bullet-check">✓</span>
-                      <span>Every login records the exact time, device serial, and satellite position.</span>
+                    <div className="flex items-center justify-between p-2.5 bg-white border border-slate-200 rounded-lg">
+                      <span className="text-slate-600">Fake GPS Detection</span>
+                      <span className="font-semibold text-emerald-600">✓ ZERO CHEATING DETECTED</span>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Visual Mobile Screen Frame */}
-              <div className="journey-visual-col">
-                <div className="journey-phone-frame">
-                  <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-APP://LOGIN</span>
-                    <span className="text-emerald-500">SECURE LOGIN</span>
-                  </div>
-                  <img
-                    src="/app-screen-1-login.png"
-                    alt="Officer Login Screen"
-                    className="journey-phone-img"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* STAGE 02: 150M GEO-PRESENCE GATE */}
-          {activeStep === 1 && (
-            <div className="journey-panel-grid">
-              <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">STEP 02 // LOCATION VERIFICATION</div>
-                <h3 className="journey-phase-title">Proving You Are Really on Site</h3>
-
-                {/* Plain English Box */}
-                <div className="plain-english-callout">
-                  <strong>💡 In Plain English:</strong> You cannot submit an inspection from your home or a coffee shop. The app requires being within 150 meters of the building via satellite GPS, AND physically scanning the unique QR code printed on the facility wall.
-                </div>
-
-                {/* Radar Simulation Card */}
-                <div className="interactive-card">
-                  <div className="card-top-label font-mono">LIVE ON-SITE DISTANCE MONITOR</div>
-
-                  <div className="radar-mini-monitor">
-                    <div className="radar-concentric-circles" />
-                    <div className="radar-sweep-mini" />
-                    <div className="radar-facility-center">
-                      <span className="font-mono text-xs font-bold text-blue-600">DELHI FACILITY</span>
-                    </div>
-                    <div className="radar-officer-ping">
-                      <span className="ping-beacon" />
+              {/* STEP 02: 150M LOCATION LOCK */}
+              {activeStep === 1 && (
+                <div className="text-center space-y-3">
+                  <div className="relative w-36 h-36 mx-auto rounded-full border border-blue-200 bg-white flex items-center justify-center">
+                    <div className="absolute inset-3 rounded-full border border-blue-100" />
+                    <div className="absolute inset-8 rounded-full border border-blue-100" />
+                    {/* Facility Center */}
+                    <div className="w-3 h-3 rounded-full bg-blue-600" />
+                    {/* Officer Ping */}
+                    <div className="absolute top-10 right-10 flex items-center justify-center">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping absolute" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 relative" />
                     </div>
                   </div>
 
-                  <div className="radar-readout-rows">
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Distance from building:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-bold">14.2 meters (Inside 150m boundary)</span>
+                  <div className="space-y-1.5 text-xs text-left">
+                    <div className="flex items-center justify-between p-2 bg-white border border-slate-200 rounded">
+                      <span className="text-slate-600">Distance from building:</span>
+                      <span className="font-bold text-emerald-600">14.2m (Inside 150m)</span>
                     </div>
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Wall QR Code Scan:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-bold">MATCH CONFIRMED ON-SITE</span>
+                    <div className="flex items-center justify-between p-2 bg-white border border-slate-200 rounded">
+                      <span className="text-slate-600">Wall QR Code Scan:</span>
+                      <span className="font-bold text-emerald-600">✓ CONFIRMED ON SITE</span>
                     </div>
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Inspection Status:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-bold">UNLOCKED FOR AUDIT</span>
+                    <div className="flex items-center justify-between p-2 bg-white border border-slate-200 rounded">
+                      <span className="text-slate-600">Inspection Status:</span>
+                      <span className="font-bold text-blue-600">UNLOCKED FOR AUDIT</span>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Visual Mobile Screen Frame */}
-              <div className="journey-visual-col">
-                <div className="journey-phone-frame">
-                  <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-APP://LOCATION</span>
-                    <span className="text-emerald-500">14M FROM SITE</span>
-                  </div>
-                  <img
-                    src="/app-screen-2-dashboard.png"
-                    alt="Officer Duty Dashboard"
-                    className="journey-phone-img"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* STAGE 03: LIVE STATUTORY AUDIT CHECKLIST */}
-          {activeStep === 2 && (
-            <div className="journey-panel-grid">
-              <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">STEP 03 // DIGITAL CHECKLIST</div>
-                <h3 className="journey-phase-title">Easy One-Tap Evaluation & Instant Scoring</h3>
-
-                {/* Plain English Box */}
-                <div className="plain-english-callout">
-                  <strong>💡 In Plain English:</strong> No more lost papers or messy handwriting. The officer simply taps Pass, Needs Attention, or Fail. The compliance score calculates automatically on the phone, even with zero internet!
-                </div>
-
-                {/* Interactive Checklist Sandbox */}
-                <div className="interactive-card">
-                  <div className="card-top-label font-mono">
-                    👇 TRY IT YOURSELF: CLICK PASS / ATTN / FAIL TO CHANGE THE SCORE
-                  </div>
-
-                  <div className="live-score-display">
-                    <div className="score-big-dial font-mono">
-                      <span className="score-val">{totalScore}</span>
-                      <span className="score-base">/ 100</span>
-                    </div>
-                    <div className="score-label-group">
-                      <div className="score-eval font-semibold text-slate-900">
-                        {totalScore >= 90
-                          ? '✅ OFFICIAL PASS (FACILITY APPROVED)'
-                          : totalScore >= 70
-                          ? '⚠️ CONDITIONAL PASS (NEEDS MINOR REPAIRS)'
-                          : '❌ FAILED (SAFETY HAZARDS FOUND)'}
-                      </div>
-                      <div className="score-note text-xs text-slate-500">
-                        Score updates instantly on-device without requiring internet.
+              {/* STEP 03: CHECKLIST SANDBOX */}
+              {activeStep === 2 && (
+                <div className="space-y-3">
+                  {/* Live Score Dial */}
+                  <div className="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-lg">
+                    <div>
+                      <div className="text-[11px] text-slate-500 font-mono">LIVE SAFETY SCORE</div>
+                      <div className="text-xs font-semibold text-slate-900 mt-0.5">
+                        {totalScore >= 80 ? '✅ PASSED' : '⚠️ ATTENTION NEEDED'}
                       </div>
                     </div>
+                    <div className="text-2xl font-bold font-mono text-blue-600">
+                      {totalScore}<span className="text-xs text-slate-400 font-normal"> / 100</span>
+                    </div>
                   </div>
 
-                  {/* Interactive items */}
-                  <div className="interactive-items-list">
+                  {/* Interactive Checklist Buttons */}
+                  <div className="space-y-2">
                     {checklistItems.map((item) => (
-                      <div key={item.id} className="interactive-item-row">
-                        <div className="item-text">
-                          <span className="item-cat font-mono text-xs text-slate-400">{item.category}</span>
-                          <span className="item-name text-xs font-semibold text-slate-800">{item.title}</span>
-                        </div>
-                        <div className="item-btn-group">
+                      <div key={item.id} className="p-2.5 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-2 text-xs">
+                        <span className="text-slate-800 font-medium">{item.title}</span>
+                        <div className="flex items-center gap-1 shrink-0">
                           <button
                             type="button"
-                            className={`eval-pill-btn pass ${item.status === 'pass' ? 'active' : ''}`}
                             onClick={() => updateItemStatus(item.id, 'pass')}
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${
+                              item.status === 'pass'
+                                ? 'bg-emerald-600 text-white border-emerald-600'
+                                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                            }`}
                           >
                             Pass
                           </button>
                           <button
                             type="button"
-                            className={`eval-pill-btn warn ${item.status === 'attention' ? 'active' : ''}`}
                             onClick={() => updateItemStatus(item.id, 'attention')}
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${
+                              item.status === 'attention'
+                                ? 'bg-amber-500 text-white border-amber-500'
+                                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                            }`}
                           >
                             Attn
                           </button>
                           <button
                             type="button"
-                            className={`eval-pill-btn fail ${item.status === 'fail' ? 'active' : ''}`}
                             onClick={() => updateItemStatus(item.id, 'fail')}
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${
+                              item.status === 'fail'
+                                ? 'bg-red-600 text-white border-red-600'
+                                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                            }`}
                           >
                             Fail
                           </button>
@@ -300,171 +200,213 @@ export default function InteractiveJourney() {
                       </div>
                     ))}
                   </div>
-                </div>
-              </div>
-
-              {/* Visual Mobile Screen Frame */}
-              <div className="journey-visual-col">
-                <div className="journey-phone-frame">
-                  <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-APP://CHECKLIST</span>
-                    <span className="text-emerald-500">SCORE: {totalScore}/100</span>
-                  </div>
-                  <img
-                    src="/app-screen-3-audit.png"
-                    alt="Statutory Audit Checklist"
-                    className="journey-phone-img"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* STAGE 04: CRYPTOGRAPHIC EVIDENCE SEAL */}
-          {activeStep === 3 && (
-            <div className="journey-panel-grid">
-              <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">STEP 04 // EVIDENCE INTEGRITY</div>
-                <h3 className="journey-phase-title">Tamper-Proof Photos Stamped with GPS & Time</h3>
-
-                {/* Plain English Box */}
-                <div className="plain-english-callout">
-                  <strong>💡 In Plain English:</strong> Photos cannot be faked or swapped. The app does not allow selecting photos from the phone’s gallery or downloading them from WhatsApp. Photos must be taken live on site, where they are permanently stamped with the exact date, time, and coordinates.
-                </div>
-
-                {/* Cryptographic Package Card */}
-                <div className="interactive-card">
-                  <div className="card-top-label font-mono">DIGITAL REPORT INTEGRITY CERTIFICATE</div>
-
-                  <div className="manifest-seal-box">
-                    <div className="seal-icon">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <path d="m9 12 2 2 4-4" />
-                      </svg>
-                    </div>
-                    <div>
-                      <div className="font-semibold text-slate-900 text-sm">DIGITAL TAMPER-PROOF LOCK APPLIED</div>
-                      <div className="font-mono text-xs text-slate-500">The report cannot be modified by anyone after submission.</div>
-                    </div>
-                  </div>
-
-                  <div className="manifest-specs">
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Exact GPS Coordinates:</span>
-                      <span className="font-mono text-xs text-slate-900 font-semibold">28.55775° N, 77.37453° E (Delhi)</span>
-                    </div>
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Official Timestamp:</span>
-                      <span className="font-mono text-xs text-slate-900 font-semibold">14:15:08 IST (Satellite Synchronized)</span>
-                    </div>
-                    <div className="binding-row">
-                      <span className="font-mono text-xs text-slate-500">Photo Stamping:</span>
-                      <span className="font-mono text-xs text-emerald-600 font-semibold">HARD-STAMPED DIRECTLY ON IMAGE</span>
-                    </div>
-                  </div>
-
-                  <div className="feature-bullet-list">
-                    <div className="f-bullet">
-                      <span className="bullet-check">✓</span>
-                      <span>Guarantees photos were taken inside the facility, not downloaded online.</span>
-                    </div>
-                    <div className="f-bullet">
-                      <span className="bullet-check">✓</span>
-                      <span>Stored in secure government cloud vaults with encrypted backups.</span>
-                    </div>
+                  <div className="text-center text-[11px] text-slate-500 italic">
+                    Tap Pass, Attn, or Fail above to see the score change in real time.
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Visual Mobile Screen Frame */}
-              <div className="journey-visual-col">
-                <div className="journey-phone-frame">
-                  <div className="journey-phone-bar font-mono text-xs">
-                    <span>NIRIKSHAN-APP://REPORT</span>
-                    <span className="text-emerald-500">TAMPER-PROOF</span>
-                  </div>
-                  <img
-                    src="/app-screen-4-report.png"
-                    alt="Inspection Report Summary"
-                    className="journey-phone-img"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* STAGE 05: CENTRAL HQ COMMAND & LIVE SURVEILLANCE */}
-          {activeStep === 4 && (
-            <div className="journey-panel-grid">
-              <div className="journey-controls-col">
-                <div className="journey-phase-tag font-mono">STEP 05 // INSTANT SUPERVISION</div>
-                <h3 className="journey-phase-title">Supervisors Get Results in Seconds</h3>
-
-                {/* Plain English Box */}
-                <div className="plain-english-callout">
-                  <strong>💡 In Plain English:</strong> No more waiting 2 to 3 weeks for paper dossiers. Higher officials see results instantly on their computer screens. If an inspector flags a dangerous hazard like a blocked fire exit, supervisors receive an immediate red-flag alert.
-                </div>
-
-                {/* Live Surveillance Monitor */}
-                <div className="interactive-card">
-                  <div className="card-top-label font-mono">HEADQUARTERS LIVE MONITOR</div>
-
-                  <div className="hq-metrics-strip">
-                    <div className="hq-metric">
-                      <span className="font-mono text-xs text-slate-400">TODAY'S VISITS</span>
-                      <span className="font-mono text-lg font-bold text-slate-900">142</span>
-                    </div>
-                    <div className="hq-metric">
-                      <span className="font-mono text-xs text-slate-400">PASSED SAFETY</span>
-                      <span className="font-mono text-lg font-bold text-emerald-600">96.4%</span>
-                    </div>
-                    <div className="hq-metric">
-                      <span className="font-mono text-xs text-slate-400">SAFETY ALERTS</span>
-                      <span className="font-mono text-lg font-bold text-amber-600">5</span>
-                    </div>
-                  </div>
-
-                  <div className="realtime-alert-box">
-                    <div className="alert-ping-dot" />
-                    <div>
-                      <div className="font-semibold text-xs text-slate-900">
-                        INSTANT RED-FLAG ALERT DISPATCHED
+              {/* STEP 04: TAMPER-PROOF PHOTO */}
+              {activeStep === 3 && (
+                <div className="space-y-3">
+                  <div className="relative rounded-lg overflow-hidden border border-slate-200">
+                    <img src="/hero-inspection.jpg" alt="Inspection proof" className="w-full h-44 object-cover" />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-3 text-white">
+                      <div className="text-xs font-bold flex items-center justify-between">
+                        <span>LIVE CAMERA CAPTURE</span>
+                        <span className="text-emerald-400 font-mono text-[11px]">17 Sep 2026 · 14:15 IST</span>
                       </div>
-                      <div className="text-xs text-slate-600">
-                        Corridor lighting issue at South-East Delhi Center automatically routed to District Officer for immediate repair.
+                      <div className="text-[10px] text-slate-300 font-mono mt-0.5">
+                        📍 28.55775° N, 77.37453° E (Delhi Center)
                       </div>
                     </div>
                   </div>
+
+                  <div className="p-2.5 bg-white border border-slate-200 rounded-lg text-xs space-y-1">
+                    <div className="text-slate-600 font-medium">✓ Hard-stamped date, time & GPS coordinates</div>
+                    <div className="text-slate-600 font-medium">✓ Phone gallery & WhatsApp upload permanently blocked</div>
+                  </div>
                 </div>
+              )}
+
+              {/* STEP 05: INSTANT REPORT */}
+              {activeStep === 4 && (
+                <div className="space-y-3 text-xs">
+                  <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
+                    <div>
+                      <div className="font-bold text-emerald-800">Inspection Delivered to Head Office</div>
+                      <div className="text-emerald-600 text-[11px]">Sync completed in 0.4 seconds</div>
+                    </div>
+                    <span className="text-xl">⚡</span>
+                  </div>
+
+                  <div className="p-3 bg-white border border-slate-200 rounded-lg space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-500">Facility:</span>
+                      <span className="font-semibold text-slate-900">Govt. Primary Health Centre #4</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-500">Official Score:</span>
+                      <span className="font-bold text-emerald-600">94 / 100 PASS</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-500">Photos Attached:</span>
+                      <span className="font-semibold text-slate-900">4 Tamper-Proof Photos</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-500">Presence Proof:</span>
+                      <span className="font-semibold text-emerald-600">100% Verified (14m GPS)</span>
+                    </div>
+                  </div>
+
+                  <div className="text-[11px] text-slate-500 text-center">
+                    Supervisor dashboard receives alerts immediately if any hazard fails.
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* RIGHT COLUMN: SIMPLE EXPLANATION */}
+            <div className="space-y-4">
+              <div>
+                <span className="text-[11px] font-mono font-bold text-blue-600 uppercase tracking-wider">
+                  STEP 0{activeStep + 1} OF 05
+                </span>
+                <h3 className="text-xl font-bold text-slate-900 mt-1">
+                  {activeStep === 0 && 'Only the Real Officer Can Log In'}
+                  {activeStep === 1 && 'Proving the Officer is Really on Site'}
+                  {activeStep === 2 && 'One-Tap Standard Safety Checklist'}
+                  {activeStep === 3 && 'Tamper-Proof Live Photo Evidence'}
+                  {activeStep === 4 && 'Instant Delivery to Head Office'}
+                </h3>
               </div>
 
-              {/* Visual CCTV Feed Player */}
-              <div className="journey-visual-col">
-                <div className="journey-cctv-frame">
-                  <div className="journey-phone-bar font-mono text-xs">
-                    <span>HEADQUARTERS-VIEW://DELHI-001</span>
-                    <span className="text-red-500 font-bold">● LIVE VIDEO</span>
-                  </div>
-                  <video
-                    src="/videos/cam1.webm"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="journey-video"
-                  />
-                  <div className="journey-video-overlay font-mono text-xs">
-                    <span>CAMERA 1 · MAIN ENTRANCE</span>
-                    <span className="text-emerald-400">HD 1080p · LIVE</span>
-                  </div>
-                </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {activeStep === 0 &&
+                  'The app binds to the officer’s specific government phone. Nobody can share passwords or send an unauthorized replacement.'}
+                {activeStep === 1 &&
+                  'The inspection checklist will not open until satellite GPS confirms the officer is within 150 meters and scans the wall QR code.'}
+                {activeStep === 2 &&
+                  'No messy paperwork or guesswork. The officer taps Pass, Needs Attention, or Fail. The compliance score is calculated automatically.'}
+                {activeStep === 3 &&
+                  'Photos must be captured live inside the app camera. Exact date, time, and coordinates are watermarked on the photo so old pictures cannot be reused.'}
+                {activeStep === 4 &&
+                  'The completed report is delivered to headquarters in seconds over mobile data, replacing weeks of waiting for physical mail.'}
+              </p>
+
+              {/* 3 Simple Checkmark Bullets */}
+              <div className="space-y-2 text-xs text-slate-700">
+                {activeStep === 0 && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Locked strictly to registered government phone hardware</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>No password sharing or sending proxy inspectors</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Blocks fake GPS and computer simulation software</span>
+                    </div>
+                  </>
+                )}
+
+                {activeStep === 1 && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Must be physically standing within 150 meters of the door</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Requires scanning the facility’s unique wall QR code</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Impossible to submit inspection reports from home</span>
+                    </div>
+                  </>
+                )}
+
+                {activeStep === 2 && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Fair and identical evaluation standards for every building</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Computer calculates the grade automatically—no personal bias</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Works 100% offline in underground basements with zero signal</span>
+                    </div>
+                  </>
+                )}
+
+                {activeStep === 3 && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Photos can only be taken inside the official app camera</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Permanent GPS and time watermark stamped directly on image</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Gallery uploads and WhatsApp images are permanently blocked</span>
+                    </div>
+                  </>
+                )}
+
+                {activeStep === 4 && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Delivered to district supervisors in seconds, not weeks</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Urgent safety violations trigger instant red-flag alerts</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>Permanent tamper-proof digital seal prevents altering scores</span>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Navigation Action Button */}
+              <div className="pt-2">
+                {activeStep < 4 ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveStep((prev) => prev + 1)}
+                    className="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>Next: {steps[activeStep + 1].title}</span>
+                    <span>→</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActiveStep(0)}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>↺ Restart Inspection Tour</span>
+                  </button>
+                )}
               </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

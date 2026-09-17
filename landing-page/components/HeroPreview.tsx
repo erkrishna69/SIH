@@ -43,13 +43,7 @@ export default function HeroPreview() {
               className={`console-tab-btn ${activeTab === 'audit' ? 'active' : ''}`}
               onClick={() => setActiveTab('audit')}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
-              <span>📋 Live Inspection</span>
+              <span>📋 Inspection Card</span>
             </button>
 
             <button
@@ -57,17 +51,7 @@ export default function HeroPreview() {
               className={`console-tab-btn ${activeTab === 'cctv' ? 'active' : ''}`}
               onClick={() => setActiveTab('cctv')}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
-                <line x1="7" y1="2" x2="7" y2="22" />
-                <line x1="17" y1="2" x2="17" y2="22" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <line x1="2" y1="7" x2="7" y2="7" />
-                <line x1="2" y1="17" x2="7" y2="17" />
-                <line x1="17" y1="17" x2="22" y2="17" />
-                <line x1="17" y1="7" x2="22" y2="7" />
-              </svg>
-              <span>📹 Facility Camera</span>
+              <span>📹 Live Camera</span>
             </button>
 
             <button
@@ -75,166 +59,81 @@ export default function HeroPreview() {
               className={`console-tab-btn ${activeTab === 'radar' ? 'active' : ''}`}
               onClick={() => setActiveTab('radar')}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="6" />
-                <circle cx="12" cy="12" r="2" />
-                <line x1="12" y1="2" x2="12" y2="12" />
-              </svg>
-              <span>📍 150m Location Radar</span>
+              <span>📍 150m Radar</span>
             </button>
           </div>
 
           <div className="console-status-pill">
             <span className="status-ping" />
-            <span>LIVE PREVIEW</span>
+            <span>LIVE</span>
           </div>
         </div>
 
         {/* Console Body */}
-        <div className="console-body">
-          {/* Metadata Bar */}
-          <div className="console-meta-ribbon">
-            <div className="meta-cell">
-              <span className="meta-label font-mono">INSPECTION ID</span>
-              <span className="meta-val font-mono">INS-2026-0942</span>
-            </div>
-            <div className="meta-cell">
-              <span className="meta-label font-mono">FACILITY VISITED</span>
-              <span className="meta-val font-mono">South-East Delhi Center</span>
-            </div>
-            <div className="meta-cell">
-              <span className="meta-label font-mono">GOVT. INSPECTOR</span>
-              <span className="meta-val">Insp. Vikram Malhotra</span>
-            </div>
-            <div className="meta-cell">
-              <span className="meta-label font-mono">LIVE TIME</span>
-              <span className="meta-val font-mono">{currentTime} IST</span>
-            </div>
-          </div>
-
-          {/* TAB 1: FIELD AUDIT CONSOLE */}
+        <div className="console-body p-4">
+          {/* TAB 1: CLEAN INSPECTION CARD */}
           {activeTab === 'audit' && (
-            <div className="console-tab-content">
-              {/* Presence gate status */}
-              <div className="console-verification-gate">
-                <div className="gate-metric verified">
-                  <div className="gate-icon-wrap">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M20 6L9 17L4 12" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="gate-title">PHYSICAL PRESENCE PROVEN</div>
-                    <div className="gate-desc">Officer is 14.2 meters from the door (Must be within 150m)</div>
-                  </div>
+            <div className="clean-hero-card">
+              {/* Facility Header */}
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                <div>
+                  <div className="font-semibold text-slate-900 text-sm">Govt. Primary Health Centre #4</div>
+                  <div className="text-xs text-slate-500">Officer: Vikram Malhotra · {currentTime} IST</div>
                 </div>
-
-                <div className="gate-metric verified">
-                  <div className="gate-icon-wrap">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M20 6L9 17L4 12" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="gate-title">WALL QR CODE SCANNED</div>
-                    <div className="gate-desc">Facility token verified on-site · Cannot be scanned from home</div>
-                  </div>
+                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span>Verified on Site</span>
                 </div>
               </div>
 
-              {/* Progress & evidence row */}
-              <div className="console-main-grid">
-                {/* Statutory Checklist */}
-                <div className="console-panel">
-                  <div className="panel-header">
-                    <span className="panel-title">Safety & Cleanliness Evaluation</span>
-                    <span className="panel-tag status-pass font-mono">10/10 CHECKED</span>
-                  </div>
+              {/* 3 Metrics Chips */}
+              <div className="grid grid-cols-3 gap-2 mb-3">
+                <div className="p-2 bg-slate-50 border border-slate-200 rounded-lg text-center">
+                  <div className="text-[10px] text-slate-500 font-mono">DISTANCE</div>
+                  <div className="text-xs font-bold text-slate-900 mt-0.5">14m (&lt;150m)</div>
+                </div>
+                <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-lg text-center">
+                  <div className="text-[10px] text-emerald-600 font-mono">SAFETY SCORE</div>
+                  <div className="text-xs font-bold text-emerald-700 mt-0.5">94 / 100 PASS</div>
+                </div>
+                <div className="p-2 bg-blue-50 border border-blue-200 rounded-lg text-center">
+                  <div className="text-[10px] text-blue-600 font-mono">DELIVERY</div>
+                  <div className="text-xs font-bold text-blue-700 mt-0.5">Instant Sync</div>
+                </div>
+              </div>
 
-                  <div className="scoring-summary">
-                    <div className="score-number-wrap">
-                      <span className="score-num font-mono">94</span>
-                      <span className="score-denom font-mono">/ 100</span>
-                    </div>
-                    <div className="score-text">
-                      <div className="score-grade font-semibold text-slate-900">OFFICIAL PASS</div>
-                      <div className="score-sub text-slate-500 text-xs">Fire exits, drinking water, and facilities certified.</div>
-                    </div>
+              {/* 2-Column Checklist & Photo */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-md text-xs">
+                    <span className="text-slate-800 font-medium">✓ Emergency Fire Exit Clear</span>
+                    <span className="text-emerald-600 font-bold">PASS</span>
                   </div>
-
-                  <div className="checklist-preview-list">
-                    <div className="check-row">
-                      <span className="check-bullet pass">✓</span>
-                      <span className="check-name">Emergency fire exit unblocked & clearly lit</span>
-                      <span className="check-badge pass">PASS</span>
-                    </div>
-                    <div className="check-row">
-                      <span className="check-bullet pass">✓</span>
-                      <span className="check-name">Fire extinguisher refill seals active & inspected</span>
-                      <span className="check-badge pass">PASS</span>
-                    </div>
-                    <div className="check-row">
-                      <span className="check-bullet warn">!</span>
-                      <span className="check-name">Corridor lighting requires maintenance</span>
-                      <span className="check-badge warn">ATTN</span>
-                    </div>
-                    <div className="check-row">
-                      <span className="check-bullet pass">✓</span>
-                      <span className="check-name">First aid kit & clean drinking water available</span>
-                      <span className="check-badge pass">PASS</span>
-                    </div>
+                  <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-md text-xs">
+                    <span className="text-slate-800 font-medium">✓ Clean Drinking Water</span>
+                    <span className="text-emerald-600 font-bold">PASS</span>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-md text-xs">
+                    <span className="text-slate-800 font-medium">✓ First Aid Kit Stocked</span>
+                    <span className="text-emerald-600 font-bold">PASS</span>
                   </div>
                 </div>
 
-                {/* Evidence Photo */}
-                <div className="console-panel">
-                  <div className="panel-header">
-                    <span className="panel-title">Tamper-Proof Photo Proof</span>
-                    <span className="panel-tag font-mono text-xs">GPS CERTIFIED</span>
-                  </div>
-
-                  <div className="evidence-preview-card">
-                    <div className="evidence-img-container">
-                      <img src="/hero-inspection.jpg" alt="Inspection photo" className="evidence-img" />
-                      <div className="evidence-overlay">
-                        <span className="overlay-badge font-mono">LIVE STAMP</span>
-                        <span className="overlay-coords font-mono">28.5577° N, 77.3745° E</span>
-                      </div>
-                    </div>
-
-                    <div className="evidence-metadata">
-                      <div className="ev-row">
-                        <span className="ev-lbl font-mono">Tamper Lock</span>
-                        <span className="ev-val font-mono text-emerald-700 font-semibold">Verified Digital Seal</span>
-                      </div>
-                      <div className="ev-row">
-                        <span className="ev-lbl font-mono">Officer Phone</span>
-                        <span className="ev-val font-mono">Govt. Phone #09B3</span>
-                      </div>
-                      <div className="ev-row">
-                        <span className="ev-lbl font-mono">Photo Source</span>
-                        <span className="ev-val font-semibold text-emerald-700">Live Camera Only (No Gallery)</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="console-action-footer">
-                    <div className="action-status-indicator">
-                      <span className="status-dot-emerald" />
-                      <span className="text-xs text-slate-700 font-medium">Delivered to Ministry in 38ms</span>
-                    </div>
-                    <span className="font-mono text-xs text-slate-400">NO DELAY</span>
+                <div className="relative rounded-lg overflow-hidden border border-slate-200">
+                  <img src="/hero-inspection.jpg" alt="Live Inspection Photo" className="w-full h-28 object-cover" />
+                  <div className="absolute bottom-1.5 left-1.5 right-1.5 bg-slate-900/80 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] flex items-center justify-between font-mono">
+                    <span>📷 Live Photo Proof</span>
+                    <span className="text-emerald-400">GPS Stamped</span>
                   </div>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 2: LIVE CCTV GATEWAY */}
+          {/* TAB 2: LIVE CCTV */}
           {activeTab === 'cctv' && (
-            <div className="console-tab-content cctv-tab-view">
-              <div className="cctv-player-frame">
+            <div className="clean-cctv-view">
+              <div className="relative rounded-lg overflow-hidden bg-slate-900 aspect-video">
                 <video
                   key={selectedCam}
                   src={selectedCam}
@@ -242,23 +141,8 @@ export default function HeroPreview() {
                   loop
                   muted
                   playsInline
-                  className="cctv-video-stream"
+                  className="w-full h-full object-cover"
                 />
-
-                {/* On-screen CCTV OSD HUD */}
-                <div className="cctv-osd-top">
-                  <div className="cctv-rec-indicator">
-                    <span className="rec-dot-blinking" />
-                    <span className="font-mono text-xs font-bold text-red-500">LIVE FEED</span>
-                  </div>
-                  <div className="cctv-cam-title font-mono text-xs text-white">
-                    SOUTH-EAST DELHI FACILITY // {selectedCam.includes('cam1') ? 'MAIN ENTRANCE' : selectedCam.includes('cam2') ? 'CORRIDOR' : 'ENTRY GATE'}
-                  </div>
-                  <div className="cctv-clock font-mono text-xs text-emerald-400">
-                    2026-09-17 {currentTime} IST
-                  </div>
-                </div>
-
                 <div className="cctv-osd-bottom">
                   <div className="font-mono text-xs text-slate-300">
                     PURPOSE: SUPERVISORS CAN VERIFY ON-SITE ACTIVITY REMOTELY
@@ -299,65 +183,25 @@ export default function HeroPreview() {
 
           {/* TAB 3: 150M GEO-RADAR */}
           {activeTab === 'radar' && (
-            <div className="console-tab-content radar-tab-view">
-              <div className="radar-layout">
-                {/* Simulated Radar Visual */}
-                <div className="radar-display-canvas">
-                  <div className="radar-grid-bg" />
-                  <div className="radar-ring radar-ring-3" />
-                  <div className="radar-ring radar-ring-2" />
-                  <div className="radar-ring radar-ring-1" />
-                  <div className="radar-sweep-beam" />
-
-                  {/* Target Facility Marker (Center) */}
-                  <div className="radar-target-marker">
-                    <div className="target-core" />
-                    <span className="target-tag font-mono">Facility Center (Delhi)</span>
-                  </div>
-
-                  {/* Field Officer Marker */}
-                  <div className="radar-officer-marker">
-                    <div className="officer-core" />
-                    <div className="officer-beacon-pulse" />
-                    <span className="officer-tag font-mono">Officer (14.2m away)</span>
-                  </div>
-
-                  {/* Geofence Boundary Label */}
-                  <div className="radar-boundary-label font-mono">
-                    150-METER REQUIRED PROXIMITY ZONE
-                  </div>
-                </div>
-
-                {/* Telemetry Readout Side */}
-                <div className="radar-telemetry-sidebar">
-                  <div className="telemetry-block-head font-mono">HOW LOCATION PROOF WORKS</div>
-
-                  <div className="telemetry-stat-row">
-                    <span className="t-lbl">Distance to building</span>
-                    <span className="t-val font-mono text-emerald-600 font-bold">14.2 meters away</span>
-                  </div>
-                  <div className="telemetry-stat-row">
-                    <span className="t-lbl">Required radius</span>
-                    <span className="t-val font-mono">Within 150 meters</span>
-                  </div>
-                  <div className="telemetry-stat-row">
-                    <span className="t-lbl">Satellite GPS accuracy</span>
-                    <span className="t-val font-mono">High Precision (11 Satellites)</span>
-                  </div>
-                  <div className="telemetry-stat-row">
-                    <span className="t-lbl">Presence check</span>
-                    <span className="t-val font-mono text-emerald-600 font-semibold">INSIDE PERIMETER (OK)</span>
-                  </div>
-                  <div className="telemetry-stat-row">
-                    <span className="t-lbl">Fake GPS detection</span>
-                    <span className="t-val font-mono text-emerald-600">ZERO FAKE APPS FOUND</span>
-                  </div>
-
-                  <div className="radar-status-box font-mono">
-                    [CHECKLIST UNLOCKED] The officer is standing directly on site. If the officer leaves the 150-meter perimeter, the app immediately locks the inspection form.
-                  </div>
+            <div className="clean-radar-card p-4 text-center">
+              <div className="relative w-36 h-36 mx-auto rounded-full border border-blue-200 bg-slate-50 flex items-center justify-center mb-3">
+                <div className="absolute inset-3 rounded-full border border-blue-100" />
+                <div className="absolute inset-8 rounded-full border border-blue-100" />
+                {/* Center Target */}
+                <div className="w-3 h-3 rounded-full bg-blue-600" title="Facility" />
+                {/* Officer Dot */}
+                <div className="absolute top-10 right-10 flex items-center justify-center">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping absolute" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 relative" />
                 </div>
               </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-semibold mb-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>Officer is 14.2m away · Inside 150m Limit</span>
+              </div>
+              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                The inspection form only unlocks when satellite GPS confirms the officer is on site. If the officer leaves the premises, the form locks automatically.
+              </p>
             </div>
           )}
         </div>

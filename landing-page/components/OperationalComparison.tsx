@@ -10,19 +10,19 @@ export default function OperationalComparison() {
   const comparisonRows = [
     {
       parameter: 'Showing Up in Person (No Ghost Visits)',
-      legacy: 'Paper registers; officers can fill reports from home or a tea stall with no proof they visited.',
+      legacy: 'Paper registers; officers can fill reports from home with zero proof they actually visited.',
       nirikshan: 'Phone locks to live GPS within 150 meters and scans on-site QR code before unlocking.',
       status: 'VERIFIED ON SITE',
     },
     {
-      parameter: 'Photo & Video Proof',
+      parameter: 'Photo & Video Evidence',
       legacy: 'Old photos from WhatsApp or phone gallery can be reused or sent weeks later.',
       nirikshan: 'Live camera only; time, date, and exact GPS coordinates are stamped permanently on the photo.',
       status: 'TAMPER-PROOF',
     },
     {
       parameter: 'Report Delivery Speed',
-      legacy: 'Takes 1 to 2 weeks for paper documents to travel by mail and be entered into computers.',
+      legacy: 'Takes 1 to 2 weeks for paper dossiers to travel by mail and be entered into computers.',
       nirikshan: 'Delivered in seconds over cellular data; headquarters can read the report instantly.',
       status: 'INSTANT DELIVERY',
     },
@@ -31,12 +31,6 @@ export default function OperationalComparison() {
       legacy: 'Vague handwritten notes; grading depends on individual officer mood or personal bias.',
       nirikshan: 'Computerized checklist with clear yes/no rules; grades are calculated automatically.',
       status: 'FAIR & OBJECTIVE',
-    },
-    {
-      parameter: 'Supervisor Oversight',
-      legacy: 'Senior directors have zero visibility into what is actually happening on the ground.',
-      nirikshan: 'Headquarters can view live facility cameras and review real-time alerts as visits happen.',
-      status: 'LIVE VISIBILITY',
     },
   ];
 
