@@ -1,9 +1,9 @@
 import type { NextConfig } from 'next'
+import path from 'path'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // The dev overlay can be accessed from the local network during demos.
-  // Keep production behavior unchanged.
+  outputFileTracingRoot: path.join(__dirname),
   allowedDevOrigins: ['localhost', '127.0.0.1'],
 }
 
